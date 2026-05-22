@@ -191,7 +191,7 @@ def ingest(conn) -> int:
                 conn,
                 slug=f"{prefix}:{slug}",
                 name=name,
-                category="sports",
+                category="motor sport" if prefix == "motor" else "sports",
                 micromorts=mm,
                 exposure=exposure,
                 exposure_detail=note,
