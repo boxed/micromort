@@ -6925,6 +6925,10 @@ var $author$project$Main$GroupHeader = F3(
 var $author$project$Main$categoryGroups = _List_fromArray(
 	[
 		_Utils_Tuple2(
+		'Baselines',
+		_List_fromArray(
+			['baseline today', 'baseline 1700s', 'baseline 1800s', 'baseline 1900s', 'baseline hunter-gatherer'])),
+		_Utils_Tuple2(
 		'Health & Medicine',
 		_List_fromArray(
 			['disease', 'cancer', 'cardiovascular', 'infectious', 'pandemic', 'childbirth', 'pediatric', 'surgery', 'medical', 'radiation'])),
@@ -6952,10 +6956,6 @@ var $author$project$Main$categoryGroups = _List_fromArray(
 		'Work',
 		_List_fromArray(
 			['occupation'])),
-		_Utils_Tuple2(
-		'Baselines',
-		_List_fromArray(
-			['baseline today', 'baseline 1700s', 'baseline 1800s', 'baseline 1900s', 'baseline hunter-gatherer'])),
 		_Utils_Tuple2(
 		'Future',
 		_List_fromArray(

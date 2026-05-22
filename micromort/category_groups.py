@@ -7,6 +7,9 @@ that wants the hierarchy without re-implementing the mapping.
 from __future__ import annotations
 
 GROUPS: list[tuple[str, list[str]]] = [
+    ("Baselines",
+     ["baseline today", "baseline 1700s", "baseline 1800s", "baseline 1900s",
+      "baseline hunter-gatherer"]),
     ("Health & Medicine",
      ["disease", "cancer", "cardiovascular", "infectious", "pandemic",
       "childbirth", "pediatric", "surgery", "medical", "radiation"]),
@@ -23,9 +26,6 @@ GROUPS: list[tuple[str, list[str]]] = [
      ["violence", "suicide", "war", "terrorism", "execution", "femicide", "police"]),
     ("Work",
      ["occupation"]),
-    ("Baselines",
-     ["baseline today", "baseline 1700s", "baseline 1800s", "baseline 1900s",
-      "baseline hunter-gatherer"]),
     ("Future",
      ["future"]),
 ]

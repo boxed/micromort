@@ -559,7 +559,10 @@ not listed here fall through to an "Other" section so they remain visible.
 -}
 categoryGroups : List ( String, List String )
 categoryGroups =
-    [ ( "Health & Medicine"
+    [ ( "Baselines"
+      , [ "baseline today", "baseline 1700s", "baseline 1800s", "baseline 1900s", "baseline hunter-gatherer" ]
+      )
+    , ( "Health & Medicine"
       , [ "disease", "cancer", "cardiovascular", "infectious", "pandemic"
         , "childbirth", "pediatric", "surgery", "medical", "radiation"
         ]
@@ -581,9 +584,6 @@ categoryGroups =
       )
     , ( "Work"
       , [ "occupation" ]
-      )
-    , ( "Baselines"
-      , [ "baseline today", "baseline 1700s", "baseline 1800s", "baseline 1900s", "baseline hunter-gatherer" ]
       )
     , ( "Future"
       , [ "future" ]
