@@ -330,6 +330,10 @@ button.clear:hover { background: var(--border); }
 .group-header-label.collapsed-label:hover {
   fill: var(--cat-misc);
 }
+.group-header-label .chevron {
+  font-size: 16px;
+  font-weight: 700;
+}
 
 @media (max-width: 800px) {
   /* Keep the chart at its native size and scroll horizontally so axis labels

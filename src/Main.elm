@@ -9,7 +9,7 @@ import Html.Events exposing (onCheck, onClick, onInput, onMouseLeave, onMouseOve
 import Http
 import Json.Decode as D exposing (Decoder)
 import Set exposing (Set)
-import Svg exposing (Svg, circle, g, line, rect, svg, text_)
+import Svg exposing (Svg, circle, g, line, rect, svg, text_, tspan)
 import Svg.Attributes as SA
 import Svg.Events as SE
 import Url exposing (Url)
@@ -89,7 +89,7 @@ init _ url key =
       , selected = p.selected
       , userSelected = p.selected /= Nothing
       , scale = p.scale
-      , collapsedGroups = Set.empty
+      , collapsedGroups = Set.fromList (List.map Tuple.first categoryGroups)
       }
     , Http.get
         { url = "data.json"
@@ -722,7 +722,7 @@ chartWidth =
 
 padLeft : Float
 padLeft =
-    100
+    160
 
 
 padRight : Float
@@ -1069,7 +1069,9 @@ renderGroupHeader model axis name collapsed count groupRisks y =
             , SA.textAnchor "end"
             , SE.onClick (ToggleGroup name)
             ]
-            [ Svg.text label ]
+            [ tspan [ SA.class "chevron" ] [ Svg.text arrow ]
+            , Svg.text (name ++ " (" ++ String.fromInt count ++ ")")
+            ]
             :: List.map (dot model axis y) groupRisks
 
     else
@@ -1091,7 +1093,9 @@ renderGroupHeader model axis name collapsed count groupRisks y =
                 , SA.class "group-header-label"
                 , SA.textAnchor "start"
                 ]
-                [ Svg.text label ]
+                [ tspan [ SA.class "chevron" ] [ Svg.text arrow ]
+                , Svg.text (name ++ " (" ++ String.fromInt count ++ ")")
+                ]
             ]
         ]
 

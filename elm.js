@@ -5402,12 +5402,45 @@ var $author$project$Main$GotData = function (a) {
 	return {$: 'GotData', a: a};
 };
 var $author$project$Main$Loading = {$: 'Loading'};
-var $elm$core$Set$Set_elm_builtin = function (a) {
-	return {$: 'Set_elm_builtin', a: a};
-};
-var $elm$core$Dict$RBEmpty_elm_builtin = {$: 'RBEmpty_elm_builtin'};
-var $elm$core$Dict$empty = $elm$core$Dict$RBEmpty_elm_builtin;
-var $elm$core$Set$empty = $elm$core$Set$Set_elm_builtin($elm$core$Dict$empty);
+var $author$project$Main$categoryGroups = _List_fromArray(
+	[
+		_Utils_Tuple2(
+		'Baselines',
+		_List_fromArray(
+			['baseline today', 'baseline 1700s', 'baseline 1800s', 'baseline 1900s', 'baseline hunter-gatherer'])),
+		_Utils_Tuple2(
+		'Health & Medicine',
+		_List_fromArray(
+			['disease', 'cancer', 'cardiovascular', 'infectious', 'pandemic', 'childbirth', 'pediatric', 'surgery', 'medical', 'radiation'])),
+		_Utils_Tuple2(
+		'Lifestyle',
+		_List_fromArray(
+			['lifestyle', 'drugs', 'food'])),
+		_Utils_Tuple2(
+		'Sports & Recreation',
+		_List_fromArray(
+			['sports', 'martial arts', 'climbing', 'motor sport', 'parachute', 'activity'])),
+		_Utils_Tuple2(
+		'Transport',
+		_List_fromArray(
+			['transport', 'aviation', 'space'])),
+		_Utils_Tuple2(
+		'Environment & Hazards',
+		_List_fromArray(
+			['environmental', 'weather', 'animal', 'pollution', 'falls', 'drowning', 'nuclear', 'stampede'])),
+		_Utils_Tuple2(
+		'Violence & Conflict',
+		_List_fromArray(
+			['violence', 'suicide', 'war', 'terrorism', 'execution', 'femicide', 'police'])),
+		_Utils_Tuple2(
+		'Work',
+		_List_fromArray(
+			['occupation'])),
+		_Utils_Tuple2(
+		'Future',
+		_List_fromArray(
+			['future']))
+	]);
 var $elm$json$Json$Decode$decodeString = _Json_runOnString;
 var $elm$http$Http$BadStatus_ = F2(
 	function (a, b) {
@@ -5428,6 +5461,8 @@ var $elm$http$Http$Sending = function (a) {
 	return {$: 'Sending', a: a};
 };
 var $elm$http$Http$Timeout_ = {$: 'Timeout_'};
+var $elm$core$Dict$RBEmpty_elm_builtin = {$: 'RBEmpty_elm_builtin'};
+var $elm$core$Dict$empty = $elm$core$Dict$RBEmpty_elm_builtin;
 var $elm$core$Maybe$isJust = function (maybe) {
 	if (maybe.$ === 'Just') {
 		return true;
@@ -6020,6 +6055,19 @@ var $elm$http$Http$expectJson = F2(
 						A2($elm$json$Json$Decode$decodeString, decoder, string));
 				}));
 	});
+var $elm$core$Set$Set_elm_builtin = function (a) {
+	return {$: 'Set_elm_builtin', a: a};
+};
+var $elm$core$Set$empty = $elm$core$Set$Set_elm_builtin($elm$core$Dict$empty);
+var $elm$core$Set$insert = F2(
+	function (key, _v0) {
+		var dict = _v0.a;
+		return $elm$core$Set$Set_elm_builtin(
+			A3($elm$core$Dict$insert, key, _Utils_Tuple0, dict));
+	});
+var $elm$core$Set$fromList = function (list) {
+	return A3($elm$core$List$foldl, $elm$core$Set$insert, $elm$core$Set$empty, list);
+};
 var $elm$http$Http$emptyBody = _Http_emptyBody;
 var $elm$http$Http$Request = function (a) {
 	return {$: 'Request', a: a};
@@ -6224,15 +6272,6 @@ var $elm$core$Dict$fromList = function (assocs) {
 		$elm$core$Dict$empty,
 		assocs);
 };
-var $elm$core$Set$insert = F2(
-	function (key, _v0) {
-		var dict = _v0.a;
-		return $elm$core$Set$Set_elm_builtin(
-			A3($elm$core$Dict$insert, key, _Utils_Tuple0, dict));
-	});
-var $elm$core$Set$fromList = function (list) {
-	return A3($elm$core$List$foldl, $elm$core$Set$insert, $elm$core$Set$empty, list);
-};
 var $elm$core$Basics$not = _Basics_not;
 var $elm$url$Url$percentDecode = _Url_percentDecode;
 var $author$project$Main$parsePair = function (s) {
@@ -6424,7 +6463,8 @@ var $author$project$Main$init = F3(
 		return _Utils_Tuple2(
 			{
 				categoryFilter: p.categories,
-				collapsedGroups: $elm$core$Set$empty,
+				collapsedGroups: $elm$core$Set$fromList(
+					A2($elm$core$List$map, $elm$core$Tuple$first, $author$project$Main$categoryGroups)),
 				exposureFilter: p.exposures,
 				hovered: $elm$core$Maybe$Nothing,
 				key: key,
@@ -6922,45 +6962,6 @@ var $author$project$Main$GroupHeader = F4(
 	function (a, b, c, d) {
 		return {$: 'GroupHeader', a: a, b: b, c: c, d: d};
 	});
-var $author$project$Main$categoryGroups = _List_fromArray(
-	[
-		_Utils_Tuple2(
-		'Baselines',
-		_List_fromArray(
-			['baseline today', 'baseline 1700s', 'baseline 1800s', 'baseline 1900s', 'baseline hunter-gatherer'])),
-		_Utils_Tuple2(
-		'Health & Medicine',
-		_List_fromArray(
-			['disease', 'cancer', 'cardiovascular', 'infectious', 'pandemic', 'childbirth', 'pediatric', 'surgery', 'medical', 'radiation'])),
-		_Utils_Tuple2(
-		'Lifestyle',
-		_List_fromArray(
-			['lifestyle', 'drugs', 'food'])),
-		_Utils_Tuple2(
-		'Sports & Recreation',
-		_List_fromArray(
-			['sports', 'martial arts', 'climbing', 'motor sport', 'parachute', 'activity'])),
-		_Utils_Tuple2(
-		'Transport',
-		_List_fromArray(
-			['transport', 'aviation', 'space'])),
-		_Utils_Tuple2(
-		'Environment & Hazards',
-		_List_fromArray(
-			['environmental', 'weather', 'animal', 'pollution', 'falls', 'drowning', 'nuclear', 'stampede'])),
-		_Utils_Tuple2(
-		'Violence & Conflict',
-		_List_fromArray(
-			['violence', 'suicide', 'war', 'terrorism', 'execution', 'femicide', 'police'])),
-		_Utils_Tuple2(
-		'Work',
-		_List_fromArray(
-			['occupation'])),
-		_Utils_Tuple2(
-		'Future',
-		_List_fromArray(
-			['future']))
-	]);
 var $elm$core$List$append = F2(
 	function (xs, ys) {
 		if (!ys.b) {
@@ -7251,7 +7252,7 @@ var $elm$core$Basics$clamp = F3(
 	function (low, high, number) {
 		return (_Utils_cmp(number, low) < 0) ? low : ((_Utils_cmp(number, high) > 0) ? high : number);
 	});
-var $author$project$Main$padLeft = 100;
+var $author$project$Main$padLeft = 160;
 var $author$project$Main$padRight = 20;
 var $author$project$Main$xForMicromorts = F2(
 	function (axis, mm) {
@@ -7359,6 +7360,7 @@ var $author$project$Main$groupClass = function (g) {
 var $elm$svg$Svg$Attributes$height = _VirtualDom_attribute('height');
 var $elm$svg$Svg$rect = $elm$svg$Svg$trustedNode('rect');
 var $author$project$Main$rowHeight = 30;
+var $elm$svg$Svg$tspan = $elm$svg$Svg$trustedNode('tspan');
 var $elm$svg$Svg$Attributes$width = _VirtualDom_attribute('width');
 var $author$project$Main$renderGroupHeader = F7(
 	function (model, axis, name, collapsed, count, groupRisks, y) {
@@ -7381,7 +7383,18 @@ var $author$project$Main$renderGroupHeader = F7(
 					]),
 				_List_fromArray(
 					[
-						$elm$svg$Svg$text(label)
+						A2(
+						$elm$svg$Svg$tspan,
+						_List_fromArray(
+							[
+								$elm$svg$Svg$Attributes$class('chevron')
+							]),
+						_List_fromArray(
+							[
+								$elm$svg$Svg$text(arrow)
+							])),
+						$elm$svg$Svg$text(
+						name + (' (' + ($elm$core$String$fromInt(count) + ')')))
 					])),
 			A2(
 				$elm$core$List$map,
@@ -7426,7 +7439,18 @@ var $author$project$Main$renderGroupHeader = F7(
 							]),
 						_List_fromArray(
 							[
-								$elm$svg$Svg$text(label)
+								A2(
+								$elm$svg$Svg$tspan,
+								_List_fromArray(
+									[
+										$elm$svg$Svg$Attributes$class('chevron')
+									]),
+								_List_fromArray(
+									[
+										$elm$svg$Svg$text(arrow)
+									])),
+								$elm$svg$Svg$text(
+								name + (' (' + ($elm$core$String$fromInt(count) + ')')))
 							]))
 					]))
 			]);
