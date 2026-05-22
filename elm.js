@@ -7364,38 +7364,38 @@ var $elm$svg$Svg$tspan = $elm$svg$Svg$trustedNode('tspan');
 var $elm$svg$Svg$Attributes$width = _VirtualDom_attribute('width');
 var $author$project$Main$renderGroupHeader = F7(
 	function (model, axis, name, collapsed, count, groupRisks, y) {
-		var arrow = collapsed ? '▸ ' : '▾ ';
-		var label = arrow + (name + (' (' + ($elm$core$String$fromInt(count) + ')')));
+		var labelText = name + (' (' + ($elm$core$String$fromInt(count) + ') '));
+		var arrow = collapsed ? '▸' : '▾';
+		var labelEl = A2(
+			$elm$svg$Svg$text_,
+			_List_fromArray(
+				[
+					$elm$svg$Svg$Attributes$x(
+					$elm$core$String$fromFloat($author$project$Main$padLeft - 10)),
+					$elm$svg$Svg$Attributes$y(
+					$elm$core$String$fromFloat(y + 4)),
+					$elm$svg$Svg$Attributes$class('group-header-label'),
+					$elm$svg$Svg$Attributes$textAnchor('end'),
+					$elm$svg$Svg$Events$onClick(
+					$author$project$Main$ToggleGroup(name))
+				]),
+			_List_fromArray(
+				[
+					$elm$svg$Svg$text(labelText),
+					A2(
+					$elm$svg$Svg$tspan,
+					_List_fromArray(
+						[
+							$elm$svg$Svg$Attributes$class('chevron')
+						]),
+					_List_fromArray(
+						[
+							$elm$svg$Svg$text(arrow)
+						]))
+				]));
 		return collapsed ? A2(
 			$elm$core$List$cons,
-			A2(
-				$elm$svg$Svg$text_,
-				_List_fromArray(
-					[
-						$elm$svg$Svg$Attributes$x(
-						$elm$core$String$fromFloat($author$project$Main$padLeft - 10)),
-						$elm$svg$Svg$Attributes$y(
-						$elm$core$String$fromFloat(y + 4)),
-						$elm$svg$Svg$Attributes$class('group-header-label collapsed-label'),
-						$elm$svg$Svg$Attributes$textAnchor('end'),
-						$elm$svg$Svg$Events$onClick(
-						$author$project$Main$ToggleGroup(name))
-					]),
-				_List_fromArray(
-					[
-						A2(
-						$elm$svg$Svg$tspan,
-						_List_fromArray(
-							[
-								$elm$svg$Svg$Attributes$class('chevron')
-							]),
-						_List_fromArray(
-							[
-								$elm$svg$Svg$text(arrow)
-							])),
-						$elm$svg$Svg$text(
-						name + (' (' + ($elm$core$String$fromInt(count) + ')')))
-					])),
+			labelEl,
 			A2(
 				$elm$core$List$map,
 				A3($author$project$Main$dot, model, axis, y),
@@ -7426,32 +7426,7 @@ var $author$project$Main$renderGroupHeader = F7(
 								$elm$svg$Svg$Attributes$class('group-header-bg')
 							]),
 						_List_Nil),
-						A2(
-						$elm$svg$Svg$text_,
-						_List_fromArray(
-							[
-								$elm$svg$Svg$Attributes$x(
-								$elm$core$String$fromFloat(8)),
-								$elm$svg$Svg$Attributes$y(
-								$elm$core$String$fromFloat(y + 4)),
-								$elm$svg$Svg$Attributes$class('group-header-label'),
-								$elm$svg$Svg$Attributes$textAnchor('start')
-							]),
-						_List_fromArray(
-							[
-								A2(
-								$elm$svg$Svg$tspan,
-								_List_fromArray(
-									[
-										$elm$svg$Svg$Attributes$class('chevron')
-									]),
-								_List_fromArray(
-									[
-										$elm$svg$Svg$text(arrow)
-									])),
-								$elm$svg$Svg$text(
-								name + (' (' + ($elm$core$String$fromInt(count) + ')')))
-							]))
+						labelEl
 					]))
 			]);
 	});

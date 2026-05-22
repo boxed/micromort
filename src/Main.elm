@@ -1051,28 +1051,32 @@ renderGroupHeader model axis name collapsed count groupRisks y =
     let
         arrow =
             if collapsed then
-                "▸ "
+                "▸"
 
             else
-                "▾ "
+                "▾"
 
-        label =
-            arrow ++ name ++ " (" ++ String.fromInt count ++ ")"
+        labelText =
+            name ++ " (" ++ String.fromInt count ++ ") "
+
+        -- Label as a single right-aligned text element with the chevron as
+        -- the last character. textAnchor "end" anchors the rightmost glyph
+        -- (the chevron) to padLeft - 10 so chevrons line up vertically
+        -- across all groups regardless of label length.
+        labelEl =
+            text_
+                [ SA.x (String.fromFloat (padLeft - 10))
+                , SA.y (String.fromFloat (y + 4))
+                , SA.class "group-header-label"
+                , SA.textAnchor "end"
+                , SE.onClick (ToggleGroup name)
+                ]
+                [ Svg.text labelText
+                , tspan [ SA.class "chevron" ] [ Svg.text arrow ]
+                ]
     in
     if collapsed then
-        -- Render the collapsed group as a single row: label on the left, all
-        -- the group's dots inlined on the same row keeping their own colors.
-        text_
-            [ SA.x (String.fromFloat (padLeft - 10))
-            , SA.y (String.fromFloat (y + 4))
-            , SA.class "group-header-label collapsed-label"
-            , SA.textAnchor "end"
-            , SE.onClick (ToggleGroup name)
-            ]
-            [ tspan [ SA.class "chevron" ] [ Svg.text arrow ]
-            , Svg.text (name ++ " (" ++ String.fromInt count ++ ")")
-            ]
-            :: List.map (dot model axis y) groupRisks
+        labelEl :: List.map (dot model axis y) groupRisks
 
     else
         [ g
@@ -1087,15 +1091,7 @@ renderGroupHeader model axis name collapsed count groupRisks y =
                 , SA.class "group-header-bg"
                 ]
                 []
-            , text_
-                [ SA.x (String.fromFloat 8)
-                , SA.y (String.fromFloat (y + 4))
-                , SA.class "group-header-label"
-                , SA.textAnchor "start"
-                ]
-                [ tspan [ SA.class "chevron" ] [ Svg.text arrow ]
-                , Svg.text (name ++ " (" ++ String.fromInt count ++ ")")
-                ]
+            , labelEl
             ]
         ]
 
