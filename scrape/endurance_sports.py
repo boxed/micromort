@@ -82,7 +82,7 @@ def ingest(conn) -> int:
                 conn,
                 slug=f"end:{slug}",
                 name=name,
-                category="activity",
+                category="sports",
                 micromorts=from_deaths_per(deaths, per_n),
                 exposure=exposure,
                 exposure_detail=note,

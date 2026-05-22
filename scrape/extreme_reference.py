@@ -36,7 +36,7 @@ ROWS = [
     ("horse",
      "horse-riding-rider-year",
      "Horseback riding (per rider, per year)",
-     "activity", from_one_in(10_000), "per_year",
+     "sports", from_one_in(10_000), "per_year",
      "~1 in 10,000 riders/year",
      "Cited risk to active riders. Head/neck injuries dominate.",
      ("equestrian", "outdoor")),

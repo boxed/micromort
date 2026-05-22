@@ -98,7 +98,11 @@ def ingest(conn) -> int:
                 conn,
                 slug=f"xtr:{slug}",
                 name=name,
-                category="parachute" if "elastic" in tags else "activity",
+                category=(
+                    "parachute" if "elastic" in tags
+                    else "sports" if "extreme-sports" in tags
+                    else "activity"
+                ),
                 micromorts=from_deaths_per(deaths, per_n),
                 exposure=exposure,
                 exposure_detail=note,

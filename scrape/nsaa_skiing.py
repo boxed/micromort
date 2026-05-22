@@ -50,7 +50,7 @@ def ingest(conn) -> int:
                 conn,
                 slug=f"nsaa:{suffix}",
                 name=name,
-                category="activity",
+                category="sports",
                 micromorts=from_deaths_per(deaths, per_n),
                 exposure="per_event",
                 exposure_detail=note,

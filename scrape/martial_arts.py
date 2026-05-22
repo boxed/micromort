@@ -105,7 +105,7 @@ def ingest(conn) -> int:
                 conn,
                 slug=f"ma:{slug}",
                 name=name,
-                category="activity",
+                category="sports",
                 micromorts=mm,
                 exposure=exposure,
                 exposure_detail=note,

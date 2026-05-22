@@ -22,7 +22,7 @@ CREATE TABLE IF NOT EXISTS risks (
     slug            TEXT UNIQUE NOT NULL,    -- stable identifier
     name            TEXT NOT NULL,
     description     TEXT,
-    category        TEXT NOT NULL,           -- transport | activity | disease | occupation | environmental | medical | violence | misc
+    category        TEXT NOT NULL,           -- transport | activity | sports | disease | occupation | environmental | medical | violence | misc
     micromorts      REAL NOT NULL,           -- normalized risk
     exposure        TEXT NOT NULL,           -- per_event | per_hour | per_km | per_mile | per_trip | per_year | lifetime | per_day | per_jump | per_dive | per_climb
     exposure_detail TEXT,                    -- "one jump", "one marathon", "one year, age 25–34, US", ...

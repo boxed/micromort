@@ -81,7 +81,7 @@ RISKS: list[dict] = [
     dict(
         slug="marathon-running",
         name="Running a marathon",
-        category="activity",
+        category="sports",
         micromorts=7.0,
         exposure="per_event",
         exposure_detail="One marathon (sudden cardiac death risk during race)",
@@ -106,7 +106,7 @@ RISKS: list[dict] = [
     dict(
         slug="mountaineering-everest",
         name="Climbing Mount Everest (summit attempt)",
-        category="activity",
+        category="sports",
         micromorts=37_932.0,
         exposure="per_climb",
         exposure_detail="One Everest summit attempt above base camp",
@@ -121,7 +121,7 @@ RISKS: list[dict] = [
     dict(
         slug="mountaineering-himalayan-8000m",
         name="Himalayan 8000m climb",
-        category="activity",
+        category="sports",
         micromorts=43_000.0,
         exposure="per_climb",
         exposure_detail="One climb above 8,000 m (excluding Everest)",
