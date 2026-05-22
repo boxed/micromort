@@ -155,6 +155,20 @@ html, body {
   font-size: 0.85rem;
 }
 
+.category-group {
+  margin: 0.4rem 0 0.6rem;
+}
+.category-group-label {
+  font-size: 0.7rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--muted);
+  opacity: 0.85;
+  margin: 0.35rem 0 0.2rem;
+  padding-left: 0.1rem;
+}
+
 @media (max-width: 800px) {
   .filter-group ul {
     flex-direction: row;

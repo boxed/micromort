@@ -3,7 +3,7 @@ module Main exposing (main)
 import Browser
 import Browser.Navigation as Nav
 import Dict exposing (Dict)
-import Html exposing (Html, a, button, div, footer, h1, h2, header, input, label, li, main_, p, span, text, ul)
+import Html exposing (Html, a, button, div, footer, h1, h2, h3, header, input, label, li, main_, p, span, text, ul)
 import Html.Attributes as A exposing (checked, class, href, placeholder, target, type_, value)
 import Html.Events exposing (onCheck, onClick, onInput, onMouseLeave, onMouseOver)
 import Http
@@ -440,7 +440,7 @@ viewLoaded model risks =
                 ]
                 []
             , scaleToggle model.scale
-            , filterGroup "Category" model.categoryFilter ToggleCategory allCategories
+            , groupedCategoryFilter model.categoryFilter allCategories
             , filterGroup "Exposure" model.exposureFilter ToggleExposure allExposures
             , button [ class "clear", onClick ClearFilters ] [ text "Clear filters" ]
             , div [ class "count" ]
@@ -494,22 +494,109 @@ filterGroup title selected toMsg options =
     div [ class "filter-group" ]
         [ h2 [] [ text title ]
         , ul []
-            (List.map
-                (\opt ->
-                    li []
-                        [ label []
-                            [ input
-                                [ type_ "checkbox"
-                                , checked (Set.member opt selected)
-                                , onCheck (toMsg opt)
-                                ]
-                                []
-                            , span [ class ("badge cat-" ++ opt) ] [ text opt ]
-                            ]
-                        ]
+            (List.map (filterOption selected toMsg) options)
+        ]
+
+
+filterOption : Set String -> (String -> Bool -> Msg) -> String -> Html Msg
+filterOption selected toMsg opt =
+    li []
+        [ label []
+            [ input
+                [ type_ "checkbox"
+                , checked (Set.member opt selected)
+                , onCheck (toMsg opt)
+                ]
+                []
+            , span [ class ("badge cat-" ++ opt) ] [ text opt ]
+            ]
+        ]
+
+
+{-| Hierarchical grouping for the category filter sidebar. Each category
+belongs to exactly one parent group. Categories present in the data but
+not listed here fall through to an "Other" section so they remain visible.
+-}
+categoryGroups : List ( String, List String )
+categoryGroups =
+    [ ( "Health & Medicine"
+      , [ "disease", "cancer", "cardiovascular", "infectious", "pandemic"
+        , "childbirth", "pediatric", "surgery", "medical", "radiation"
+        ]
+      )
+    , ( "Lifestyle"
+      , [ "lifestyle", "drugs", "food" ]
+      )
+    , ( "Sports & Recreation"
+      , [ "sports", "martial arts", "climbing", "motor sport", "parachute", "activity" ]
+      )
+    , ( "Transport"
+      , [ "transport", "aviation", "space" ]
+      )
+    , ( "Environment & Hazards"
+      , [ "environmental", "weather", "animal", "pollution", "falls", "drowning", "nuclear", "stampede" ]
+      )
+    , ( "Violence & Conflict"
+      , [ "violence", "suicide", "war", "terrorism", "execution", "femicide", "police" ]
+      )
+    , ( "Work"
+      , [ "occupation" ]
+      )
+    , ( "Baselines"
+      , [ "baseline today", "baseline 1700s", "baseline 1800s", "baseline 1900s", "baseline hunter-gatherer" ]
+      )
+    , ( "Future"
+      , [ "future" ]
+      )
+    ]
+
+
+groupedCategoryFilter : Set String -> List String -> Html Msg
+groupedCategoryFilter selected existing =
+    let
+        existingSet =
+            Set.fromList existing
+
+        groupedHere =
+            List.concatMap Tuple.second categoryGroups
+                |> Set.fromList
+
+        sections =
+            List.filterMap
+                (\( groupName, cats ) ->
+                    case List.filter (\c -> Set.member c existingSet) cats of
+                        [] ->
+                            Nothing
+
+                        present ->
+                            Just ( groupName, present )
                 )
-                options
-            )
+                categoryGroups
+
+        leftover =
+            existing
+                |> List.filter (\c -> not (Set.member c groupedHere))
+
+        allSections =
+            if List.isEmpty leftover then
+                sections
+
+            else
+                sections ++ [ ( "Other", List.sort leftover ) ]
+    in
+    div [ class "filter-group" ]
+        [ h2 [] [ text "Category" ]
+        , div [ class "category-groups" ]
+            (List.map (viewCategoryGroup selected) allSections)
+        ]
+
+
+viewCategoryGroup : Set String -> ( String, List String ) -> Html Msg
+viewCategoryGroup selected ( groupName, cats ) =
+    div [ class "category-group" ]
+        [ h3 [ class "category-group-label" ] [ text groupName ]
+        , ul []
+            (List.map (filterOption selected ToggleCategory) cats)
         ]
 
 
