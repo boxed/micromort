@@ -5402,6 +5402,12 @@ var $author$project$Main$GotData = function (a) {
 	return {$: 'GotData', a: a};
 };
 var $author$project$Main$Loading = {$: 'Loading'};
+var $elm$core$Set$Set_elm_builtin = function (a) {
+	return {$: 'Set_elm_builtin', a: a};
+};
+var $elm$core$Dict$RBEmpty_elm_builtin = {$: 'RBEmpty_elm_builtin'};
+var $elm$core$Dict$empty = $elm$core$Dict$RBEmpty_elm_builtin;
+var $elm$core$Set$empty = $elm$core$Set$Set_elm_builtin($elm$core$Dict$empty);
 var $elm$json$Json$Decode$decodeString = _Json_runOnString;
 var $elm$http$Http$BadStatus_ = F2(
 	function (a, b) {
@@ -5422,8 +5428,6 @@ var $elm$http$Http$Sending = function (a) {
 	return {$: 'Sending', a: a};
 };
 var $elm$http$Http$Timeout_ = {$: 'Timeout_'};
-var $elm$core$Dict$RBEmpty_elm_builtin = {$: 'RBEmpty_elm_builtin'};
-var $elm$core$Dict$empty = $elm$core$Dict$RBEmpty_elm_builtin;
 var $elm$core$Maybe$isJust = function (maybe) {
 	if (maybe.$ === 'Just') {
 		return true;
@@ -6197,10 +6201,6 @@ var $elm$core$Basics$composeL = F3(
 		return g(
 			f(x));
 	});
-var $elm$core$Set$Set_elm_builtin = function (a) {
-	return {$: 'Set_elm_builtin', a: a};
-};
-var $elm$core$Set$empty = $elm$core$Set$Set_elm_builtin($elm$core$Dict$empty);
 var $elm$core$List$filter = F2(
 	function (isGood, list) {
 		return A3(
@@ -6424,6 +6424,7 @@ var $author$project$Main$init = F3(
 		return _Utils_Tuple2(
 			{
 				categoryFilter: p.categories,
+				collapsedGroups: $elm$core$Set$empty,
 				exposureFilter: p.exposures,
 				hovered: $elm$core$Maybe$Nothing,
 				key: key,
@@ -6505,6 +6506,20 @@ var $author$project$Main$httpError = function (e) {
 	}
 };
 var $elm$browser$Browser$Navigation$load = _Browser_load;
+var $elm$core$Dict$member = F2(
+	function (key, dict) {
+		var _v0 = A2($elm$core$Dict$get, key, dict);
+		if (_v0.$ === 'Just') {
+			return true;
+		} else {
+			return false;
+		}
+	});
+var $elm$core$Set$member = F2(
+	function (key, _v0) {
+		var dict = _v0.a;
+		return A2($elm$core$Dict$member, key, dict);
+	});
 var $elm$core$Platform$Cmd$batch = _Platform_batch;
 var $elm$core$Platform$Cmd$none = $elm$core$Platform$Cmd$batch(_List_Nil);
 var $elm$core$Set$remove = F2(
@@ -6689,6 +6704,15 @@ var $author$project$Main$update = F2(
 					_Utils_update(
 						model,
 						{scale: s}));
+			case 'ToggleGroup':
+				var g = msg.a;
+				return _Utils_Tuple2(
+					_Utils_update(
+						model,
+						{
+							collapsedGroups: A2($elm$core$Set$member, g, model.collapsedGroups) ? A2($elm$core$Set$remove, g, model.collapsedGroups) : A2($elm$core$Set$insert, g, model.collapsedGroups)
+						}),
+					$elm$core$Platform$Cmd$none);
 			case 'UrlChanged':
 				return _Utils_Tuple2(model, $elm$core$Platform$Cmd$none);
 			default:
@@ -6727,20 +6751,6 @@ var $author$project$Main$QueryChanged = function (a) {
 var $author$project$Main$ToggleExposure = F2(
 	function (a, b) {
 		return {$: 'ToggleExposure', a: a, b: b};
-	});
-var $elm$core$Dict$member = F2(
-	function (key, dict) {
-		var _v0 = A2($elm$core$Dict$get, key, dict);
-		if (_v0.$ === 'Just') {
-			return true;
-		} else {
-			return false;
-		}
-	});
-var $elm$core$Set$member = F2(
-	function (key, _v0) {
-		var dict = _v0.a;
-		return A2($elm$core$Dict$member, key, dict);
 	});
 var $elm$core$String$toLower = _String_toLower;
 var $elm$core$String$trim = _String_trim;
@@ -6904,23 +6914,53 @@ var $author$project$Main$buildAxis = F2(
 			};
 		}
 	});
-var $author$project$Main$categoryRow = F3(
-	function (_v0, risks, cat) {
-		return _Utils_Tuple2(
-			cat,
-			A2(
-				$elm$core$List$filter,
-				function (r) {
-					return _Utils_eq(r.category, cat);
-				},
-				risks));
+var $author$project$Main$CategoryRow = F2(
+	function (a, b) {
+		return {$: 'CategoryRow', a: a, b: b};
 	});
-var $author$project$Main$chartWidth = 900;
-var $elm$svg$Svg$Attributes$class = _VirtualDom_attribute('class');
-var $elm$core$String$fromFloat = _String_fromNumber;
-var $author$project$Main$padBottom = 40;
-var $author$project$Main$padTop = 30;
-var $author$project$Main$rowHeight = 30;
+var $author$project$Main$GroupHeader = F3(
+	function (a, b, c) {
+		return {$: 'GroupHeader', a: a, b: b, c: c};
+	});
+var $author$project$Main$categoryGroups = _List_fromArray(
+	[
+		_Utils_Tuple2(
+		'Health & Medicine',
+		_List_fromArray(
+			['disease', 'cancer', 'cardiovascular', 'infectious', 'pandemic', 'childbirth', 'pediatric', 'surgery', 'medical', 'radiation'])),
+		_Utils_Tuple2(
+		'Lifestyle',
+		_List_fromArray(
+			['lifestyle', 'drugs', 'food'])),
+		_Utils_Tuple2(
+		'Sports & Recreation',
+		_List_fromArray(
+			['sports', 'martial arts', 'climbing', 'motor sport', 'parachute', 'activity'])),
+		_Utils_Tuple2(
+		'Transport',
+		_List_fromArray(
+			['transport', 'aviation', 'space'])),
+		_Utils_Tuple2(
+		'Environment & Hazards',
+		_List_fromArray(
+			['environmental', 'weather', 'animal', 'pollution', 'falls', 'drowning', 'nuclear', 'stampede'])),
+		_Utils_Tuple2(
+		'Violence & Conflict',
+		_List_fromArray(
+			['violence', 'suicide', 'war', 'terrorism', 'execution', 'femicide', 'police'])),
+		_Utils_Tuple2(
+		'Work',
+		_List_fromArray(
+			['occupation'])),
+		_Utils_Tuple2(
+		'Baselines',
+		_List_fromArray(
+			['baseline today', 'baseline 1700s', 'baseline 1800s', 'baseline 1900s', 'baseline hunter-gatherer'])),
+		_Utils_Tuple2(
+		'Future',
+		_List_fromArray(
+			['future']))
+	]);
 var $elm$core$List$append = F2(
 	function (xs, ys) {
 		if (!ys.b) {
@@ -6931,6 +6971,120 @@ var $elm$core$List$append = F2(
 	});
 var $elm$core$List$concat = function (lists) {
 	return A3($elm$core$List$foldr, $elm$core$List$append, _List_Nil, lists);
+};
+var $elm$core$List$concatMap = F2(
+	function (f, list) {
+		return $elm$core$List$concat(
+			A2($elm$core$List$map, f, list));
+	});
+var $elm$core$List$isEmpty = function (xs) {
+	if (!xs.b) {
+		return true;
+	} else {
+		return false;
+	}
+};
+var $elm$core$Tuple$second = function (_v0) {
+	var y = _v0.b;
+	return y;
+};
+var $elm$core$List$sortBy = _List_sortBy;
+var $elm$core$List$sort = function (xs) {
+	return A2($elm$core$List$sortBy, $elm$core$Basics$identity, xs);
+};
+var $author$project$Main$buildChartRows = F2(
+	function (model, risks) {
+		var toRows = function (_v2) {
+			var groupName = _v2.a;
+			var cats = _v2.b;
+			var collapsed = A2($elm$core$Set$member, groupName, model.collapsedGroups);
+			var catSet = $elm$core$Set$fromList(cats);
+			var groupCount = $elm$core$List$length(
+				A2(
+					$elm$core$List$filter,
+					function (r) {
+						return A2($elm$core$Set$member, r.category, catSet);
+					},
+					risks));
+			var catRows = A2(
+				$elm$core$List$map,
+				function (c) {
+					return A2(
+						$author$project$Main$CategoryRow,
+						c,
+						A2(
+							$elm$core$List$filter,
+							function (r) {
+								return _Utils_eq(r.category, c);
+							},
+							risks));
+				},
+				cats);
+			return collapsed ? _List_fromArray(
+				[
+					A3($author$project$Main$GroupHeader, groupName, true, groupCount)
+				]) : A2(
+				$elm$core$List$cons,
+				A3($author$project$Main$GroupHeader, groupName, false, groupCount),
+				catRows);
+		};
+		var presentCats = $elm$core$Set$fromList(
+			A2(
+				$elm$core$List$map,
+				function ($) {
+					return $.category;
+				},
+				risks));
+		var sectionsFromGroups = A2(
+			$elm$core$List$filterMap,
+			function (_v0) {
+				var groupName = _v0.a;
+				var cats = _v0.b;
+				var present = A2(
+					$elm$core$List$filter,
+					function (c) {
+						return A2($elm$core$Set$member, c, presentCats);
+					},
+					cats);
+				if (!present.b) {
+					return $elm$core$Maybe$Nothing;
+				} else {
+					return $elm$core$Maybe$Just(
+						_Utils_Tuple2(groupName, present));
+				}
+			},
+			$author$project$Main$categoryGroups);
+		var groupedHere = $elm$core$Set$fromList(
+			A2($elm$core$List$concatMap, $elm$core$Tuple$second, $author$project$Main$categoryGroups));
+		var leftover = $elm$core$List$sort(
+			A2(
+				$elm$core$List$filter,
+				function (c) {
+					return !A2($elm$core$Set$member, c, groupedHere);
+				},
+				$elm$core$Set$toList(presentCats)));
+		var allSections = $elm$core$List$isEmpty(leftover) ? sectionsFromGroups : _Utils_ap(
+			sectionsFromGroups,
+			_List_fromArray(
+				[
+					_Utils_Tuple2('Other', leftover)
+				]));
+		return A2($elm$core$List$concatMap, toRows, allSections);
+	});
+var $author$project$Main$chartWidth = 900;
+var $elm$svg$Svg$Attributes$class = _VirtualDom_attribute('class');
+var $elm$core$String$fromFloat = _String_fromNumber;
+var $author$project$Main$padBottom = 40;
+var $author$project$Main$padTop = 30;
+var $elm$core$String$replace = F3(
+	function (before, after, string) {
+		return A2(
+			$elm$core$String$join,
+			after,
+			A2($elm$core$String$split, before, string));
+	});
+var $author$project$Main$catClass = function (cat) {
+	return 'cat-' + A3($elm$core$String$replace, ' ', '-', cat);
 };
 var $author$project$Main$Hover = function (a) {
 	return {$: 'Hover', a: a};
@@ -7033,13 +7187,6 @@ var $author$project$Main$formatMicromorts = function (m) {
 	return (m >= 1000) ? $author$project$Main$formatInt(
 		$elm$core$Basics$round(m)) : ((m >= 10) ? A2($author$project$Main$toFixed, 1, m) : ((m >= 1) ? A2($author$project$Main$toFixed, 2, m) : ((m >= 0.01) ? A2($author$project$Main$toFixed, 3, m) : A2($author$project$Main$toFixed, 5, m))));
 };
-var $elm$core$String$replace = F3(
-	function (before, after, string) {
-		return A2(
-			$elm$core$String$join,
-			after,
-			A2($elm$core$String$split, before, string));
-	});
 var $author$project$Main$humanizeExposure = function (e) {
 	switch (e) {
 		case 'per_event':
@@ -7146,7 +7293,7 @@ var $author$project$Main$dot = F4(
 					$elm$svg$Svg$Attributes$r(
 					(isHovered || isSelected) ? '8' : '5'),
 					$elm$svg$Svg$Attributes$class(
-					'dot cat-' + (r.category + (isSelected ? ' selected' : ''))),
+					'dot ' + ($author$project$Main$catClass(r.category) + (isSelected ? ' selected' : ''))),
 					$elm$svg$Svg$Events$onMouseOver(
 					$author$project$Main$Hover(
 						$elm$core$Maybe$Just(r.slug))),
@@ -7172,52 +7319,119 @@ var $elm$svg$Svg$Attributes$textAnchor = _VirtualDom_attribute('text-anchor');
 var $elm$svg$Svg$text_ = $elm$svg$Svg$trustedNode('text');
 var $elm$svg$Svg$Attributes$x = _VirtualDom_attribute('x');
 var $elm$svg$Svg$Attributes$y = _VirtualDom_attribute('y');
-var $author$project$Main$rowYLabelsAndDots = F4(
-	function (model, axis, rows, chartHeight) {
+var $author$project$Main$renderCategoryRow = F5(
+	function (model, axis, cat, rs, y) {
+		return A2(
+			$elm$core$List$cons,
+			A2(
+				$elm$svg$Svg$text_,
+				_List_fromArray(
+					[
+						$elm$svg$Svg$Attributes$x(
+						$elm$core$String$fromFloat($author$project$Main$padLeft - 10)),
+						$elm$svg$Svg$Attributes$y(
+						$elm$core$String$fromFloat(y + 4)),
+						$elm$svg$Svg$Attributes$class(
+						'row-label ' + $author$project$Main$catClass(cat)),
+						$elm$svg$Svg$Attributes$textAnchor('end')
+					]),
+				_List_fromArray(
+					[
+						$elm$svg$Svg$text(cat)
+					])),
+			A2(
+				$elm$core$List$map,
+				A3($author$project$Main$dot, model, axis, y),
+				rs));
+	});
+var $author$project$Main$ToggleGroup = function (a) {
+	return {$: 'ToggleGroup', a: a};
+};
+var $elm$svg$Svg$g = $elm$svg$Svg$trustedNode('g');
+var $author$project$Main$groupClass = function (g) {
+	return 'group-' + $elm$core$String$toLower(
+		A3(
+			$elm$core$String$replace,
+			' ',
+			'-',
+			A3($elm$core$String$replace, '&', 'and', g)));
+};
+var $elm$svg$Svg$Attributes$height = _VirtualDom_attribute('height');
+var $elm$svg$Svg$rect = $elm$svg$Svg$trustedNode('rect');
+var $author$project$Main$rowHeight = 30;
+var $elm$svg$Svg$Attributes$width = _VirtualDom_attribute('width');
+var $author$project$Main$renderGroupHeader = F4(
+	function (name, collapsed, count, y) {
+		var arrow = collapsed ? '▸ ' : '▾ ';
+		var label = arrow + (name + (' (' + ($elm$core$String$fromInt(count) + ')')));
+		return A2(
+			$elm$svg$Svg$g,
+			_List_fromArray(
+				[
+					$elm$svg$Svg$Attributes$class(
+					'group-header ' + ($author$project$Main$groupClass(name) + (collapsed ? ' collapsed' : ''))),
+					$elm$svg$Svg$Events$onClick(
+					$author$project$Main$ToggleGroup(name))
+				]),
+			_List_fromArray(
+				[
+					A2(
+					$elm$svg$Svg$rect,
+					_List_fromArray(
+						[
+							$elm$svg$Svg$Attributes$x('0'),
+							$elm$svg$Svg$Attributes$y(
+							$elm$core$String$fromFloat((y - ($author$project$Main$rowHeight / 2)) + 1)),
+							$elm$svg$Svg$Attributes$width(
+							$elm$core$String$fromFloat($author$project$Main$chartWidth)),
+							$elm$svg$Svg$Attributes$height(
+							$elm$core$String$fromFloat($author$project$Main$rowHeight - 2)),
+							$elm$svg$Svg$Attributes$class('group-header-bg')
+						]),
+					_List_Nil),
+					A2(
+					$elm$svg$Svg$text_,
+					_List_fromArray(
+						[
+							$elm$svg$Svg$Attributes$x(
+							$elm$core$String$fromFloat(8)),
+							$elm$svg$Svg$Attributes$y(
+							$elm$core$String$fromFloat(y + 4)),
+							$elm$svg$Svg$Attributes$class('group-header-label'),
+							$elm$svg$Svg$Attributes$textAnchor('start')
+						]),
+					_List_fromArray(
+						[
+							$elm$svg$Svg$text(label)
+						]))
+				]));
+	});
+var $author$project$Main$renderChartRows = F3(
+	function (model, axis, rows) {
 		return $elm$core$List$concat(
 			A2(
 				$elm$core$List$indexedMap,
 				F2(
-					function (i, _v0) {
-						var cat = _v0.a;
-						var rs = _v0.b;
+					function (i, r) {
 						var y = $author$project$Main$padTop + ((i + 0.5) * $author$project$Main$rowHeight);
-						return A2(
-							$elm$core$List$cons,
-							A2(
-								$elm$svg$Svg$text_,
-								_List_fromArray(
-									[
-										$elm$svg$Svg$Attributes$x(
-										$elm$core$String$fromFloat($author$project$Main$padLeft - 10)),
-										$elm$svg$Svg$Attributes$y(
-										$elm$core$String$fromFloat(y + 4)),
-										$elm$svg$Svg$Attributes$class('row-label cat-' + cat),
-										$elm$svg$Svg$Attributes$textAnchor('end')
-									]),
-								_List_fromArray(
-									[
-										$elm$svg$Svg$text(cat)
-									])),
-							A2(
-								$elm$core$List$map,
-								A3($author$project$Main$dot, model, axis, y),
-								rs));
+						if (r.$ === 'GroupHeader') {
+							var name = r.a;
+							var collapsed = r.b;
+							var count = r.c;
+							return _List_fromArray(
+								[
+									A4($author$project$Main$renderGroupHeader, name, collapsed, count, y)
+								]);
+						} else {
+							var cat = r.a;
+							var rs = r.b;
+							return A5($author$project$Main$renderCategoryRow, model, axis, cat, rs, y);
+						}
 					}),
 				rows));
 	});
 var $elm$svg$Svg$svg = $elm$svg$Svg$trustedNode('svg');
-var $author$project$Main$uniqueSorted = function (xs) {
-	return $elm$core$Set$toList(
-		$elm$core$Set$fromList(xs));
-};
 var $elm$svg$Svg$Attributes$viewBox = _VirtualDom_attribute('viewBox');
-var $elm$core$List$concatMap = F2(
-	function (f, list) {
-		return $elm$core$List$concat(
-			A2($elm$core$List$map, f, list));
-	});
-var $elm$svg$Svg$g = $elm$svg$Svg$trustedNode('g');
 var $elm$svg$Svg$line = $elm$svg$Svg$trustedNode('line');
 var $author$project$Main$formatTickValue = function (v) {
 	if (v >= 1000) {
@@ -7385,16 +7599,7 @@ var $author$project$Main$xAxis = F2(
 	});
 var $author$project$Main$chart = F2(
 	function (model, risks) {
-		var rows = A2(
-			$elm$core$List$map,
-			A2($author$project$Main$categoryRow, model, risks),
-			$author$project$Main$uniqueSorted(
-				A2(
-					$elm$core$List$map,
-					function ($) {
-						return $.category;
-					},
-					risks)));
+		var rows = A2($author$project$Main$buildChartRows, model, risks);
 		var nRows = A2(
 			$elm$core$Basics$max,
 			1,
@@ -7420,7 +7625,7 @@ var $author$project$Main$chart = F2(
 					A2(
 						$elm$core$List$cons,
 						A2($author$project$Main$xAxis, axis, chartHeight),
-						A4($author$project$Main$rowYLabelsAndDots, model, axis, rows, chartHeight)))
+						A3($author$project$Main$renderChartRows, model, axis, rows)))
 				]));
 	});
 var $author$project$Main$findBy = function (slug) {
@@ -7504,13 +7709,6 @@ var $author$project$Main$viewSource = function (s) {
 		} else {
 			return $elm$html$Html$text('');
 		}
-	}
-};
-var $elm$core$List$isEmpty = function (xs) {
-	if (!xs.b) {
-		return true;
-	} else {
-		return false;
 	}
 };
 var $author$project$Main$viewTags = function (ts) {
@@ -7621,7 +7819,8 @@ var $author$project$Main$detailPanel = F2(
 								$elm$html$Html$span,
 								_List_fromArray(
 									[
-										$elm$html$Html$Attributes$class('badge cat-' + r.category)
+										$elm$html$Html$Attributes$class(
+										'badge ' + $author$project$Main$catClass(r.category))
 									]),
 								_List_fromArray(
 									[
@@ -7715,7 +7914,8 @@ var $author$project$Main$filterOption = F3(
 							$elm$html$Html$span,
 							_List_fromArray(
 								[
-									$elm$html$Html$Attributes$class('badge cat-' + opt)
+									$elm$html$Html$Attributes$class(
+									'badge ' + $author$project$Main$catClass(opt))
 								]),
 							_List_fromArray(
 								[
@@ -7751,53 +7951,6 @@ var $author$project$Main$filterGroup = F4(
 						options))
 				]));
 	});
-var $author$project$Main$categoryGroups = _List_fromArray(
-	[
-		_Utils_Tuple2(
-		'Health & Medicine',
-		_List_fromArray(
-			['disease', 'cancer', 'cardiovascular', 'infectious', 'pandemic', 'childbirth', 'pediatric', 'surgery', 'medical', 'radiation'])),
-		_Utils_Tuple2(
-		'Lifestyle',
-		_List_fromArray(
-			['lifestyle', 'drugs', 'food'])),
-		_Utils_Tuple2(
-		'Sports & Recreation',
-		_List_fromArray(
-			['sports', 'martial arts', 'climbing', 'motor sport', 'parachute', 'activity'])),
-		_Utils_Tuple2(
-		'Transport',
-		_List_fromArray(
-			['transport', 'aviation', 'space'])),
-		_Utils_Tuple2(
-		'Environment & Hazards',
-		_List_fromArray(
-			['environmental', 'weather', 'animal', 'pollution', 'falls', 'drowning', 'nuclear', 'stampede'])),
-		_Utils_Tuple2(
-		'Violence & Conflict',
-		_List_fromArray(
-			['violence', 'suicide', 'war', 'terrorism', 'execution', 'femicide', 'police'])),
-		_Utils_Tuple2(
-		'Work',
-		_List_fromArray(
-			['occupation'])),
-		_Utils_Tuple2(
-		'Baselines',
-		_List_fromArray(
-			['baseline today', 'baseline 1700s', 'baseline 1800s', 'baseline 1900s', 'baseline hunter-gatherer'])),
-		_Utils_Tuple2(
-		'Future',
-		_List_fromArray(
-			['future']))
-	]);
-var $elm$core$Tuple$second = function (_v0) {
-	var y = _v0.b;
-	return y;
-};
-var $elm$core$List$sortBy = _List_sortBy;
-var $elm$core$List$sort = function (xs) {
-	return A2($elm$core$List$sortBy, $elm$core$Basics$identity, xs);
-};
 var $author$project$Main$ToggleCategory = F2(
 	function (a, b) {
 		return {$: 'ToggleCategory', a: a, b: b};
@@ -8024,7 +8177,8 @@ var $author$project$Main$row = function (r) {
 				$elm$html$Html$span,
 				_List_fromArray(
 					[
-						$elm$html$Html$Attributes$class('badge cat-' + r.category)
+						$elm$html$Html$Attributes$class(
+						'badge ' + $author$project$Main$catClass(r.category))
 					]),
 				_List_fromArray(
 					[
@@ -8164,6 +8318,10 @@ var $author$project$Main$scaleToggle = function (current) {
 							]))
 					]))
 			]));
+};
+var $author$project$Main$uniqueSorted = function (xs) {
+	return $elm$core$Set$toList(
+		$elm$core$Set$fromList(xs));
 };
 var $elm$html$Html$Attributes$value = $elm$html$Html$Attributes$stringProperty('value');
 var $author$project$Main$viewLoaded = F2(

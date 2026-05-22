@@ -8,18 +8,70 @@
   --accent: #7aa2f7;
 
   /* category palette */
-  --cat-baseline: #c0c0c0;
-  --cat-transport: #7aa2f7;
-  --cat-activity: #f7768e;
-  --cat-disease: #bb9af7;
-  --cat-occupation: #e0af68;
-  --cat-environmental: #9ece6a;
-  --cat-medical: #2ac3de;
-  --cat-violence: #ff5370;
-  --cat-drugs: #ff9e64;
-  --cat-food: #d7c97a;
-  --cat-space: #b48ead;
-  --cat-parachute: #f78c6c;
+  /* Category palette — sibling colors per parent group, see Main.elm categoryGroups */
+
+  /* Health & Medicine — purples & pinks (plus cyan for general medical) */
+  --cat-disease:        #bb9af7;
+  --cat-cancer:         #b287cf;
+  --cat-cardiovascular: #d96780;
+  --cat-infectious:     #897dc5;
+  --cat-pandemic:       #6c509c;
+  --cat-childbirth:     #e69bbe;
+  --cat-pediatric:      #f1add0;
+  --cat-surgery:        #c592d6;
+  --cat-medical:        #2ac3de;
+  --cat-radiation:      #b85ec9;
+
+  /* Lifestyle — warm yellows & oranges */
+  --cat-lifestyle:      #d9a85a;
+  --cat-drugs:          #ff9e64;
+  --cat-food:           #d7c97a;
+
+  /* Sports & Recreation — greens + warm outliers */
+  --cat-sports:         #9ece6a;
+  --cat-martial-arts:   #538562;
+  --cat-climbing:       #b0c25c;
+  --cat-motor-sport:    #d96d33;
+  --cat-parachute:      #f78c6c;
+  --cat-activity:       #f7768e;
+
+  /* Transport — blues */
+  --cat-transport:      #7aa2f7;
+  --cat-aviation:       #5db3e8;
+  --cat-space:          #b48ead;
+
+  /* Environment & Hazards — earth tones, water, sky */
+  --cat-environmental:  #8da76b;
+  --cat-weather:        #8fa3b3;
+  --cat-animal:         #c79561;
+  --cat-pollution:      #8c8c5c;
+  --cat-falls:          #b59a78;
+  --cat-drowning:       #4080bf;
+  --cat-nuclear:        #e6b829;
+  --cat-stampede:       #d4663d;
+
+  /* Violence & Conflict — reds */
+  --cat-violence:       #ff5370;
+  --cat-suicide:        #ad5360;
+  --cat-war:            #8e2828;
+  --cat-terrorism:      #d44d3a;
+  --cat-execution:      #601f1f;
+  --cat-femicide:       #d471a0;
+  --cat-police:         #74503c;
+
+  /* Work */
+  --cat-occupation:     #e0af68;
+
+  /* Baselines — gray scale */
+  --cat-baseline-today:            #b8b8b8;
+  --cat-baseline-1700s:            #6b6b6b;
+  --cat-baseline-1800s:            #888888;
+  --cat-baseline-1900s:            #a3a3a3;
+  --cat-baseline-hunter-gatherer:  #565656;
+
+  /* Future / speculative */
+  --cat-future:         #5fb3d6;
+
   --cat-misc: #cfc9c2;
 }
 
@@ -256,6 +308,21 @@ button.clear:hover { background: var(--border); }
 .axis-label, .axis-title { fill: var(--muted); font-size: 11px; font-family: ui-monospace, monospace; }
 .row-label { fill: var(--muted); font-size: 11px; }
 
+.group-header { cursor: pointer; }
+.group-header-bg {
+  fill: rgba(127, 127, 127, 0.08);
+}
+.group-header:hover .group-header-bg {
+  fill: rgba(127, 127, 127, 0.16);
+}
+.group-header-label {
+  fill: var(--fg);
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
 @media (max-width: 800px) {
   /* Keep the chart at its native size and scroll horizontally so axis labels
      and dots stay legible instead of shrinking to ~4px on a phone. */
@@ -287,18 +354,59 @@ button.clear:hover { background: var(--border); }
 .dot:hover { opacity: 1; }
 .dot.selected { stroke: var(--fg); stroke-width: 2; }
 
-.dot.cat-baseline        { fill: var(--cat-baseline); }
-.dot.cat-transport       { fill: var(--cat-transport); }
-.dot.cat-activity        { fill: var(--cat-activity); }
 .dot.cat-disease         { fill: var(--cat-disease); }
-.dot.cat-occupation      { fill: var(--cat-occupation); }
-.dot.cat-environmental   { fill: var(--cat-environmental); }
+.dot.cat-cancer          { fill: var(--cat-cancer); }
+.dot.cat-cardiovascular  { fill: var(--cat-cardiovascular); }
+.dot.cat-infectious      { fill: var(--cat-infectious); }
+.dot.cat-pandemic        { fill: var(--cat-pandemic); }
+.dot.cat-childbirth      { fill: var(--cat-childbirth); }
+.dot.cat-pediatric       { fill: var(--cat-pediatric); }
+.dot.cat-surgery         { fill: var(--cat-surgery); }
 .dot.cat-medical         { fill: var(--cat-medical); }
-.dot.cat-violence        { fill: var(--cat-violence); }
+.dot.cat-radiation       { fill: var(--cat-radiation); }
+
+.dot.cat-lifestyle       { fill: var(--cat-lifestyle); }
 .dot.cat-drugs           { fill: var(--cat-drugs); }
 .dot.cat-food            { fill: var(--cat-food); }
-.dot.cat-space           { fill: var(--cat-space); }
+
+.dot.cat-sports          { fill: var(--cat-sports); }
+.dot.cat-martial-arts    { fill: var(--cat-martial-arts); }
+.dot.cat-climbing        { fill: var(--cat-climbing); }
+.dot.cat-motor-sport     { fill: var(--cat-motor-sport); }
 .dot.cat-parachute       { fill: var(--cat-parachute); }
+.dot.cat-activity        { fill: var(--cat-activity); }
+
+.dot.cat-transport       { fill: var(--cat-transport); }
+.dot.cat-aviation        { fill: var(--cat-aviation); }
+.dot.cat-space           { fill: var(--cat-space); }
+
+.dot.cat-environmental   { fill: var(--cat-environmental); }
+.dot.cat-weather         { fill: var(--cat-weather); }
+.dot.cat-animal          { fill: var(--cat-animal); }
+.dot.cat-pollution       { fill: var(--cat-pollution); }
+.dot.cat-falls           { fill: var(--cat-falls); }
+.dot.cat-drowning        { fill: var(--cat-drowning); }
+.dot.cat-nuclear         { fill: var(--cat-nuclear); }
+.dot.cat-stampede        { fill: var(--cat-stampede); }
+
+.dot.cat-violence        { fill: var(--cat-violence); }
+.dot.cat-suicide         { fill: var(--cat-suicide); }
+.dot.cat-war             { fill: var(--cat-war); }
+.dot.cat-terrorism       { fill: var(--cat-terrorism); }
+.dot.cat-execution       { fill: var(--cat-execution); }
+.dot.cat-femicide        { fill: var(--cat-femicide); }
+.dot.cat-police          { fill: var(--cat-police); }
+
+.dot.cat-occupation      { fill: var(--cat-occupation); }
+
+.dot.cat-baseline-today            { fill: var(--cat-baseline-today); }
+.dot.cat-baseline-1700s            { fill: var(--cat-baseline-1700s); }
+.dot.cat-baseline-1800s            { fill: var(--cat-baseline-1800s); }
+.dot.cat-baseline-1900s            { fill: var(--cat-baseline-1900s); }
+.dot.cat-baseline-hunter-gatherer  { fill: var(--cat-baseline-hunter-gatherer); }
+
+.dot.cat-future          { fill: var(--cat-future); }
+
 .dot.cat-misc            { fill: var(--cat-misc); }
 
 .detail {
@@ -353,18 +461,60 @@ button.clear:hover { background: var(--border); }
   background: var(--muted);
   text-transform: lowercase;
 }
-.badge.cat-baseline       { background: var(--cat-baseline); color: #0f1115; }
-.badge.cat-transport      { background: var(--cat-transport); color: #0f1115; }
-.badge.cat-activity       { background: var(--cat-activity); color: #fff; }
-.badge.cat-disease        { background: var(--cat-disease); color: #fff; }
-.badge.cat-occupation     { background: var(--cat-occupation); color: #0f1115; }
-.badge.cat-environmental  { background: var(--cat-environmental); color: #0f1115; }
-.badge.cat-medical        { background: var(--cat-medical); color: #0f1115; }
-.badge.cat-violence       { background: var(--cat-violence); color: #fff; }
-.badge.cat-drugs          { background: var(--cat-drugs); color: #0f1115; }
-.badge.cat-food           { background: var(--cat-food); color: #0f1115; }
-.badge.cat-space          { background: var(--cat-space); color: #fff; }
-.badge.cat-parachute      { background: var(--cat-parachute); color: #0f1115; }
+.badge.cat-disease         { background: var(--cat-disease); color: #0f1115; }
+.badge.cat-cancer          { background: var(--cat-cancer); color: #fff; }
+.badge.cat-cardiovascular  { background: var(--cat-cardiovascular); color: #fff; }
+.badge.cat-infectious      { background: var(--cat-infectious); color: #fff; }
+.badge.cat-pandemic        { background: var(--cat-pandemic); color: #fff; }
+.badge.cat-childbirth      { background: var(--cat-childbirth); color: #0f1115; }
+.badge.cat-pediatric       { background: var(--cat-pediatric); color: #0f1115; }
+.badge.cat-surgery         { background: var(--cat-surgery); color: #0f1115; }
+.badge.cat-medical         { background: var(--cat-medical); color: #0f1115; }
+.badge.cat-radiation       { background: var(--cat-radiation); color: #fff; }
+
+.badge.cat-lifestyle       { background: var(--cat-lifestyle); color: #0f1115; }
+.badge.cat-drugs           { background: var(--cat-drugs); color: #0f1115; }
+.badge.cat-food            { background: var(--cat-food); color: #0f1115; }
+
+.badge.cat-sports          { background: var(--cat-sports); color: #0f1115; }
+.badge.cat-martial-arts    { background: var(--cat-martial-arts); color: #fff; }
+.badge.cat-climbing        { background: var(--cat-climbing); color: #0f1115; }
+.badge.cat-motor-sport     { background: var(--cat-motor-sport); color: #fff; }
+.badge.cat-parachute       { background: var(--cat-parachute); color: #0f1115; }
+.badge.cat-activity        { background: var(--cat-activity); color: #fff; }
+
+.badge.cat-transport       { background: var(--cat-transport); color: #0f1115; }
+.badge.cat-aviation        { background: var(--cat-aviation); color: #0f1115; }
+.badge.cat-space           { background: var(--cat-space); color: #fff; }
+
+.badge.cat-environmental   { background: var(--cat-environmental); color: #0f1115; }
+.badge.cat-weather         { background: var(--cat-weather); color: #0f1115; }
+.badge.cat-animal          { background: var(--cat-animal); color: #fff; }
+.badge.cat-pollution       { background: var(--cat-pollution); color: #fff; }
+.badge.cat-falls           { background: var(--cat-falls); color: #0f1115; }
+.badge.cat-drowning        { background: var(--cat-drowning); color: #fff; }
+.badge.cat-nuclear         { background: var(--cat-nuclear); color: #0f1115; }
+.badge.cat-stampede        { background: var(--cat-stampede); color: #fff; }
+
+.badge.cat-violence        { background: var(--cat-violence); color: #fff; }
+.badge.cat-suicide         { background: var(--cat-suicide); color: #fff; }
+.badge.cat-war             { background: var(--cat-war); color: #fff; }
+.badge.cat-terrorism       { background: var(--cat-terrorism); color: #fff; }
+.badge.cat-execution       { background: var(--cat-execution); color: #fff; }
+.badge.cat-femicide        { background: var(--cat-femicide); color: #fff; }
+.badge.cat-police          { background: var(--cat-police); color: #fff; }
+
+.badge.cat-occupation      { background: var(--cat-occupation); color: #0f1115; }
+
+.badge.cat-baseline-today            { background: var(--cat-baseline-today); color: #0f1115; }
+.badge.cat-baseline-1700s            { background: var(--cat-baseline-1700s); color: #fff; }
+.badge.cat-baseline-1800s            { background: var(--cat-baseline-1800s); color: #fff; }
+.badge.cat-baseline-1900s            { background: var(--cat-baseline-1900s); color: #0f1115; }
+.badge.cat-baseline-hunter-gatherer  { background: var(--cat-baseline-hunter-gatherer); color: #fff; }
+
+.badge.cat-future          { background: var(--cat-future); color: #0f1115; }
+
+.badge.cat-misc            { background: var(--cat-misc); color: #0f1115; }
 
 .list {
   background: var(--panel);

@@ -9,7 +9,7 @@ import Html.Events exposing (onCheck, onClick, onInput, onMouseLeave, onMouseOve
 import Http
 import Json.Decode as D exposing (Decoder)
 import Set exposing (Set)
-import Svg exposing (Svg, circle, g, line, svg, text_)
+import Svg exposing (Svg, circle, g, line, rect, svg, text_)
 import Svg.Attributes as SA
 import Svg.Events as SE
 import Url exposing (Url)
@@ -58,6 +58,7 @@ type alias Model =
     , selected : Maybe String
     , userSelected : Bool
     , scale : Scale
+    , collapsedGroups : Set String
     }
 
 
@@ -88,6 +89,7 @@ init _ url key =
       , selected = p.selected
       , userSelected = p.selected /= Nothing
       , scale = p.scale
+      , collapsedGroups = Set.empty
       }
     , Http.get
         { url = "data.json"
@@ -261,6 +263,7 @@ type Msg
     | Select (Maybe String)
     | ClearFilters
     | SetScale Scale
+    | ToggleGroup String
     | UrlChanged Url
     | LinkClicked Browser.UrlRequest
 
@@ -343,6 +346,18 @@ update msg model =
 
         SetScale s ->
             withUrl { model | scale = s }
+
+        ToggleGroup g ->
+            ( { model
+                | collapsedGroups =
+                    if Set.member g model.collapsedGroups then
+                        Set.remove g model.collapsedGroups
+
+                    else
+                        Set.insert g model.collapsedGroups
+              }
+            , Cmd.none
+            )
 
         UrlChanged _ ->
             ( model, Cmd.none )
@@ -520,9 +535,22 @@ filterOption selected toMsg opt =
                 , onCheck (toMsg opt)
                 ]
                 []
-            , span [ class ("badge cat-" ++ opt) ] [ text opt ]
+            , span [ class ("badge " ++ catClass opt) ] [ text opt ]
             ]
         ]
+
+
+{-| Build a CSS class name from a category. Replaces spaces with dashes so
+multi-word categories like "martial arts" don't get split into two classes.
+-}
+catClass : String -> String
+catClass cat =
+    "cat-" ++ String.replace " " "-" cat
+
+
+groupClass : String -> String
+groupClass g =
+    "group-" ++ String.toLower (String.replace " " "-" (String.replace "&" "and" g))
 
 
 {-| Hierarchical grouping for the category filter sidebar. Each category
@@ -901,11 +929,19 @@ xForMicromorts axis mm =
             padLeft + f * usable
 
 
+{-| One row in the chart — either a clickable group-header band or a
+category row with its dots.
+-}
+type ChartRow
+    = GroupHeader String Bool Int -- name, collapsed?, count of risks in group
+    | CategoryRow String (List Risk)
+
+
 chart : Model -> List Risk -> Svg Msg
 chart model risks =
     let
         rows =
-            List.map (categoryRow model risks) (uniqueSorted (List.map .category risks))
+            buildChartRows model risks
 
         nRows =
             max 1 (List.length rows)
@@ -921,35 +957,146 @@ chart model risks =
             [ SA.viewBox ("0 0 " ++ String.fromFloat chartWidth ++ " " ++ String.fromFloat chartHeight)
             , SA.class "chart"
             ]
-            (xAxis axis chartHeight :: rowYLabelsAndDots model axis rows chartHeight)
+            (xAxis axis chartHeight :: renderChartRows model axis rows)
         ]
 
 
-rowYLabelsAndDots : Model -> Axis -> List ( String, List Risk ) -> Float -> List (Svg Msg)
-rowYLabelsAndDots model axis rows chartHeight =
+buildChartRows : Model -> List Risk -> List ChartRow
+buildChartRows model risks =
+    let
+        presentCats =
+            Set.fromList (List.map .category risks)
+
+        groupedHere =
+            List.concatMap Tuple.second categoryGroups
+                |> Set.fromList
+
+        sectionsFromGroups =
+            List.filterMap
+                (\( groupName, cats ) ->
+                    let
+                        present =
+                            List.filter (\c -> Set.member c presentCats) cats
+                    in
+                    case present of
+                        [] ->
+                            Nothing
+
+                        _ ->
+                            Just ( groupName, present )
+                )
+                categoryGroups
+
+        leftover =
+            presentCats
+                |> Set.toList
+                |> List.filter (\c -> not (Set.member c groupedHere))
+                |> List.sort
+
+        allSections =
+            if List.isEmpty leftover then
+                sectionsFromGroups
+
+            else
+                sectionsFromGroups ++ [ ( "Other", leftover ) ]
+
+        toRows ( groupName, cats ) =
+            let
+                catSet =
+                    Set.fromList cats
+
+                groupCount =
+                    List.length (List.filter (\r -> Set.member r.category catSet) risks)
+
+                catRows =
+                    List.map (\c -> CategoryRow c (List.filter (\r -> r.category == c) risks)) cats
+
+                collapsed =
+                    Set.member groupName model.collapsedGroups
+            in
+            if collapsed then
+                [ GroupHeader groupName True groupCount ]
+
+            else
+                GroupHeader groupName False groupCount :: catRows
+    in
+    List.concatMap toRows allSections
+
+
+renderChartRows : Model -> Axis -> List ChartRow -> List (Svg Msg)
+renderChartRows model axis rows =
     List.concat
         (List.indexedMap
-            (\i ( cat, rs ) ->
+            (\i r ->
                 let
                     y =
                         padTop + (toFloat i + 0.5) * rowHeight
                 in
-                text_
-                    [ SA.x (String.fromFloat (padLeft - 10))
-                    , SA.y (String.fromFloat (y + 4))
-                    , SA.class ("row-label cat-" ++ cat)
-                    , SA.textAnchor "end"
-                    ]
-                    [ Svg.text cat ]
-                    :: List.map (dot model axis y) rs
+                case r of
+                    GroupHeader name collapsed count ->
+                        [ renderGroupHeader name collapsed count y ]
+
+                    CategoryRow cat rs ->
+                        renderCategoryRow model axis cat rs y
             )
             rows
         )
 
 
-categoryRow : Model -> List Risk -> String -> ( String, List Risk )
-categoryRow _ risks cat =
-    ( cat, List.filter (\r -> r.category == cat) risks )
+renderGroupHeader : String -> Bool -> Int -> Float -> Svg Msg
+renderGroupHeader name collapsed count y =
+    let
+        arrow =
+            if collapsed then
+                "▸ "
+
+            else
+                "▾ "
+
+        label =
+            arrow ++ name ++ " (" ++ String.fromInt count ++ ")"
+    in
+    g
+        [ SA.class
+            ("group-header "
+                ++ groupClass name
+                ++ (if collapsed then
+                        " collapsed"
+
+                    else
+                        ""
+                   )
+            )
+        , SE.onClick (ToggleGroup name)
+        ]
+        [ rect
+            [ SA.x "0"
+            , SA.y (String.fromFloat (y - rowHeight / 2 + 1))
+            , SA.width (String.fromFloat chartWidth)
+            , SA.height (String.fromFloat (rowHeight - 2))
+            , SA.class "group-header-bg"
+            ]
+            []
+        , text_
+            [ SA.x (String.fromFloat 8)
+            , SA.y (String.fromFloat (y + 4))
+            , SA.class "group-header-label"
+            , SA.textAnchor "start"
+            ]
+            [ Svg.text label ]
+        ]
+
+
+renderCategoryRow : Model -> Axis -> String -> List Risk -> Float -> List (Svg Msg)
+renderCategoryRow model axis cat rs y =
+    text_
+        [ SA.x (String.fromFloat (padLeft - 10))
+        , SA.y (String.fromFloat (y + 4))
+        , SA.class ("row-label " ++ catClass cat)
+        , SA.textAnchor "end"
+        ]
+        [ Svg.text cat ]
+        :: List.map (dot model axis y) rs
 
 
 dot : Model -> Axis -> Float -> Risk -> Svg Msg
@@ -975,8 +1122,8 @@ dot model axis y r =
                 "5"
             )
         , SA.class
-            ("dot cat-"
-                ++ r.category
+            ("dot "
+                ++ catClass r.category
                 ++ (if isSelected then
                         " selected"
 
@@ -1171,7 +1318,7 @@ detailPanel model risks =
                     , span [ class "muted" ] [ text (humanizeExposure r.exposure) ]
                     ]
                 , p []
-                    [ span [ class ("badge cat-" ++ r.category) ] [ text r.category ]
+                    [ span [ class ("badge " ++ catClass r.category) ] [ text r.category ]
                     , text " · "
                     , text (humanizeExposure r.exposure)
                     , case r.year of
@@ -1259,7 +1406,7 @@ row r =
     li [ class "risk-row", onMouseOver (Hover (Just r.slug)), onClick (Select (Just r.slug)) ]
         [ span [ class "mm" ] [ text (formatMicromorts r.micromorts) ]
         , span [ class "mm-unit" ] [ text "µmt" ]
-        , span [ class ("badge cat-" ++ r.category) ] [ text r.category ]
+        , span [ class ("badge " ++ catClass r.category) ] [ text r.category ]
         , span [ class "exp" ] [ text (humanizeExposure r.exposure) ]
         , span [ class "name" ] [ text r.name ]
         ]
