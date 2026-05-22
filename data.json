@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "count": 532,
+  "count": 547,
   "risks": [
     {
       "slug": "wiki:train-mile",
@@ -2376,6 +2376,32 @@
       ]
     },
     {
+      "slug": "sport:marathon-finisher-overall-mortality",
+      "name": "Marathon (overall mortality per finisher, 2010-23)",
+      "description": null,
+      "category": "activity",
+      "micromorts": 2.0,
+      "exposure": "per_event",
+      "exposureDetail": "59 deaths / 29.8 million finishers = 0.20 per 100,000 finishers — much lower than the 2000-2010 RACER cohort thanks to better on-course AED response.",
+      "population": null,
+      "region": "US",
+      "year": 2023,
+      "originalValue": "0.20 per 100,000 finishers",
+      "originalUnit": "per_event",
+      "confidence": "medium",
+      "notes": null,
+      "source": {
+        "name": "Kim et al. — Cardiac arrest during long-distance running races 2010-23 (RACER update)",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11955904/",
+        "publisher": "JAMA / RACER Registry"
+      },
+      "tags": [
+        "endurance",
+        "running",
+        "sport"
+      ]
+    },
+    {
       "slug": "unodc:homicide-japan-2022",
       "name": "Homicide — Japan (2022)",
       "description": null,
@@ -2550,6 +2576,32 @@
       "tags": [
         "drugs",
         "psychedelic"
+      ]
+    },
+    {
+      "slug": "sport:hs-football-direct-year",
+      "name": "High-school American football (direct/traumatic fatality per player-year)",
+      "description": null,
+      "category": "activity",
+      "micromorts": 3.0,
+      "exposure": "per_year",
+      "exposureDetail": "~4.0 direct fatalities/yr (head/spine trauma).",
+      "population": null,
+      "region": "US",
+      "year": 2010,
+      "originalValue": "0.3 per 100,000 participants/yr",
+      "originalUnit": "per_year",
+      "confidence": "medium",
+      "notes": null,
+      "source": {
+        "name": "NCCSIR — Annual Survey of Catastrophic Football Injuries 1977-2024",
+        "url": "https://nccsir.unc.edu/wp-content/uploads/sites/5614/2024/10/Annual-Football-Catastrophic-2024-FINAL-WEB-1.pdf",
+        "publisher": "UNC National Center for Catastrophic Sport Injury Research"
+      },
+      "tags": [
+        "american-football",
+        "school",
+        "sport"
       ]
     },
     {
@@ -3263,6 +3315,33 @@
       ]
     },
     {
+      "slug": "sport:hs-football-indirect-year",
+      "name": "High-school American football (indirect fatality: cardiac/heat per player-year)",
+      "description": null,
+      "category": "activity",
+      "micromorts": 7.0,
+      "exposure": "per_year",
+      "exposureDetail": "~8.2 indirect fatalities/yr (cardiac, exertional heat, sickle-cell).",
+      "population": null,
+      "region": "US",
+      "year": 2010,
+      "originalValue": "0.7 per 100,000 participants/yr",
+      "originalUnit": "per_year",
+      "confidence": "medium",
+      "notes": null,
+      "source": {
+        "name": "NCCSIR — Annual Survey of Catastrophic Football Injuries 1977-2024",
+        "url": "https://nccsir.unc.edu/wp-content/uploads/sites/5614/2024/10/Annual-Football-Catastrophic-2024-FINAL-WEB-1.pdf",
+        "publisher": "UNC National Center for Catastrophic Sport Injury Research"
+      },
+      "tags": [
+        "american-football",
+        "heat",
+        "school",
+        "sport"
+      ]
+    },
+    {
       "slug": "heat:us-cdc-2024",
       "name": "Heat (US, CDC death-certificate count 2024)",
       "description": null,
@@ -3310,6 +3389,33 @@
       "tags": [
         "heat",
         "weather"
+      ]
+    },
+    {
+      "slug": "sport:marathon-finisher-mortality-2000s",
+      "name": "Marathon (overall mortality per finisher, 2000-09)",
+      "description": null,
+      "category": "activity",
+      "micromorts": 7.5,
+      "exposure": "per_event",
+      "exposureDetail": "0.75 deaths per 100,000 finishers in the original NEJM RACER study.",
+      "population": null,
+      "region": "US",
+      "year": 2009,
+      "originalValue": "0.75 per 100,000 finishers",
+      "originalUnit": "per_event",
+      "confidence": "medium",
+      "notes": null,
+      "source": {
+        "name": "Kim et al. — Cardiac arrest during long-distance running races (NEJM 2012)",
+        "url": "https://www.nejm.org/doi/full/10.1056/NEJMoa1106468",
+        "publisher": "New England Journal of Medicine"
+      },
+      "tags": [
+        "endurance",
+        "historical",
+        "running",
+        "sport"
       ]
     },
     {
@@ -3615,6 +3721,58 @@
       ]
     },
     {
+      "slug": "sport:soccer-pro-scd-year",
+      "name": "Soccer (professional player, sudden cardiac death per year)",
+      "description": null,
+      "category": "activity",
+      "micromorts": 10.4,
+      "exposure": "per_year",
+      "exposureDetail": "FIFA-SDR: 1.04 SCDs per 100,000 player-years in modern professional soccer. 95% of the 617 football SCDs in the registry were amateurs — the burden is overwhelmingly outside the pro game.",
+      "population": null,
+      "region": null,
+      "year": 2018,
+      "originalValue": "1.04 per 100,000 player-years",
+      "originalUnit": "per_year",
+      "confidence": "medium",
+      "notes": null,
+      "source": {
+        "name": "FIFA Sudden Death Registry (FIFA-SDR), 2014-2018",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/33199361/",
+        "publisher": "FIFA F-MARC / Br J Sports Med"
+      },
+      "tags": [
+        "cardiac",
+        "soccer",
+        "sport"
+      ]
+    },
+    {
+      "slug": "sport:hs-football-year",
+      "name": "High-school American football (any fatality per player-year)",
+      "description": null,
+      "category": "activity",
+      "micromorts": 11.1,
+      "exposure": "per_year",
+      "exposureDetail": "~12.2 fatalities/yr ÷ 1.1M HS participants = 1.1 per 100,000.",
+      "population": null,
+      "region": "US",
+      "year": 2010,
+      "originalValue": "1.1 per 100,000 participants/yr",
+      "originalUnit": "per_year",
+      "confidence": "medium",
+      "notes": null,
+      "source": {
+        "name": "NCCSIR — Annual Survey of Catastrophic Football Injuries 1977-2024",
+        "url": "https://nccsir.unc.edu/wp-content/uploads/sites/5614/2024/10/Annual-Football-Catastrophic-2024-FINAL-WEB-1.pdf",
+        "publisher": "UNC National Center for Catastrophic Sport Injury Research"
+      },
+      "tags": [
+        "american-football",
+        "school",
+        "sport"
+      ]
+    },
+    {
       "slug": "cdc:overdose-heroin-us-2023",
       "name": "Heroin overdose (US, 2023)",
       "description": null,
@@ -3815,6 +3973,32 @@
       ]
     },
     {
+      "slug": "sport:ncaa-all-scd-year",
+      "name": "NCAA athlete (any sport, sudden cardiac death per year)",
+      "description": null,
+      "category": "activity",
+      "micromorts": 15.7,
+      "exposure": "per_year",
+      "exposureDetail": "20-year mean: 1 SCD per 63,682 athlete-years across all NCAA sports.",
+      "population": null,
+      "region": "US",
+      "year": 2022,
+      "originalValue": "1 in 63,682 athlete-years",
+      "originalUnit": "per_year",
+      "confidence": "medium",
+      "notes": null,
+      "source": {
+        "name": "Harmon et al. — SCD in NCAA Athletes: A 20-Year Study (Circulation 2023)",
+        "url": "https://www.ahajournals.org/doi/10.1161/CIRCULATIONAHA.123.065908",
+        "publisher": "Circulation / AHA"
+      },
+      "tags": [
+        "cardiac",
+        "college",
+        "sport"
+      ]
+    },
+    {
       "slug": "choke:all-us",
       "name": "Choking / asphyxiation on food or object (US)",
       "description": null,
@@ -3939,6 +4123,32 @@
         "cholera",
         "infection",
         "wash"
+      ]
+    },
+    {
+      "slug": "sport:boxing-amateur-year",
+      "name": "Amateur boxing (fatality per boxer-year)",
+      "description": null,
+      "category": "activity",
+      "micromorts": 18.0,
+      "exposure": "per_year",
+      "exposureDetail": "Amateur (AIBA/USA Boxing): 0.018 deaths per 1,000 athlete-years; headgear, short rounds, strict medicals.",
+      "population": null,
+      "region": null,
+      "year": 2024,
+      "originalValue": "0.018 per 1,000 boxer-years",
+      "originalUnit": "per_year",
+      "confidence": "medium",
+      "notes": null,
+      "source": {
+        "name": "Neurotrauma in professional and amateur boxing (2024 review)",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10951782/",
+        "publisher": "Journal of Neurotrauma / PMC"
+      },
+      "tags": [
+        "boxing",
+        "combat",
+        "sport"
       ]
     },
     {
@@ -4395,6 +4605,58 @@
       ]
     },
     {
+      "slug": "sport:ncaa-football-scd-year",
+      "name": "NCAA football (sudden cardiac death per player-year)",
+      "description": null,
+      "category": "activity",
+      "micromorts": 31.5,
+      "exposure": "per_year",
+      "exposureDetail": "1 SCD per 31,743 NCAA football player-years.",
+      "population": null,
+      "region": "US",
+      "year": 2022,
+      "originalValue": "1 in 31,743 player-years",
+      "originalUnit": "per_year",
+      "confidence": "medium",
+      "notes": null,
+      "source": {
+        "name": "Harmon et al. — SCD in NCAA Athletes: A 20-Year Study (Circulation 2023)",
+        "url": "https://www.ahajournals.org/doi/10.1161/CIRCULATIONAHA.123.065908",
+        "publisher": "Circulation / AHA"
+      },
+      "tags": [
+        "american-football",
+        "cardiac",
+        "college",
+        "sport"
+      ]
+    },
+    {
+      "slug": "sport:rugby-union-au-spinal-year",
+      "name": "Rugby union (Australia, permanent spinal-cord injury per player-year)",
+      "description": null,
+      "category": "activity",
+      "micromorts": 32.0,
+      "exposure": "per_year",
+      "exposureDetail": "3.2 permanent acute spinal-cord injuries per 100,000 players in Australia 1997-2002.",
+      "population": null,
+      "region": "AU",
+      "year": 2005,
+      "originalValue": "3.2 per 100,000 player-years",
+      "originalUnit": "per_year",
+      "confidence": "medium",
+      "notes": null,
+      "source": {
+        "name": "Berry et al. — Acute spinal cord injuries in Australian rugby",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/16306517/",
+        "publisher": "Medical Journal of Australia"
+      },
+      "tags": [
+        "rugby",
+        "sport"
+      ]
+    },
+    {
       "slug": "heat:us-modelled-2023",
       "name": "Heat (US, modelled excess mortality 2023)",
       "description": null,
@@ -4649,6 +4911,31 @@
       ]
     },
     {
+      "slug": "sport:rugby-union-nz-catastrophic-year",
+      "name": "Rugby union (NZ, catastrophic injury per player-year)",
+      "description": null,
+      "category": "activity",
+      "micromorts": 42.0,
+      "exposure": "per_year",
+      "exposureDetail": "4.2 catastrophic injuries (death / permanent disability) per 100,000 player-years in New Zealand rugby union.",
+      "population": null,
+      "region": "NZ",
+      "year": 2007,
+      "originalValue": "4.2 per 100,000 player-years",
+      "originalUnit": "per_year",
+      "confidence": "medium",
+      "notes": null,
+      "source": {
+        "name": "Quarrie et al. — Catastrophic injury in rugby union (BJSM 2007)",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/19026015/",
+        "publisher": "British Journal of Sports Medicine"
+      },
+      "tags": [
+        "rugby",
+        "sport"
+      ]
+    },
+    {
       "slug": "wiki:homicide-us-year",
       "name": "Murder & non-negligent manslaughter (US)",
       "description": null,
@@ -4695,6 +4982,33 @@
       "tags": [
         "boating",
         "water"
+      ]
+    },
+    {
+      "slug": "sport:ncaa-basketball-scd-year",
+      "name": "NCAA basketball (sudden cardiac death per player-year)",
+      "description": null,
+      "category": "activity",
+      "micromorts": 52.2,
+      "exposure": "per_year",
+      "exposureDetail": "1 SCD per 19,164 NCAA basketball player-years — highest rate by sport.",
+      "population": null,
+      "region": "US",
+      "year": 2022,
+      "originalValue": "1 in 19,164 player-years",
+      "originalUnit": "per_year",
+      "confidence": "medium",
+      "notes": null,
+      "source": {
+        "name": "Harmon et al. — SCD in NCAA Athletes: A 20-Year Study (Circulation 2023)",
+        "url": "https://www.ahajournals.org/doi/10.1161/CIRCULATIONAHA.123.065908",
+        "publisher": "Circulation / AHA"
+      },
+      "tags": [
+        "basketball",
+        "cardiac",
+        "college",
+        "sport"
       ]
     },
     {
@@ -5629,6 +5943,32 @@
       "tags": [
         "country",
         "road"
+      ]
+    },
+    {
+      "slug": "sport:boxing-pro-year",
+      "name": "Professional boxing (fatality per boxer-year, modern)",
+      "description": null,
+      "category": "activity",
+      "micromorts": 120.0,
+      "exposure": "per_year",
+      "exposureDetail": "0.12 deaths per 1,000 pro boxer-years (modern); ~6.7x higher than amateurs.",
+      "population": null,
+      "region": null,
+      "year": 2024,
+      "originalValue": "0.12 per 1,000 boxer-years",
+      "originalUnit": "per_year",
+      "confidence": "medium",
+      "notes": null,
+      "source": {
+        "name": "Neurotrauma in professional and amateur boxing (2024 review)",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10951782/",
+        "publisher": "Journal of Neurotrauma / PMC"
+      },
+      "tags": [
+        "boxing",
+        "combat",
+        "sport"
       ]
     },
     {
@@ -6776,6 +7116,33 @@
       ]
     },
     {
+      "slug": "sport:boxing-pro-1980s-year",
+      "name": "Professional boxing (fatality per boxer-year, 1980s)",
+      "description": null,
+      "category": "activity",
+      "micromorts": 270.0,
+      "exposure": "per_year",
+      "exposureDetail": "0.27 per 1,000 boxer-years in the 1980s — rate has more than halved since.",
+      "population": null,
+      "region": null,
+      "year": 1985,
+      "originalValue": "0.27 per 1,000 boxer-years",
+      "originalUnit": "per_year",
+      "confidence": "medium",
+      "notes": null,
+      "source": {
+        "name": "Neurotrauma in professional and amateur boxing (2024 review)",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10951782/",
+        "publisher": "Journal of Neurotrauma / PMC"
+      },
+      "tags": [
+        "boxing",
+        "combat",
+        "historical",
+        "sport"
+      ]
+    },
+    {
       "slug": "cdc:alzheimer-us-2023",
       "name": "Alzheimer disease (US, 2023)",
       "description": null,
@@ -7582,6 +7949,33 @@
         "asbestos",
         "cancer",
         "lifetime"
+      ]
+    },
+    {
+      "slug": "sport:ncaa-d1-mbb-scd-career",
+      "name": "NCAA Division I men's basketball (SCD over 4-year career)",
+      "description": null,
+      "category": "activity",
+      "micromorts": 500.0,
+      "exposure": "lifetime",
+      "exposureDetail": "1 SCD in ~2,000 D-I male basketball players over a 4-year career — highest of any sport / division / sex combination in Harmon 2023.",
+      "population": null,
+      "region": "US",
+      "year": 2022,
+      "originalValue": "1 in 2,000 over 4-year career",
+      "originalUnit": "lifetime",
+      "confidence": "medium",
+      "notes": null,
+      "source": {
+        "name": "Harmon et al. — SCD in NCAA Athletes: A 20-Year Study (Circulation 2023)",
+        "url": "https://www.ahajournals.org/doi/10.1161/CIRCULATIONAHA.123.065908",
+        "publisher": "Circulation / AHA"
+      },
+      "tags": [
+        "basketball",
+        "cardiac",
+        "college",
+        "sport"
       ]
     },
     {
