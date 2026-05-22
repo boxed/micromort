@@ -19,6 +19,7 @@ from scrape import (
     child_mortality,
     combat_sports,
     drugs_specific,
+    eu_heat,
     animals_global,
     asbestos,
     cancers_more,
@@ -137,6 +138,7 @@ SCRAPERS = [
     ("diarrheal_global", diarrheal_global.ingest),
     ("asbestos", asbestos.ingest),
     ("endurance_sports", endurance_sports.ingest),
+    ("eu_heat", eu_heat.ingest),
 ]
 
 

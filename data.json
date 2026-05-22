@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "count": 519,
+  "count": 532,
   "risks": [
     {
       "slug": "wiki:train-mile",
@@ -3263,6 +3263,56 @@
       ]
     },
     {
+      "slug": "heat:us-cdc-2024",
+      "name": "Heat (US, CDC death-certificate count 2024)",
+      "description": null,
+      "category": "environmental",
+      "micromorts": 7.148402508211406,
+      "exposure": "per_year",
+      "exposureDetail": "Slight decline from 2023's record.",
+      "population": null,
+      "region": "US",
+      "year": 2024,
+      "originalValue": "~2,394 deaths/yr / 334,900,000 pop",
+      "originalUnit": "deaths per year per population",
+      "confidence": "medium",
+      "notes": null,
+      "source": {
+        "name": "CDC — Heat-related deaths (US, death-certificate counts)",
+        "url": "https://www.cdc.gov/nceh/features/extreme-heat/index.html",
+        "publisher": "US CDC / NCHS"
+      },
+      "tags": [
+        "heat",
+        "weather"
+      ]
+    },
+    {
+      "slug": "heat:us-cdc-2023",
+      "name": "Heat (US, CDC death-certificate count 2023)",
+      "description": null,
+      "category": "environmental",
+      "micromorts": 7.211107793371156,
+      "exposure": "per_year",
+      "exposureDetail": "Record CDC count; experts note this almost certainly undercounts.",
+      "population": null,
+      "region": "US",
+      "year": 2023,
+      "originalValue": "~2,415 deaths/yr / 334,900,000 pop",
+      "originalUnit": "deaths per year per population",
+      "confidence": "medium",
+      "notes": null,
+      "source": {
+        "name": "CDC — Heat-related deaths (US, death-certificate counts)",
+        "url": "https://www.cdc.gov/nceh/features/extreme-heat/index.html",
+        "publisher": "US CDC / NCHS"
+      },
+      "tags": [
+        "heat",
+        "weather"
+      ]
+    },
+    {
       "slug": "skydiving-jump-usa",
       "name": "Skydiving (one jump)",
       "description": null,
@@ -4118,6 +4168,31 @@
       ]
     },
     {
+      "slug": "heat:england-2024",
+      "name": "Heat (England, 2024 UKHSA monitored episodes)",
+      "description": null,
+      "category": "environmental",
+      "micromorts": 22.7209705372617,
+      "exposure": "per_year",
+      "exposureDetail": "1,311 heat-associated deaths across 4 episodes; 282 above prediction.",
+      "population": null,
+      "region": "GB-ENG",
+      "year": 2024,
+      "originalValue": "~1,311 deaths/yr / 57,700,000 pop",
+      "originalUnit": "deaths per year per population",
+      "confidence": "medium",
+      "notes": null,
+      "source": {
+        "name": "UKHSA — Heat mortality monitoring report, England 2024",
+        "url": "https://www.gov.uk/government/statistics/heat-mortality-monitoring-report-england-2024/heat-mortality-monitoring-report-england-2024",
+        "publisher": "UK Health Security Agency"
+      },
+      "tags": [
+        "heat",
+        "weather"
+      ]
+    },
+    {
       "slug": "who-suicide:turkey-2022",
       "name": "Suicide — Turkey (2022)",
       "description": null,
@@ -4320,6 +4395,31 @@
       ]
     },
     {
+      "slug": "heat:us-modelled-2023",
+      "name": "Heat (US, modelled excess mortality 2023)",
+      "description": null,
+      "category": "environmental",
+      "micromorts": 32.845625559868616,
+      "exposure": "per_year",
+      "exposureDetail": "~11,000 modelled US heat deaths 2023 (Lee et al.); 4-5x the CDC count.",
+      "population": null,
+      "region": "US",
+      "year": 2023,
+      "originalValue": "~11,000 deaths/yr / 334,900,000 pop",
+      "originalUnit": "deaths per year per population",
+      "confidence": "medium",
+      "notes": null,
+      "source": {
+        "name": "Lee et al. — Modelled US heat-related mortality (eClinicalMedicine 2024)",
+        "url": "https://www.thelancet.com/journals/eclinm/article/PIIS2589-5370(24)00444-9/fulltext",
+        "publisher": "The Lancet eClinicalMedicine"
+      },
+      "tags": [
+        "heat",
+        "weather"
+      ]
+    },
+    {
       "slug": "medm:tonsillectomy",
       "name": "Tonsillectomy (per procedure)",
       "description": null,
@@ -4419,6 +4519,32 @@
         "depressant",
         "drugs",
         "pharmaceutical"
+      ]
+    },
+    {
+      "slug": "heat:france-2024",
+      "name": "Heat (France, summer 2024)",
+      "description": null,
+      "category": "environmental",
+      "micromorts": 35.833333333333336,
+      "exposure": "per_year",
+      "exposureDetail": "2,451 modelled excess deaths.",
+      "population": null,
+      "region": "FR",
+      "year": 2024,
+      "originalValue": "~2,451 deaths/yr / 68,400,000 pop",
+      "originalUnit": "deaths per year per population",
+      "confidence": "medium",
+      "notes": null,
+      "source": {
+        "name": "ISGlobal / Nature Medicine — Heat-related mortality in Europe 2024",
+        "url": "https://www.nature.com/articles/s41591-025-03954-7",
+        "publisher": "Nature Medicine (Ballester et al., ISGlobal)"
+      },
+      "tags": [
+        "europe",
+        "heat",
+        "weather"
       ]
     },
     {
@@ -4569,6 +4695,31 @@
       "tags": [
         "boating",
         "water"
+      ]
+    },
+    {
+      "slug": "heat:england-2022",
+      "name": "Heat (England, 2022 record summer)",
+      "description": null,
+      "category": "environmental",
+      "micromorts": 52.83185840707964,
+      "exposure": "per_year",
+      "exposureDetail": "2,985 deaths across 5 episodes — the 40°C summer.",
+      "population": null,
+      "region": "GB-ENG",
+      "year": 2022,
+      "originalValue": "~2,985 deaths/yr / 56,500,000 pop",
+      "originalUnit": "deaths per year per population",
+      "confidence": "medium",
+      "notes": null,
+      "source": {
+        "name": "UKHSA — Heat mortality monitoring report, England 2024",
+        "url": "https://www.gov.uk/government/statistics/heat-mortality-monitoring-report-england-2024/heat-mortality-monitoring-report-england-2024",
+        "publisher": "UK Health Security Agency"
+      },
+      "tags": [
+        "heat",
+        "weather"
       ]
     },
     {
@@ -4977,6 +5128,32 @@
       ]
     },
     {
+      "slug": "heat:germany-2024",
+      "name": "Heat (Germany, summer 2024)",
+      "description": null,
+      "category": "environmental",
+      "micromorts": 75.32374100719424,
+      "exposure": "per_year",
+      "exposureDetail": "6,282 modelled excess deaths.",
+      "population": null,
+      "region": "DE",
+      "year": 2024,
+      "originalValue": "~6,282 deaths/yr / 83,400,000 pop",
+      "originalUnit": "deaths per year per population",
+      "confidence": "medium",
+      "notes": null,
+      "source": {
+        "name": "ISGlobal / Nature Medicine — Heat-related mortality in Europe 2024",
+        "url": "https://www.nature.com/articles/s41591-025-03954-7",
+        "publisher": "Nature Medicine (Ballester et al., ISGlobal)"
+      },
+      "tags": [
+        "europe",
+        "heat",
+        "weather"
+      ]
+    },
+    {
       "slug": "cdc:firearm-suicide-us-2022",
       "name": "Firearm suicide (US, 2022)",
       "description": null,
@@ -5331,6 +5508,32 @@
       ]
     },
     {
+      "slug": "heat:eu32-2024",
+      "name": "Heat (Europe, 32-country average, summer 2024)",
+      "description": null,
+      "category": "environmental",
+      "micromorts": 115.60773480662984,
+      "exposure": "per_year",
+      "exposureDetail": "62,775 modelled excess deaths Jun–Sep 2024 across 32 countries; 8.1% below 2022 (~67,900) and 23.6% above 2023 (~50,800).",
+      "population": null,
+      "region": "EU-32",
+      "year": 2024,
+      "originalValue": "~62,775 deaths/yr / 543,000,000 pop",
+      "originalUnit": "deaths per year per population",
+      "confidence": "medium",
+      "notes": null,
+      "source": {
+        "name": "ISGlobal / Nature Medicine — Heat-related mortality in Europe 2024",
+        "url": "https://www.nature.com/articles/s41591-025-03954-7",
+        "publisher": "Nature Medicine (Ballester et al., ISGlobal)"
+      },
+      "tags": [
+        "europe",
+        "heat",
+        "weather"
+      ]
+    },
+    {
       "slug": "cdc:covid19-us-2023",
       "name": "COVID-19 (US, 2023)",
       "description": null,
@@ -5601,6 +5804,32 @@
       },
       "tags": [
         "renal"
+      ]
+    },
+    {
+      "slug": "heat:spain-2024",
+      "name": "Heat (Spain, summer 2024)",
+      "description": null,
+      "category": "environmental",
+      "micromorts": 138.7448559670782,
+      "exposure": "per_year",
+      "exposureDetail": "6,743 modelled excess deaths.",
+      "population": null,
+      "region": "ES",
+      "year": 2024,
+      "originalValue": "~6,743 deaths/yr / 48,600,000 pop",
+      "originalUnit": "deaths per year per population",
+      "confidence": "medium",
+      "notes": null,
+      "source": {
+        "name": "ISGlobal / Nature Medicine — Heat-related mortality in Europe 2024",
+        "url": "https://www.nature.com/articles/s41591-025-03954-7",
+        "publisher": "Nature Medicine (Ballester et al., ISGlobal)"
+      },
+      "tags": [
+        "europe",
+        "heat",
+        "weather"
       ]
     },
     {
@@ -6088,6 +6317,33 @@
       ]
     },
     {
+      "slug": "heat:who-europe-avg",
+      "name": "Heat (WHO European Region, 53-country annual avg)",
+      "description": null,
+      "category": "environmental",
+      "micromorts": 194.44444444444446,
+      "exposure": "per_year",
+      "exposureDetail": "~175,000 heat deaths/yr (WHO Europe, 2000-2019 avg, 53 countries).",
+      "population": null,
+      "region": "WHO-EUR",
+      "year": 2019,
+      "originalValue": "~175,000 deaths/yr / 900,000,000 pop",
+      "originalUnit": "deaths per year per population",
+      "confidence": "medium",
+      "notes": null,
+      "source": {
+        "name": "WHO Europe — Heat claims more than 175,000 lives annually",
+        "url": "https://www.who.int/europe/news/item/01-08-2024-statement--heat-claims-more-than-175-000-lives-annually-in-the-who-european-region--with-numbers-set-to-soar",
+        "publisher": "WHO Regional Office for Europe"
+      },
+      "tags": [
+        "baseline",
+        "europe",
+        "heat",
+        "weather"
+      ]
+    },
+    {
       "slug": "medm:knee-replacement",
       "name": "Total knee replacement (per surgery, 30-day mortality)",
       "description": null,
@@ -6442,6 +6698,32 @@
       ]
     },
     {
+      "slug": "heat:romania-2024",
+      "name": "Heat (Romania, summer 2024)",
+      "description": null,
+      "category": "environmental",
+      "micromorts": 256.5445026178011,
+      "exposure": "per_year",
+      "exposureDetail": "~4,900 modelled excess deaths.",
+      "population": null,
+      "region": "RO",
+      "year": 2024,
+      "originalValue": "~4,900 deaths/yr / 19,100,000 pop",
+      "originalUnit": "deaths per year per population",
+      "confidence": "medium",
+      "notes": null,
+      "source": {
+        "name": "ISGlobal / Nature Medicine — Heat-related mortality in Europe 2024",
+        "url": "https://www.nature.com/articles/s41591-025-03954-7",
+        "publisher": "Nature Medicine (Ballester et al., ISGlobal)"
+      },
+      "tags": [
+        "europe",
+        "heat",
+        "weather"
+      ]
+    },
+    {
       "slug": "who-suicide:lithuania-2022",
       "name": "Suicide — Lithuania (2022)",
       "description": null,
@@ -6666,6 +6948,32 @@
       },
       "tags": [
         "drugs"
+      ]
+    },
+    {
+      "slug": "heat:italy-2024",
+      "name": "Heat (Italy, summer 2024)",
+      "description": null,
+      "category": "environmental",
+      "micromorts": 322.5806451612903,
+      "exposure": "per_year",
+      "exposureDetail": "~19,000 modelled excess deaths — highest in Europe.",
+      "population": null,
+      "region": "IT",
+      "year": 2024,
+      "originalValue": "~19,000 deaths/yr / 58,900,000 pop",
+      "originalUnit": "deaths per year per population",
+      "confidence": "medium",
+      "notes": null,
+      "source": {
+        "name": "ISGlobal / Nature Medicine — Heat-related mortality in Europe 2024",
+        "url": "https://www.nature.com/articles/s41591-025-03954-7",
+        "publisher": "Nature Medicine (Ballester et al., ISGlobal)"
+      },
+      "tags": [
+        "europe",
+        "heat",
+        "weather"
       ]
     },
     {
@@ -7377,6 +7685,32 @@
         "demographic",
         "maternal",
         "pregnancy"
+      ]
+    },
+    {
+      "slug": "heat:greece-2024",
+      "name": "Heat (Greece, summer 2024)",
+      "description": null,
+      "category": "environmental",
+      "micromorts": 576.9230769230769,
+      "exposure": "per_year",
+      "exposureDetail": "~6,000 modelled excess deaths — highest per-capita rate in Europe.",
+      "population": null,
+      "region": "GR",
+      "year": 2024,
+      "originalValue": "~6,000 deaths/yr / 10,400,000 pop",
+      "originalUnit": "deaths per year per population",
+      "confidence": "medium",
+      "notes": null,
+      "source": {
+        "name": "ISGlobal / Nature Medicine — Heat-related mortality in Europe 2024",
+        "url": "https://www.nature.com/articles/s41591-025-03954-7",
+        "publisher": "Nature Medicine (Ballester et al., ISGlobal)"
+      },
+      "tags": [
+        "europe",
+        "heat",
+        "weather"
       ]
     },
     {
