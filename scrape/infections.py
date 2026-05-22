@@ -103,7 +103,7 @@ def ingest(conn) -> int:
                 conn,
                 slug=f"inf:{slug}",
                 name=name,
-                category="disease",
+                category="infectious",
                 micromorts=from_probability(p),
                 exposure=exposure,
                 exposure_detail=note,

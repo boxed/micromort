@@ -258,7 +258,7 @@ RISKS: list[dict] = [
     dict(
         slug="general-anaesthesia",
         name="General anaesthesia",
-        category="medical",
+        category="surgery",
         micromorts=5.0,
         exposure="per_event",
         exposure_detail="One administration of general anaesthesia (modern, healthy patient)",
@@ -271,7 +271,7 @@ RISKS: list[dict] = [
     dict(
         slug="giving-birth-uk",
         name="Giving birth (UK, modern)",
-        category="medical",
+        category="childbirth",
         micromorts=120.0,
         exposure="per_event",
         exposure_detail="Maternal death per delivery, UK",

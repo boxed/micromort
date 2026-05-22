@@ -86,7 +86,7 @@ def ingest(conn) -> int:
                 conn,
                 slug=f"env:{slug}",
                 name=name,
-                category="environmental",
+                category="radiation" if "radiation" in tags else "environmental",
                 micromorts=mm,
                 exposure=exposure,
                 exposure_detail=note,

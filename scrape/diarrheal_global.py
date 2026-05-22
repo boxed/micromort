@@ -66,7 +66,7 @@ def ingest(conn) -> int:
                 conn,
                 slug=f"diarr:{slug}",
                 name=name,
-                category="disease",
+                category="infectious",
                 micromorts=mm,
                 exposure="per_year",
                 exposure_detail=note,

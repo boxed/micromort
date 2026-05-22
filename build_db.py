@@ -23,6 +23,10 @@ from scrape import (
     sports_extra,
     sports_more,
     martial_arts,
+    wars,
+    terrorism,
+    pandemics,
+    nuclear,
     animals_global,
     asbestos,
     cancers_more,
@@ -145,6 +149,10 @@ SCRAPERS = [
     ("sports_extra", sports_extra.ingest),
     ("martial_arts", martial_arts.ingest),
     ("sports_more", sports_more.ingest),
+    ("wars", wars.ingest),
+    ("terrorism", terrorism.ingest),
+    ("pandemics", pandemics.ingest),
+    ("nuclear", nuclear.ingest),
 ]
 
 

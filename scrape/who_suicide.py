@@ -63,7 +63,7 @@ def ingest(conn) -> int:
                 conn,
                 slug=f"who-suicide:{suffix}-{YEAR}",
                 name=f"Suicide — {country} ({YEAR})",
-                category="violence",
+                category="suicide",
                 micromorts=from_rate_per_100k(rate),
                 exposure="per_year",
                 exposure_detail="Population-average suicide rate per 100k per year",

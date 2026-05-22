@@ -102,7 +102,11 @@ def ingest(conn) -> int:
                 conn,
                 slug=f"medm:{slug}",
                 name=name,
-                category="medical",
+                category=(
+                    "childbirth" if "pregnancy" in tags
+                    else "surgery" if "surgery" in tags
+                    else "medical"
+                ),
                 micromorts=from_deaths_per(deaths, per_n),
                 exposure=exposure,
                 exposure_detail=note,

@@ -60,7 +60,7 @@ def ingest(conn) -> int:
                 conn,
                 slug=f"hiv:{suffix}",
                 name=name,
-                category="disease",
+                category="infectious",
                 micromorts=from_probability(p),
                 exposure="per_event",
                 exposure_detail="HIV-acquisition probability per exposure (no PrEP/PEP).",

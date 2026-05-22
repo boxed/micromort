@@ -107,7 +107,11 @@ def ingest(conn) -> int:
                 conn,
                 slug=f"hist:{slug}",
                 name=name,
-                category="violence" if "war" in tags else "environmental",
+                category=(
+                    "war" if "war" in tags
+                    else "pandemic" if "pandemic" in tags
+                    else "environmental"
+                ),
                 micromorts=mm,
                 exposure=exposure,
                 exposure_detail=note,

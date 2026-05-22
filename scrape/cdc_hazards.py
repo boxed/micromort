@@ -110,7 +110,11 @@ def ingest(conn) -> int:
                 conn,
                 slug=f"hazards:{slug}",
                 name=name,
-                category="weather" if "weather" in tags else "environmental",
+                category=(
+                    "weather" if "weather" in tags
+                    else "animal" if "animal" in tags
+                    else "environmental"
+                ),
                 micromorts=mm,
                 exposure="per_year",
                 exposure_detail=detail,

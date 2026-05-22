@@ -56,7 +56,12 @@ def ingest(conn) -> int:
                 conn,
                 slug=f"cdc:{suffix}-us-{YEAR}",
                 name=f"{name} (US, {YEAR})",
-                category="cancer" if "cancer" in tags else "disease",
+                category=(
+                    "cancer" if "cancer" in tags
+                    else "cardiovascular" if "cardiovascular" in tags
+                    else "infectious" if "infectious" in tags
+                    else "disease"
+                ),
                 micromorts=micromorts,
                 exposure="per_year",
                 exposure_detail=f"Age-adjusted US mortality, {YEAR}",

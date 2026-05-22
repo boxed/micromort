@@ -96,7 +96,7 @@ def ingest(conn) -> int:
                 conn,
                 slug=f"rec:{slug}",
                 name=name,
-                category="activity",
+                category="animal" if "animal" in tags else "activity",
                 micromorts=mm,
                 exposure=exposure,
                 exposure_detail=note,

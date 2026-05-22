@@ -84,7 +84,7 @@ def ingest(conn) -> int:
                 conn,
                 slug=f"preg:{slug}",
                 name=name,
-                category="medical",
+                category="childbirth",
                 micromorts=mm,
                 exposure=exposure,
                 exposure_detail=note,

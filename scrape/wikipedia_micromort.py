@@ -176,27 +176,27 @@ WIKI_ENTRIES: list[Entry] = [
 
     # --- Medical / vaccines ---------------------------------------------
     Entry("vaginal-birth", "Vaginal childbirth",
-          "medical", 120, "per_event", tags=("pregnancy",)),
+          "childbirth", 120, "per_event", tags=("pregnancy",)),
     Entry("caesarean-birth", "Caesarean childbirth",
-          "medical", 170, "per_event", tags=("pregnancy", "surgery")),
+          "childbirth", 170, "per_event", tags=("pregnancy", "surgery")),
     Entry("astrazeneca-covid-dose", "AstraZeneca COVID-19 vaccination",
           "medical", 2.9, "per_event", "Per dose, thromboembolic risk",
           year=2021, tags=("covid", "vaccine")),
 
     # --- COVID-19 infection by age (Dec 2020 fatality estimates) --------
     Entry("covid-inf-age10", "COVID-19 infection, age 10",
-          "disease", 20, "per_event", "Per infection, Dec 2020",
+          "infectious", 20, "per_event", "Per infection, Dec 2020",
           year=2020, tags=("covid",)),
     Entry("covid-inf-age25", "COVID-19 infection, age 25",
-          "disease", 100, "per_event", year=2020, tags=("covid",)),
+          "infectious", 100, "per_event", year=2020, tags=("covid",)),
     Entry("covid-inf-age55", "COVID-19 infection, age 55",
-          "disease", 4000, "per_event", year=2020, tags=("covid",)),
+          "infectious", 4000, "per_event", year=2020, tags=("covid",)),
     Entry("covid-inf-age65", "COVID-19 infection, age 65",
-          "disease", 14000, "per_event", year=2020, tags=("covid",)),
+          "infectious", 14000, "per_event", year=2020, tags=("covid",)),
     Entry("covid-inf-age75", "COVID-19 infection, age 75",
-          "disease", 46000, "per_event", year=2020, tags=("covid",)),
+          "infectious", 46000, "per_event", year=2020, tags=("covid",)),
     Entry("covid-inf-age85", "COVID-19 infection, age 85",
-          "disease", 150000, "per_event", year=2020, tags=("covid",)),
+          "infectious", 150000, "per_event", year=2020, tags=("covid",)),
 
     # --- Howard 1979 environmental list (per_hour normalized) -----------
     # Page says "1 µmt per 1 hour of coal mining" → 1 µmt/hour.

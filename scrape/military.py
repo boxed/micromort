@@ -55,7 +55,7 @@ def ingest(conn) -> int:
                 conn,
                 slug=f"mil:{suffix}",
                 name=name,
-                category="occupation",
+                category="occupation" if "peacetime" in suffix else "war",
                 micromorts=from_rate_per_100k(rate),
                 exposure="per_year",
                 exposure_detail=note,

@@ -56,7 +56,7 @@ def ingest(conn) -> int:
                 conn,
                 slug=f"who-maternal:{suffix}-{YEAR}",
                 name=f"Childbirth — {region} ({YEAR})",
-                category="medical",
+                category="childbirth",
                 micromorts=micromorts,
                 exposure="per_event",
                 exposure_detail=f"Maternal death per live birth, {region}",

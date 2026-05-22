@@ -122,7 +122,7 @@ def ingest(conn) -> int:
                 conn,
                 slug=f"animg:{slug}",
                 name=name,
-                category="environmental",
+                category="animal",
                 micromorts=mm,
                 exposure=exposure,
                 exposure_detail=note,

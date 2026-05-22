@@ -86,7 +86,7 @@ def ingest(conn) -> int:
                 conn,
                 slug=f"acute:{slug}",
                 name=name,
-                category="disease",
+                category="cardiovascular",
                 micromorts=from_probability(p),
                 exposure=exposure,
                 exposure_detail=note,

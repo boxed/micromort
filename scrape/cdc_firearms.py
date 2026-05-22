@@ -48,7 +48,7 @@ def ingest(conn) -> int:
                 conn,
                 slug=f"cdc:{suffix}-us-{YEAR}",
                 name=f"{name} (US, {YEAR})",
-                category="violence",
+                category="suicide" if "suicide" in tags else "violence",
                 micromorts=mm,
                 exposure="per_year",
                 exposure_detail="Age-adjusted to 2000 US standard population",

@@ -66,7 +66,7 @@ def ingest(conn) -> int:
                 conn,
                 slug=f"rad:{suffix}",
                 name=name,
-                category="medical" if "imaging" in tags else "environmental",
+                category="radiation",
                 micromorts=mm,
                 exposure=exposure,
                 exposure_detail=f"Effective dose {dose} mSv → cancer-mortality estimate (BEIR VII).",
