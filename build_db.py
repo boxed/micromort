@@ -21,6 +21,7 @@ from scrape import (
     drugs_specific,
     eu_heat,
     sports_extra,
+    sports_more,
     martial_arts,
     animals_global,
     asbestos,
@@ -143,6 +144,7 @@ SCRAPERS = [
     ("eu_heat", eu_heat.ingest),
     ("sports_extra", sports_extra.ingest),
     ("martial_arts", martial_arts.ingest),
+    ("sports_more", sports_more.ingest),
 ]
 
 

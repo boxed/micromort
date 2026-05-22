@@ -105,7 +105,7 @@ def ingest(conn) -> int:
                 conn,
                 slug=f"ma:{slug}",
                 name=name,
-                category="sports",
+                category="martial arts" if "martial-arts" in tags else "sports",
                 micromorts=mm,
                 exposure=exposure,
                 exposure_detail=note,

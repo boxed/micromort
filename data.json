@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "count": 554,
+  "count": 566,
   "risks": [
     {
       "slug": "wiki:train-mile",
@@ -2022,6 +2022,32 @@
       ]
     },
     {
+      "slug": "sport:cheerleading-participation",
+      "name": "Cheerleading (per participation, HS+collegiate)",
+      "description": null,
+      "category": "sports",
+      "micromorts": 1.1,
+      "exposure": "per_event",
+      "exposureDetail": "0.11 fatalities per 100,000 participations (NCCSIR). Catastrophic injury rate fell ~74% after the 2006-07 ban on hard-surface basket tosses.",
+      "population": null,
+      "region": "US",
+      "year": 2014,
+      "originalValue": "0.11 per 100,000 participations",
+      "originalUnit": "per_event",
+      "confidence": "medium",
+      "notes": null,
+      "source": {
+        "name": "NCCSIR — Catastrophic cheerleading injuries (US)",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6299346/",
+        "publisher": "UNC NCCSIR / AJSM"
+      },
+      "tags": [
+        "cheerleading",
+        "school",
+        "sport"
+      ]
+    },
+    {
       "slug": "trans:ferry-bangladesh-history",
       "name": "Ferry fatality (Bangladesh, 1966-2017 cumulative per population)",
       "description": null,
@@ -2910,6 +2936,32 @@
       ]
     },
     {
+      "slug": "sport:half-marathon-finisher-mortality",
+      "name": "Half marathon (overall mortality per finisher, 2010-23)",
+      "description": null,
+      "category": "sports",
+      "micromorts": 4.7,
+      "exposure": "per_event",
+      "exposureDetail": "0.47 deaths per 100,000 half-marathon finishers — about 2x the recent full-marathon rate but well below pre-AED-era figures.",
+      "population": null,
+      "region": "US",
+      "year": 2023,
+      "originalValue": "0.47 per 100,000 finishers",
+      "originalUnit": "per_event",
+      "confidence": "medium",
+      "notes": null,
+      "source": {
+        "name": "Kim et al. — Cardiac arrest during long-distance running races 2010-23",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11955904/",
+        "publisher": "JAMA / RACER Registry"
+      },
+      "tags": [
+        "endurance",
+        "running",
+        "sport"
+      ]
+    },
+    {
       "slug": "dan:dan-student-2007",
       "name": "Scuba training dive (student, 2007)",
       "description": null,
@@ -3114,7 +3166,7 @@
       "slug": "ma:kendo-japan-school-year",
       "name": "Kendo (Japanese middle/HS athlete, sudden death per year)",
       "description": null,
-      "category": "sports",
+      "category": "martial arts",
       "micromorts": 5.0,
       "exposure": "per_year",
       "exposureDetail": "0.50 sudden deaths per 100,000 student athlete-years (Japan, 2005-2016).",
@@ -4260,7 +4312,7 @@
       "slug": "sport:boxing-amateur-year",
       "name": "Amateur boxing (fatality per boxer-year)",
       "description": null,
-      "category": "sports",
+      "category": "martial arts",
       "micromorts": 18.0,
       "exposure": "per_year",
       "exposureDetail": "Amateur (AIBA/USA Boxing): 0.018 deaths per 1,000 athlete-years; headgear, short rounds, strict medicals.",
@@ -4482,6 +4534,32 @@
         "extreme-sports",
         "free-diving",
         "water"
+      ]
+    },
+    {
+      "slug": "sport:bull-riding-ride",
+      "name": "Bull riding (per ride, professional rodeo)",
+      "description": null,
+      "category": "sports",
+      "micromorts": 20.0,
+      "exposure": "per_event",
+      "exposureDetail": "0.02 deaths per 1,000 rides on the pro circuit — comparable to MMA/UFC per bout.",
+      "population": null,
+      "region": "US",
+      "year": 2018,
+      "originalValue": "0.02 per 1,000 rides",
+      "originalUnit": "per_event",
+      "confidence": "medium",
+      "notes": null,
+      "source": {
+        "name": "Butterwick et al. — Analysis of 4 Years of Injury in Professional Rodeo",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/30169344/",
+        "publisher": "Journal of Athletic Training"
+      },
+      "tags": [
+        "extreme-sports",
+        "rodeo",
+        "sport"
       ]
     },
     {
@@ -4707,6 +4785,31 @@
       "tags": [
         "country",
         "road"
+      ]
+    },
+    {
+      "slug": "motor:nascar-cup-modern-driver-race",
+      "name": "NASCAR Cup Series (post-Earnhardt 2001-25, per driver-race)",
+      "description": null,
+      "category": "sports",
+      "micromorts": 30.0,
+      "exposure": "per_event",
+      "exposureDetail": "0 Cup-Series deaths in ~860 races × 40 starters since 2001 — upper-bound estimate; rate is effectively zero in the SAFER-barrier era.",
+      "population": null,
+      "region": "US",
+      "year": 2024,
+      "originalValue": "0 deaths / ~34,000 driver-races (upper bound)",
+      "originalUnit": "per_event",
+      "confidence": "medium",
+      "notes": null,
+      "source": {
+        "name": "Wikipedia — List of NASCAR fatalities",
+        "url": "https://en.wikipedia.org/wiki/List_of_NASCAR_fatalities",
+        "publisher": "Wikipedia"
+      },
+      "tags": [
+        "motorsport",
+        "racing"
       ]
     },
     {
@@ -4969,7 +5072,7 @@
       "slug": "ma:judo-japan-school-year",
       "name": "Judo (Japanese middle/HS athlete, sudden death per year)",
       "description": null,
-      "category": "sports",
+      "category": "martial arts",
       "micromorts": 37.6,
       "exposure": "per_year",
       "exposureDetail": "3.76 sudden deaths per 100,000 student athlete-years; ~10x the all-sport mean. Japanese school judo is unusually deadly compared to other countries (JJAVA: 118 child judo deaths in 30 years in Japan, near zero abroad).",
@@ -5094,6 +5197,33 @@
       ]
     },
     {
+      "slug": "sport:ncaa-lacrosse-scd-year",
+      "name": "NCAA lacrosse (sudden cardiac death per player-year)",
+      "description": null,
+      "category": "sports",
+      "micromorts": 42.8,
+      "exposure": "per_year",
+      "exposureDetail": "1 SCD per 23,357 NCAA lacrosse athlete-years (Harmon 2015 cohort) — higher than football, lower than basketball.",
+      "population": null,
+      "region": "US",
+      "year": 2015,
+      "originalValue": "1 in 23,357 athlete-years",
+      "originalUnit": "per_year",
+      "confidence": "medium",
+      "notes": null,
+      "source": {
+        "name": "Harmon et al. — Incidence and frequency of SCD in NCAA athletes (2015)",
+        "url": "https://www.ahajournals.org/doi/10.1161/circulationaha.115.015431",
+        "publisher": "Circulation"
+      },
+      "tags": [
+        "cardiac",
+        "college",
+        "lacrosse",
+        "sport"
+      ]
+    },
+    {
       "slug": "ma:rugby-japan-school-year",
       "name": "Rugby (Japanese middle/HS athlete, sudden death per year)",
       "description": null,
@@ -5166,6 +5296,32 @@
       "tags": [
         "boating",
         "water"
+      ]
+    },
+    {
+      "slug": "sport:bull-riding-year",
+      "name": "Bull riding (per professional, per year)",
+      "description": null,
+      "category": "sports",
+      "micromorts": 50.0,
+      "exposure": "per_year",
+      "exposureDetail": "Mortality 4.05-7.29 per 100,000 participant-exposures; ~1-2 deaths/year on the pro and semi-pro circuits.",
+      "population": null,
+      "region": "US",
+      "year": 2018,
+      "originalValue": "~5 per 100,000 participants",
+      "originalUnit": "per_year",
+      "confidence": "medium",
+      "notes": null,
+      "source": {
+        "name": "Butterwick et al. — Analysis of 4 Years of Injury in Professional Rodeo",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/30169344/",
+        "publisher": "Journal of Athletic Training"
+      },
+      "tags": [
+        "extreme-sports",
+        "rodeo",
+        "sport"
       ]
     },
     {
@@ -6133,7 +6289,7 @@
       "slug": "sport:boxing-pro-year",
       "name": "Professional boxing (fatality per boxer-year, modern)",
       "description": null,
-      "category": "sports",
+      "category": "martial arts",
       "micromorts": 120.0,
       "exposure": "per_year",
       "exposureDetail": "0.12 deaths per 1,000 pro boxer-years (modern); ~6.7x higher than amateurs.",
@@ -6614,7 +6770,7 @@
       "slug": "combat:mma-fight",
       "name": "MMA sanctioned bout (per fighter-fight)",
       "description": null,
-      "category": "sports",
+      "category": "martial arts",
       "micromorts": 160.0,
       "exposure": "per_event",
       "exposureDetail": "16 documented deaths over ~100k cumulative sanctioned MMA fights.",
@@ -7145,6 +7301,31 @@
       ]
     },
     {
+      "slug": "motor:f1-modern-driver-race",
+      "name": "Formula 1 (modern era 2015-25, per driver-race)",
+      "description": null,
+      "category": "sports",
+      "micromorts": 250.0,
+      "exposure": "per_event",
+      "exposureDetail": "1 race-day death (Bianchi 2014, succumbed 2015) in ~210 races × 20 ≈ 240 µmt per driver-race; near-zero past decade.",
+      "population": null,
+      "region": null,
+      "year": 2024,
+      "originalValue": "~1 death / ~4,200 driver-races",
+      "originalUnit": "per_event",
+      "confidence": "medium",
+      "notes": null,
+      "source": {
+        "name": "Wikipedia — List of Formula One fatalities",
+        "url": "https://en.wikipedia.org/wiki/List_of_Formula_One_fatalities",
+        "publisher": "Wikipedia"
+      },
+      "tags": [
+        "motorsport",
+        "racing"
+      ]
+    },
+    {
       "slug": "who-suicide:russia-2022",
       "name": "Suicide — Russia (2022)",
       "description": null,
@@ -7303,7 +7484,7 @@
       "slug": "sport:boxing-pro-1980s-year",
       "name": "Professional boxing (fatality per boxer-year, 1980s)",
       "description": null,
-      "category": "sports",
+      "category": "martial arts",
       "micromorts": 270.0,
       "exposure": "per_year",
       "exposureDetail": "0.27 per 1,000 boxer-years in the 1980s — rate has more than halved since.",
@@ -8266,6 +8447,31 @@
       ]
     },
     {
+      "slug": "motor:nascar-cup-historical-driver-race",
+      "name": "NASCAR Cup Series (1952-2025 average, per driver-race)",
+      "description": null,
+      "category": "sports",
+      "micromorts": 560.0,
+      "exposure": "per_event",
+      "exposureDetail": "28 deaths over ~2,600 races × ~40 starters ≈ 560 µmt per driver-race historical average.",
+      "population": null,
+      "region": "US",
+      "year": 2024,
+      "originalValue": "28 deaths / ~50,000 driver-races",
+      "originalUnit": "per_event",
+      "confidence": "medium",
+      "notes": null,
+      "source": {
+        "name": "Wikipedia — List of NASCAR fatalities",
+        "url": "https://en.wikipedia.org/wiki/List_of_NASCAR_fatalities",
+        "publisher": "Wikipedia"
+      },
+      "tags": [
+        "motorsport",
+        "racing"
+      ]
+    },
+    {
       "slug": "heat:greece-2024",
       "name": "Heat (Greece, summer 2024)",
       "description": null,
@@ -8320,7 +8526,7 @@
       "slug": "combat:ufc-fight",
       "name": "UFC fight (per fighter-fight, upper 95% bound)",
       "description": null,
-      "category": "sports",
+      "category": "martial arts",
       "micromorts": 600.0,
       "exposure": "per_event",
       "exposureDetail": "Zero in-fight deaths over ~5,000 UFC fights. Value is rule-of-three 95% upper bound.",
@@ -8855,7 +9061,7 @@
       "slug": "combat:boxing-pro-fight",
       "name": "Professional boxing match (per fighter-fight)",
       "description": null,
-      "category": "sports",
+      "category": "martial arts",
       "micromorts": 1500.0,
       "exposure": "per_event",
       "exposureDetail": "Rough estimate: ~1-2 deaths per 1,000 pro fights worldwide, all eras.",
@@ -9261,6 +9467,31 @@
       "tags": [
         "extreme-sports",
         "mountaineering"
+      ]
+    },
+    {
+      "slug": "motor:indycar-historical-driver-race",
+      "name": "IndyCar (1916-2025 average, per driver-race)",
+      "description": null,
+      "category": "sports",
+      "micromorts": 2900.0,
+      "exposure": "per_event",
+      "exposureDetail": "95 deaths over ~1,300 races × ~25 starters ≈ 2,900 µmt per driver-race; historically the deadliest of the three big open-wheel/stock-car series.",
+      "population": null,
+      "region": "US",
+      "year": 2024,
+      "originalValue": "95 deaths / ~32,500 driver-races",
+      "originalUnit": "per_event",
+      "confidence": "medium",
+      "notes": null,
+      "source": {
+        "name": "Flow Racers — IndyCar driver deaths analysis",
+        "url": "https://flowracers.com/blog/f1-indycar-nascar-most-dangerous/",
+        "publisher": "Flow Racers"
+      },
+      "tags": [
+        "motorsport",
+        "racing"
       ]
     },
     {
@@ -10117,6 +10348,32 @@
       ]
     },
     {
+      "slug": "motor:f1-1970s-driver-race",
+      "name": "Formula 1 (1970s decade, per driver-race)",
+      "description": null,
+      "category": "sports",
+      "micromorts": 5000.0,
+      "exposure": "per_event",
+      "exposureDetail": "~12 deaths in ~150 races × ~24 starters ≈ 3,300-5,000 µmt per driver-race; ladder of safety reforms began here.",
+      "population": null,
+      "region": null,
+      "year": 1975,
+      "originalValue": "~12 deaths / ~3,000 driver-races",
+      "originalUnit": "per_event",
+      "confidence": "medium",
+      "notes": null,
+      "source": {
+        "name": "Wikipedia — List of Formula One fatalities",
+        "url": "https://en.wikipedia.org/wiki/List_of_Formula_One_fatalities",
+        "publisher": "Wikipedia"
+      },
+      "tags": [
+        "historical",
+        "motorsport",
+        "racing"
+      ]
+    },
+    {
       "slug": "space:lunar-1-year",
       "name": "Lunar surface — 1 year (radiation)",
       "description": null,
@@ -10734,6 +10991,32 @@
       ]
     },
     {
+      "slug": "motor:f1-1950s-driver-race",
+      "name": "Formula 1 (1950s decade, per driver-race)",
+      "description": null,
+      "category": "sports",
+      "micromorts": 9400.0,
+      "exposure": "per_event",
+      "exposureDetail": "~15 driver deaths in ~80 races × ~20 starters ≈ 9,400 µmt per driver-race in the 1950s — the deadliest era of F1.",
+      "population": null,
+      "region": null,
+      "year": 1955,
+      "originalValue": "~15 deaths / 1,600 driver-races",
+      "originalUnit": "per_event",
+      "confidence": "medium",
+      "notes": null,
+      "source": {
+        "name": "Wikipedia — List of Formula One fatalities",
+        "url": "https://en.wikipedia.org/wiki/List_of_Formula_One_fatalities",
+        "publisher": "Wikipedia"
+      },
+      "tags": [
+        "historical",
+        "motorsport",
+        "racing"
+      ]
+    },
+    {
       "slug": "hist-life:england-wales-1841-age-025",
       "name": "All-cause mortality at age 25 (England & Wales, 1841)",
       "description": null,
@@ -11283,6 +11566,32 @@
         "baseline",
         "historical",
         "hunter-gatherer"
+      ]
+    },
+    {
+      "slug": "motor:iomtt-rider-event",
+      "name": "Isle of Man TT (per rider per TT event)",
+      "description": null,
+      "category": "sports",
+      "micromorts": 15500.0,
+      "exposure": "per_year",
+      "exposureDetail": "~2.3 deaths/yr ÷ ~150 active competitors ≈ 1.5% per rider per TT event. Among the deadliest mainstream sporting events on Earth.",
+      "population": null,
+      "region": "IM",
+      "year": 2024,
+      "originalValue": "~2.3 deaths/yr per ~150 starters",
+      "originalUnit": "per_year",
+      "confidence": "medium",
+      "notes": null,
+      "source": {
+        "name": "Wikipedia — List of Isle of Man TT Mountain Course fatalities",
+        "url": "https://en.wikipedia.org/wiki/List_of_Isle_of_Man_TT_Mountain_Course_fatalities",
+        "publisher": "Wikipedia"
+      },
+      "tags": [
+        "motorcycle",
+        "motorsport",
+        "racing"
       ]
     },
     {
