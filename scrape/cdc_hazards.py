@@ -113,6 +113,7 @@ def ingest(conn) -> int:
                 category=(
                     "weather" if "weather" in tags
                     else "animal" if "animal" in tags
+                    else "drowning" if "water" in tags
                     else "environmental"
                 ),
                 micromorts=mm,

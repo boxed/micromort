@@ -52,7 +52,7 @@ def ingest(conn) -> int:
                 conn,
                 slug=f"falls:{suffix}",
                 name=name,
-                category="environmental",
+                category="falls",
                 micromorts=from_rate_per_100k(rate),
                 exposure="per_year",
                 exposure_detail=f"Unintentional fall fatality rate, {demo}",

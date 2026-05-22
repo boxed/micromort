@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "count": 599,
+  "count": 635,
   "risks": [
     {
       "slug": "wiki:train-mile",
@@ -303,7 +303,7 @@
       "slug": "wiki:secondhand-smoke-month",
       "name": "Secondhand smoke exposure",
       "description": null,
-      "category": "environmental",
+      "category": "pollution",
       "micromorts": 0.016666666666666666,
       "exposure": "per_day",
       "exposureDetail": null,
@@ -320,6 +320,7 @@
         "publisher": "Wikipedia"
       },
       "tags": [
+        "air-quality",
         "tobacco"
       ]
     },
@@ -371,6 +372,30 @@
       },
       "tags": [
         "bicycle"
+      ]
+    },
+    {
+      "slug": "pol:us-per-encounter-modelled",
+      "name": "Police encounter (US, per stop/encounter)",
+      "description": null,
+      "category": "police",
+      "micromorts": 0.025,
+      "exposure": "per_event",
+      "exposureDetail": "~1,000 fatalities across an estimated ~40 million annual police-civilian encounters.",
+      "population": null,
+      "region": "US",
+      "year": 2023,
+      "originalValue": "~1,000 / ~40 million encounters",
+      "originalUnit": "per_event",
+      "confidence": "medium",
+      "notes": null,
+      "source": {
+        "name": "UK IOPC — Annual deaths during or following police contact",
+        "url": "https://www.policeconduct.gov.uk/research-and-learning/statistics/deaths-during-or-following-police-contact",
+        "publisher": "UK Independent Office for Police Conduct"
+      },
+      "tags": [
+        "police"
       ]
     },
     {
@@ -647,6 +672,31 @@
       ]
     },
     {
+      "slug": "exec:us-modern-per-resident",
+      "name": "Judicial execution (US, per resident per year)",
+      "description": null,
+      "category": "execution",
+      "micromorts": 0.06,
+      "exposure": "per_year",
+      "exposureDetail": "~20 executions/year recently / 333M = 0.06 per million per year.",
+      "population": null,
+      "region": "US",
+      "year": 2024,
+      "originalValue": "~20 per year / 333M",
+      "originalUnit": "per_year",
+      "confidence": "medium",
+      "notes": null,
+      "source": {
+        "name": "Amnesty International — Death Penalty annual report 2024",
+        "url": "https://www.amnesty.org/en/what-we-do/death-penalty/",
+        "publisher": "Amnesty International"
+      },
+      "tags": [
+        "execution",
+        "judicial"
+      ]
+    },
+    {
       "slug": "cycling-uk-per-mile",
       "name": "Cycling (1 mile, UK)",
       "description": null,
@@ -766,6 +816,30 @@
       },
       "tags": [
         "motorcycle"
+      ]
+    },
+    {
+      "slug": "pol:germany-2023",
+      "name": "Police killing (Germany, per resident per year)",
+      "description": null,
+      "category": "police",
+      "micromorts": 0.13,
+      "exposure": "per_year",
+      "exposureDetail": "~11 fatal police shootings/year / 83M.",
+      "population": null,
+      "region": "DE",
+      "year": 2023,
+      "originalValue": "~11 / 83M",
+      "originalUnit": "per_year",
+      "confidence": "medium",
+      "notes": null,
+      "source": {
+        "name": "Mapping Police Violence — annual fatal-shooting database",
+        "url": "https://mappingpoliceviolence.org/",
+        "publisher": "Mapping Police Violence"
+      },
+      "tags": [
+        "police"
       ]
     },
     {
@@ -1272,6 +1346,30 @@
       ]
     },
     {
+      "slug": "pol:uk-2023",
+      "name": "Police-contact death (UK, per resident per year)",
+      "description": null,
+      "category": "police",
+      "micromorts": 0.4,
+      "exposure": "per_year",
+      "exposureDetail": "~25 deaths in or following police contact / 67M; police shootings extremely rare (typically 0-3/year in the UK).",
+      "population": null,
+      "region": "GB",
+      "year": 2023,
+      "originalValue": "~25 / 67M",
+      "originalUnit": "per_year",
+      "confidence": "medium",
+      "notes": null,
+      "source": {
+        "name": "UK IOPC — Annual deaths during or following police contact",
+        "url": "https://www.policeconduct.gov.uk/research-and-learning/statistics/deaths-during-or-following-police-contact",
+        "publisher": "UK Independent Office for Police Conduct"
+      },
+      "tags": [
+        "police"
+      ]
+    },
+    {
       "slug": "bls:fishing-hour-2023",
       "name": "Fishing & hunting workers (per work hour, 2023)",
       "description": null,
@@ -1425,7 +1523,7 @@
       "slug": "wiki:air-pollution-ny-1979-day",
       "name": "Air pollution (NY/Boston 1979)",
       "description": null,
-      "category": "environmental",
+      "category": "pollution",
       "micromorts": 0.5,
       "exposure": "per_day",
       "exposureDetail": null,
@@ -1469,6 +1567,32 @@
       "tags": [
         "cannabis",
         "drugs"
+      ]
+    },
+    {
+      "slug": "future:asteroid-impact-per-year",
+      "name": "Asteroid / comet impact (per resident-year, long-run avg)",
+      "description": null,
+      "category": "future",
+      "micromorts": 0.5,
+      "exposure": "per_year",
+      "exposureDetail": "Long-run geological impact record: ~1 dinosaur-killer per 100M years, smaller Tunguska-class events more frequently. Averages to ~0.5 deaths per million per year.",
+      "population": null,
+      "region": null,
+      "year": 2024,
+      "originalValue": "~0.5 per million per year",
+      "originalUnit": "per_year",
+      "confidence": "low",
+      "notes": null,
+      "source": {
+        "name": "NASA Planetary Defense — Near-Earth Object impact risk",
+        "url": "https://www.nasa.gov/planetarydefense/faq",
+        "publisher": "NASA / JPL CNEOS"
+      },
+      "tags": [
+        "future",
+        "natural",
+        "speculative"
       ]
     },
     {
@@ -1599,7 +1723,7 @@
       "slug": "wiki:cigarette",
       "name": "Cigarette smoking",
       "description": null,
-      "category": "drugs",
+      "category": "lifestyle",
       "micromorts": 0.7142857142857143,
       "exposure": "per_event",
       "exposureDetail": "Per cigarette",
@@ -1924,7 +2048,7 @@
       "slug": "wiki:miami-water-chloroform",
       "name": "Miami water (chloroform)",
       "description": null,
-      "category": "environmental",
+      "category": "pollution",
       "micromorts": 1.0,
       "exposure": "per_year",
       "exposureDetail": null,
@@ -2044,6 +2168,32 @@
       ]
     },
     {
+      "slug": "future:asteroid-civilization-ender-century",
+      "name": "Asteroid civilization-ender event (lifetime risk, this century)",
+      "description": null,
+      "category": "future",
+      "micromorts": 1.0,
+      "exposure": "lifetime",
+      "exposureDetail": "Order-of-magnitude estimate: ~1 in a million chance of a >1km asteroid impact this century. Survival of such an event is itself uncertain.",
+      "population": null,
+      "region": null,
+      "year": 2024,
+      "originalValue": "~1 in 1,000,000 this century",
+      "originalUnit": "lifetime",
+      "confidence": "low",
+      "notes": null,
+      "source": {
+        "name": "NASA Planetary Defense — Near-Earth Object impact risk",
+        "url": "https://www.nasa.gov/planetarydefense/faq",
+        "publisher": "NASA / JPL CNEOS"
+      },
+      "tags": [
+        "existential",
+        "future",
+        "speculative"
+      ]
+    },
+    {
       "slug": "animg:hippo-attack-africa",
       "name": "Hippopotamus attack (Africa per resident-year)",
       "description": null,
@@ -2147,10 +2297,36 @@
       ]
     },
     {
+      "slug": "honor:global-per-woman",
+      "name": "Honor killing (global, per woman per year)",
+      "description": null,
+      "category": "femicide",
+      "micromorts": 1.3,
+      "exposure": "per_year",
+      "exposureDetail": "~5,000 documented honor killings/year (UN estimate, considered low) / ~3.9B women.",
+      "population": null,
+      "region": "WORLD",
+      "year": 2024,
+      "originalValue": "~5,000 / 3.9B women",
+      "originalUnit": "deaths per million women per year",
+      "confidence": "low",
+      "notes": null,
+      "source": {
+        "name": "UNFPA — Honor killings global estimate (5,000+/year)",
+        "url": "https://www.unfpa.org/resources/violence-against-women",
+        "publisher": "United Nations Population Fund"
+      },
+      "tags": [
+        "demographic",
+        "gender",
+        "violence"
+      ]
+    },
+    {
       "slug": "envm:co-accidental-us",
       "name": "Carbon-monoxide poisoning (US, accidental, per resident-year)",
       "description": null,
-      "category": "environmental",
+      "category": "pollution",
       "micromorts": 1.3078530904747685,
       "exposure": "per_year",
       "exposureDetail": "≈438 unintentional CO deaths/year; 54% in homes.",
@@ -2195,6 +2371,31 @@
       "tags": [
         "animal",
         "vehicle"
+      ]
+    },
+    {
+      "slug": "exec:china-modern-per-resident",
+      "name": "Judicial execution (China, per resident per year)",
+      "description": null,
+      "category": "execution",
+      "micromorts": 1.4,
+      "exposure": "per_year",
+      "exposureDetail": "Estimated ~2,000/year (Amnesty calls it 'thousands'; actual figure is a state secret) / 1.4B.",
+      "population": null,
+      "region": "CN",
+      "year": 2024,
+      "originalValue": "~2,000 per year / 1.4B",
+      "originalUnit": "per_year",
+      "confidence": "medium",
+      "notes": null,
+      "source": {
+        "name": "Amnesty International — Death Penalty annual report 2024",
+        "url": "https://www.amnesty.org/en/what-we-do/death-penalty/",
+        "publisher": "Amnesty International"
+      },
+      "tags": [
+        "execution",
+        "judicial"
       ]
     },
     {
@@ -2552,6 +2753,31 @@
       ]
     },
     {
+      "slug": "pol:us-white-2024",
+      "name": "Police killing (US White resident, per year)",
+      "description": null,
+      "category": "police",
+      "micromorts": 2.6,
+      "exposure": "per_year",
+      "exposureDetail": "Lower than the all-resident rate.",
+      "population": null,
+      "region": "US",
+      "year": 2024,
+      "originalValue": "~2.6 per million White residents/year",
+      "originalUnit": "per_year",
+      "confidence": "medium",
+      "notes": null,
+      "source": {
+        "name": "Mapping Police Violence — annual fatal-shooting database",
+        "url": "https://mappingpoliceviolence.org/",
+        "publisher": "Mapping Police Violence"
+      },
+      "tags": [
+        "demographic",
+        "police"
+      ]
+    },
+    {
       "slug": "wiki:astrazeneca-covid-dose",
       "name": "AstraZeneca COVID-19 vaccination",
       "description": null,
@@ -2679,6 +2905,31 @@
       ]
     },
     {
+      "slug": "pol:us-shot-only-2024",
+      "name": "Police shooting fatality (US, per resident per year, 2024)",
+      "description": null,
+      "category": "police",
+      "micromorts": 3.0,
+      "exposure": "per_year",
+      "exposureDetail": "~1,000 fatal police shootings/year / 333M. Excludes non-shooting deaths (asphyxiation, taser, vehicle).",
+      "population": null,
+      "region": "US",
+      "year": 2024,
+      "originalValue": "~1,000 / 333M",
+      "originalUnit": "per_year",
+      "confidence": "medium",
+      "notes": null,
+      "source": {
+        "name": "Washington Post — Police shootings database 2015-2024",
+        "url": "https://www.washingtonpost.com/graphics/investigations/police-shootings-database/",
+        "publisher": "The Washington Post"
+      },
+      "tags": [
+        "firearms",
+        "police"
+      ]
+    },
+    {
       "slug": "food:deli-meat-pregnant",
       "name": "Deli meat sandwich (pregnant, Listeria)",
       "description": null,
@@ -2754,6 +3005,30 @@
         "baseline",
         "school",
         "sport"
+      ]
+    },
+    {
+      "slug": "pol:us-all-2024",
+      "name": "Police killing (US, per resident per year, 2024)",
+      "description": null,
+      "category": "police",
+      "micromorts": 3.8,
+      "exposure": "per_year",
+      "exposureDetail": "1,270 police killings in 2024 / 333M ≈ 3.8 per million/year.",
+      "population": null,
+      "region": "US",
+      "year": 2024,
+      "originalValue": "1,270 / 333M",
+      "originalUnit": "per_year",
+      "confidence": "medium",
+      "notes": null,
+      "source": {
+        "name": "Mapping Police Violence — annual fatal-shooting database",
+        "url": "https://mappingpoliceviolence.org/",
+        "publisher": "Mapping Police Violence"
+      },
+      "tags": [
+        "police"
       ]
     },
     {
@@ -2932,6 +3207,57 @@
       ]
     },
     {
+      "slug": "stamp:hajj-typical-year",
+      "name": "Hajj pilgrimage (average per pilgrim, all-cause)",
+      "description": null,
+      "category": "stampede",
+      "micromorts": 4.0,
+      "exposure": "per_event",
+      "exposureDetail": "Long-run all-cause mortality during the 5-day Hajj averages ~5-10 per million pilgrims across modern years (mix of crushes, heart attacks, traffic, heat).",
+      "population": null,
+      "region": "SA",
+      "year": 2020,
+      "originalValue": "~5-10 per million per Hajj",
+      "originalUnit": "deaths per attendee",
+      "confidence": "medium",
+      "notes": null,
+      "source": {
+        "name": "Wikipedia — List of fatal crowd crushes",
+        "url": "https://en.wikipedia.org/wiki/List_of_fatal_crowd_crushes",
+        "publisher": "Wikipedia"
+      },
+      "tags": [
+        "hajj",
+        "stampede"
+      ]
+    },
+    {
+      "slug": "honor:mena-per-woman",
+      "name": "Honor killing (Middle East / North Africa, per woman per year)",
+      "description": null,
+      "category": "femicide",
+      "micromorts": 4.0,
+      "exposure": "per_year",
+      "exposureDetail": "Documented honor-killing rates in MENA roughly comparable to South Asia; ~500-1,000/yr across the region / ~250M women.",
+      "population": null,
+      "region": "MENA",
+      "year": 2024,
+      "originalValue": "~500-1,000 / 250M women",
+      "originalUnit": "deaths per million women per year",
+      "confidence": "low",
+      "notes": null,
+      "source": {
+        "name": "UNFPA — Honor killings global estimate (5,000+/year)",
+        "url": "https://www.unfpa.org/resources/violence-against-women",
+        "publisher": "United Nations Population Fund"
+      },
+      "tags": [
+        "demographic",
+        "gender",
+        "violence"
+      ]
+    },
+    {
       "slug": "hazards:bicyclist-us",
       "name": "Bicyclist death (avg US resident, 2023)",
       "description": null,
@@ -2959,7 +3285,7 @@
       "slug": "envm:co-male-65plus",
       "name": "Carbon-monoxide poisoning (US men age 65+, per year)",
       "description": null,
-      "category": "environmental",
+      "category": "pollution",
       "micromorts": 4.2,
       "exposure": "per_year",
       "exposureDetail": "0.42/100k — highest US sub-group.",
@@ -3469,6 +3795,32 @@
       ]
     },
     {
+      "slug": "honor:south-asia-per-woman",
+      "name": "Honor killing (South Asia, per woman per year)",
+      "description": null,
+      "category": "femicide",
+      "micromorts": 6.0,
+      "exposure": "per_year",
+      "exposureDetail": "~5,000 honor-killings/yr in South Asia (UN estimate) / ~830M women in the region.",
+      "population": null,
+      "region": "South Asia",
+      "year": 2024,
+      "originalValue": "~5,000 / ~830M women",
+      "originalUnit": "deaths per million women per year",
+      "confidence": "low",
+      "notes": null,
+      "source": {
+        "name": "UNFPA — Honor killings global estimate (5,000+/year)",
+        "url": "https://www.unfpa.org/resources/violence-against-women",
+        "publisher": "United Nations Population Fund"
+      },
+      "tags": [
+        "demographic",
+        "gender",
+        "violence"
+      ]
+    },
+    {
       "slug": "ga:ga-fixed-wing-2023",
       "name": "General aviation fixed-wing (per flight hour, 2023)",
       "description": null,
@@ -3674,6 +4026,31 @@
       ]
     },
     {
+      "slug": "pol:us-black-2024",
+      "name": "Police killing (US Black resident, per year)",
+      "description": null,
+      "category": "police",
+      "micromorts": 7.6,
+      "exposure": "per_year",
+      "exposureDetail": "Black Americans killed by police at ~2x the overall rate per resident; ~24% of victims, 12% of population.",
+      "population": null,
+      "region": "US",
+      "year": 2024,
+      "originalValue": "~7.6 per million Black residents/year",
+      "originalUnit": "per_year",
+      "confidence": "medium",
+      "notes": null,
+      "source": {
+        "name": "Mapping Police Violence — annual fatal-shooting database",
+        "url": "https://mappingpoliceviolence.org/",
+        "publisher": "Mapping Police Violence"
+      },
+      "tags": [
+        "demographic",
+        "police"
+      ]
+    },
+    {
       "slug": "skydiving-jump-usa",
       "name": "Skydiving (one jump)",
       "description": null,
@@ -3796,6 +4173,31 @@
       "tags": [
         "aviation",
         "extreme-sports"
+      ]
+    },
+    {
+      "slug": "exec:saudi-arabia-2024-per-resident",
+      "name": "Judicial execution (Saudi Arabia, per resident per year)",
+      "description": null,
+      "category": "execution",
+      "micromorts": 8.0,
+      "exposure": "per_year",
+      "exposureDetail": "~290 executions in 2024 / 36M pop.",
+      "population": null,
+      "region": "SA",
+      "year": 2024,
+      "originalValue": "~290 per year / 36M",
+      "originalUnit": "per_year",
+      "confidence": "medium",
+      "notes": null,
+      "source": {
+        "name": "Amnesty International — Death Penalty annual report 2024",
+        "url": "https://www.amnesty.org/en/what-we-do/death-penalty/",
+        "publisher": "Amnesty International"
+      },
+      "tags": [
+        "execution",
+        "judicial"
       ]
     },
     {
@@ -3922,6 +4324,32 @@
       "tags": [
         "travel",
         "vaccine"
+      ]
+    },
+    {
+      "slug": "future:supervolcano-century",
+      "name": "Supervolcano eruption (per resident, this century)",
+      "description": null,
+      "category": "future",
+      "micromorts": 10.0,
+      "exposure": "lifetime",
+      "exposureDetail": "~1 in 100,000 chance of a caldera-forming eruption per year; if a Yellowstone-scale event occurs, projected hemispheric mortality of ~10% means ~10 µmt per resident-century on average.",
+      "population": null,
+      "region": null,
+      "year": 2024,
+      "originalValue": "~1 in 100,000 per year",
+      "originalUnit": "lifetime",
+      "confidence": "low",
+      "notes": null,
+      "source": {
+        "name": "USGS — Yellowstone Volcano Observatory",
+        "url": "https://www.usgs.gov/observatories/yvo",
+        "publisher": "US Geological Survey"
+      },
+      "tags": [
+        "future",
+        "natural",
+        "speculative"
       ]
     },
     {
@@ -4053,6 +4481,31 @@
       ]
     },
     {
+      "slug": "exec:iran-2024-per-resident",
+      "name": "Judicial execution (Iran, per resident per year)",
+      "description": null,
+      "category": "execution",
+      "micromorts": 11.4,
+      "exposure": "per_year",
+      "exposureDetail": "~1,000 documented executions/year recently / 88M pop.",
+      "population": null,
+      "region": "IR",
+      "year": 2024,
+      "originalValue": "~1,000 per year / 88M",
+      "originalUnit": "per_year",
+      "confidence": "medium",
+      "notes": null,
+      "source": {
+        "name": "Amnesty International — Death Penalty annual report 2024",
+        "url": "https://www.amnesty.org/en/what-we-do/death-penalty/",
+        "publisher": "Amnesty International"
+      },
+      "tags": [
+        "execution",
+        "judicial"
+      ]
+    },
+    {
       "slug": "terror:israel-1985-2013-avg",
       "name": "Terrorism (Israel, 1985-2013 annual avg)",
       "description": null,
@@ -4180,7 +4633,7 @@
       "slug": "hazards:drowning-us",
       "name": "Drowning (US, age-adjusted)",
       "description": null,
-      "category": "environmental",
+      "category": "drowning",
       "micromorts": 13.100000000000001,
       "exposure": "per_year",
       "exposureDetail": "Age-adjusted",
@@ -4277,6 +4730,30 @@
       ]
     },
     {
+      "slug": "stamp:love-parade-2010",
+      "name": "Love Parade tunnel crush 2010 (per attendee)",
+      "description": null,
+      "category": "stampede",
+      "micromorts": 15.0,
+      "exposure": "per_event",
+      "exposureDetail": "21 dead in Duisburg festival tunnel; per-attendee rate among lowest because crowd was huge and crush localized.",
+      "population": null,
+      "region": "DE",
+      "year": 2010,
+      "originalValue": "21 / 1.4M",
+      "originalUnit": "deaths per attendee",
+      "confidence": "medium",
+      "notes": null,
+      "source": {
+        "name": "Wikipedia — List of fatal crowd crushes",
+        "url": "https://en.wikipedia.org/wiki/List_of_fatal_crowd_crushes",
+        "publisher": "Wikipedia"
+      },
+      "tags": [
+        "stampede"
+      ]
+    },
+    {
       "slug": "sport:ncaa-all-scd-year",
       "name": "NCAA athlete (any sport, sudden cardiac death per year)",
       "description": null,
@@ -4300,6 +4777,32 @@
         "cardiac",
         "college",
         "sport"
+      ]
+    },
+    {
+      "slug": "honor:pakistan-per-woman",
+      "name": "Honor killing (Pakistan, per woman per year)",
+      "description": null,
+      "category": "femicide",
+      "micromorts": 16.0,
+      "exposure": "per_year",
+      "exposureDetail": "~1,000 documented honor killings/year (HRCP, considered undercount) / ~62M women.",
+      "population": null,
+      "region": "PK",
+      "year": 2024,
+      "originalValue": "~1,000 / 62M women",
+      "originalUnit": "deaths per million women per year",
+      "confidence": "low",
+      "notes": null,
+      "source": {
+        "name": "Human Rights Commission of Pakistan — annual reports",
+        "url": "https://hrcp-web.org/",
+        "publisher": "HRCP"
+      },
+      "tags": [
+        "demographic",
+        "gender",
+        "violence"
       ]
     },
     {
@@ -4708,6 +5211,32 @@
       ]
     },
     {
+      "slug": "honor:global-femicide-2023",
+      "name": "Femicide / intimate-partner homicide (global, per woman per year)",
+      "description": null,
+      "category": "femicide",
+      "micromorts": 22.0,
+      "exposure": "per_year",
+      "exposureDetail": "Broader category: ~89,000 women killed by partners or family in 2023 (UNODC) / ~3.9B women — honor killings are a subset.",
+      "population": null,
+      "region": "WORLD",
+      "year": 2023,
+      "originalValue": "~89,000 / 3.9B women",
+      "originalUnit": "deaths per million women per year",
+      "confidence": "low",
+      "notes": null,
+      "source": {
+        "name": "UNFPA — Honor killings global estimate (5,000+/year)",
+        "url": "https://www.unfpa.org/resources/violence-against-women",
+        "publisher": "United Nations Population Fund"
+      },
+      "tags": [
+        "demographic",
+        "gender",
+        "violence"
+      ]
+    },
+    {
       "slug": "heat:england-2024",
       "name": "Heat (England, 2024 UKHSA monitored episodes)",
       "description": null,
@@ -4957,6 +5486,31 @@
         "endurance",
         "swim",
         "triathlon"
+      ]
+    },
+    {
+      "slug": "future:climate-2030s-projected",
+      "name": "Climate change (projected, per resident-year, 2030-50)",
+      "description": null,
+      "category": "future",
+      "micromorts": 31.0,
+      "exposure": "per_year",
+      "exposureDetail": "WHO central estimate: 250,000 additional deaths/year 2030-2050 (heat, malnutrition, malaria, diarrhoea) / 8B = ~31 per million per year. Critics call this a floor.",
+      "population": null,
+      "region": null,
+      "year": 2040,
+      "originalValue": "~250,000 per year / 8B",
+      "originalUnit": "per_year",
+      "confidence": "low",
+      "notes": null,
+      "source": {
+        "name": "WHO — Climate change and health (250k extra deaths/yr 2030-2050)",
+        "url": "https://www.who.int/news-room/fact-sheets/detail/climate-change-and-health",
+        "publisher": "World Health Organization"
+      },
+      "tags": [
+        "climate",
+        "future"
       ]
     },
     {
@@ -5830,7 +6384,7 @@
       "slug": "envm:wildfire-pm25-us-year",
       "name": "Wildfire smoke PM2.5 (US average, per resident-year)",
       "description": null,
-      "category": "environmental",
+      "category": "pollution",
       "micromorts": 71.96177963571215,
       "exposure": "per_year",
       "exposureDetail": "≈24,100 US deaths/yr attributable to wildfire PM2.5.",
@@ -6487,7 +7041,7 @@
       "slug": "envm:wildfire-pm25-california-year",
       "name": "Wildfire smoke PM2.5 (California average, per resident-year)",
       "description": null,
-      "category": "environmental",
+      "category": "pollution",
       "micromorts": 122.33100233100234,
       "exposure": "per_year",
       "exposureDetail": "≈52,480 attributable deaths 2008-2018 ÷ 11 yrs ÷ CA pop.",
@@ -6563,7 +7117,7 @@
       "slug": "cdc:liver-us-2023",
       "name": "Chronic liver disease / cirrhosis (US, 2023)",
       "description": null,
-      "category": "disease",
+      "category": "lifestyle",
       "micromorts": 130.0,
       "exposure": "per_year",
       "exposureDetail": "Age-adjusted US mortality, 2023",
@@ -6687,7 +7241,7 @@
       "slug": "falls:falls-65-74-women",
       "name": "Fatal fall, women 65-74 (US)",
       "description": null,
-      "category": "environmental",
+      "category": "falls",
       "micromorts": 142.0,
       "exposure": "per_year",
       "exposureDetail": "Unintentional fall fatality rate, women 65-74",
@@ -7195,6 +7749,30 @@
       ]
     },
     {
+      "slug": "stamp:astroworld-2021",
+      "name": "Astroworld concert crush 2021 (per attendee)",
+      "description": null,
+      "category": "stampede",
+      "micromorts": 200.0,
+      "exposure": "per_event",
+      "exposureDetail": "10 dead, hundreds injured at a Travis Scott concert in Houston.",
+      "population": null,
+      "region": "US",
+      "year": 2021,
+      "originalValue": "10 / 50,000",
+      "originalUnit": "deaths per attendee",
+      "confidence": "medium",
+      "notes": null,
+      "source": {
+        "name": "Wikipedia — List of fatal crowd crushes",
+        "url": "https://en.wikipedia.org/wiki/List_of_fatal_crowd_crushes",
+        "publisher": "Wikipedia"
+      },
+      "tags": [
+        "stampede"
+      ]
+    },
+    {
       "slug": "surg:liposuction-high",
       "name": "Liposuction (high-end estimate)",
       "description": null,
@@ -7424,7 +8002,7 @@
       "slug": "falls:falls-65-74-men",
       "name": "Fatal fall, men 65-74 (US)",
       "description": null,
-      "category": "environmental",
+      "category": "falls",
       "micromorts": 247.0,
       "exposure": "per_year",
       "exposureDetail": "Unintentional fall fatality rate, men 65-74",
@@ -8617,6 +9195,31 @@
       ]
     },
     {
+      "slug": "future:climate-tropical-2050-projected",
+      "name": "Climate change (tropical/heat-exposed resident, projected 2050)",
+      "description": null,
+      "category": "future",
+      "micromorts": 500.0,
+      "exposure": "per_year",
+      "exposureDetail": "Heat-exposed tropical residents face an order-of-magnitude higher projected climate burden than the global average; ~500 µmt/year by mid-century (Climate Impact Lab).",
+      "population": null,
+      "region": null,
+      "year": 2050,
+      "originalValue": "~50 per 100k per year (projected)",
+      "originalUnit": "per_year",
+      "confidence": "low",
+      "notes": null,
+      "source": {
+        "name": "WHO — Climate change and health (250k extra deaths/yr 2030-2050)",
+        "url": "https://www.who.int/news-room/fact-sheets/detail/climate-change-and-health",
+        "publisher": "World Health Organization"
+      },
+      "tags": [
+        "climate",
+        "future"
+      ]
+    },
+    {
       "slug": "med:live-kidney-donor-male",
       "name": "Live kidney donor nephrectomy (male)",
       "description": null,
@@ -8850,7 +9453,7 @@
       "slug": "falls:falls-65plus-women",
       "name": "Fatal fall, age 65+ women (US)",
       "description": null,
-      "category": "environmental",
+      "category": "falls",
       "micromorts": 663.0,
       "exposure": "per_year",
       "exposureDetail": "Unintentional fall fatality rate, women 65+",
@@ -8903,7 +9506,7 @@
       "slug": "falls:falls-65plus-all",
       "name": "Fatal fall, age 65+ (US)",
       "description": null,
-      "category": "environmental",
+      "category": "falls",
       "micromorts": 699.0,
       "exposure": "per_year",
       "exposureDetail": "Unintentional fall fatality rate, all 65+ adults",
@@ -8922,6 +9525,32 @@
       "tags": [
         "elderly",
         "falls"
+      ]
+    },
+    {
+      "slug": "stamp:mina-1990",
+      "name": "Mina tunnel stampede 1990 (per Hajj pilgrim that year)",
+      "description": null,
+      "category": "stampede",
+      "micromorts": 713.0,
+      "exposure": "per_event",
+      "exposureDetail": "1,426 deaths in a tunnel ventilation failure — per pilgrim that year.",
+      "population": null,
+      "region": "SA",
+      "year": 1990,
+      "originalValue": "1,426 / ~2M pilgrims",
+      "originalUnit": "deaths per attendee",
+      "confidence": "medium",
+      "notes": null,
+      "source": {
+        "name": "Wikipedia — List of fatal crowd crushes",
+        "url": "https://en.wikipedia.org/wiki/List_of_fatal_crowd_crushes",
+        "publisher": "Wikipedia"
+      },
+      "tags": [
+        "hajj",
+        "historical",
+        "stampede"
       ]
     },
     {
@@ -8954,7 +9583,7 @@
       "slug": "falls:falls-65plus-men",
       "name": "Fatal fall, age 65+ men (US)",
       "description": null,
-      "category": "environmental",
+      "category": "falls",
       "micromorts": 742.0,
       "exposure": "per_year",
       "exposureDetail": "Unintentional fall fatality rate, men 65+",
@@ -9133,7 +9762,7 @@
       "slug": "env:pm25-global-year",
       "name": "Ambient PM2.5 air pollution (global, per resident-year)",
       "description": null,
-      "category": "environmental",
+      "category": "pollution",
       "micromorts": 984.9056603773585,
       "exposure": "per_year",
       "exposureDetail": "7.83 million deaths globally attributable to PM2.5 in 2021.",
@@ -9231,10 +9860,35 @@
       ]
     },
     {
+      "slug": "stamp:mina-2015",
+      "name": "Mina stampede 2015 (per Hajj pilgrim that year)",
+      "description": null,
+      "category": "stampede",
+      "micromorts": 1200.0,
+      "exposure": "per_event",
+      "exposureDetail": "Two counter-flows on Street 204 near the Jamarat Bridge; ≥2,400 dead across 30+ countries.",
+      "population": null,
+      "region": "SA",
+      "year": 2015,
+      "originalValue": "~2,400 / ~2M pilgrims",
+      "originalUnit": "deaths per attendee",
+      "confidence": "medium",
+      "notes": null,
+      "source": {
+        "name": "Wikipedia — List of fatal crowd crushes",
+        "url": "https://en.wikipedia.org/wiki/List_of_fatal_crowd_crushes",
+        "publisher": "Wikipedia"
+      },
+      "tags": [
+        "hajj",
+        "stampede"
+      ]
+    },
+    {
       "slug": "env:pm25-india-year",
       "name": "Ambient PM2.5 air pollution (India, per resident-year)",
       "description": null,
-      "category": "environmental",
+      "category": "pollution",
       "micromorts": 1214.2857142857142,
       "exposure": "per_year",
       "exposureDetail": "~1.7M Indian deaths attributable to PM2.5 annually.",
@@ -9378,6 +10032,30 @@
       "tags": [
         "imaging",
         "radiation"
+      ]
+    },
+    {
+      "slug": "stamp:itaewon-2022",
+      "name": "Itaewon Halloween crush 2022 (per attendee)",
+      "description": null,
+      "category": "stampede",
+      "micromorts": 1590.0,
+      "exposure": "per_event",
+      "exposureDetail": "Crowd built up in a 3.2m-wide sloping alley in Seoul's nightlife district.",
+      "population": null,
+      "region": "KR",
+      "year": 2022,
+      "originalValue": "159 / ~100,000",
+      "originalUnit": "deaths per attendee",
+      "confidence": "medium",
+      "notes": null,
+      "source": {
+        "name": "Wikipedia — List of fatal crowd crushes",
+        "url": "https://en.wikipedia.org/wiki/List_of_fatal_crowd_crushes",
+        "publisher": "Wikipedia"
+      },
+      "tags": [
+        "stampede"
       ]
     },
     {
@@ -9583,6 +10261,32 @@
       ]
     },
     {
+      "slug": "exec:cultural-revolution",
+      "name": "Cultural Revolution (per Chinese resident, 1966-76)",
+      "description": null,
+      "category": "execution",
+      "micromorts": 2000.0,
+      "exposure": "lifetime",
+      "exposureDetail": "Estimated 1-2M deaths over the decade / ~750M pop ≈ 2,000 µmt lifetime exposure.",
+      "population": null,
+      "region": "CN",
+      "year": 1976,
+      "originalValue": "~1.5M / 750M",
+      "originalUnit": "lifetime",
+      "confidence": "medium",
+      "notes": null,
+      "source": {
+        "name": "Wikipedia — Great Purge / Cultural Revolution / Cambodian genocide",
+        "url": "https://en.wikipedia.org/wiki/Great_Purge",
+        "publisher": "Wikipedia"
+      },
+      "tags": [
+        "execution",
+        "historical",
+        "political"
+      ]
+    },
+    {
       "slug": "cdc-life:age-035-us-2022",
       "name": "All-cause mortality at age 35 (US, 2022)",
       "description": null,
@@ -9612,7 +10316,7 @@
       "slug": "u5:singapore-2023",
       "name": "Under-5 mortality — Singapore (2023)",
       "description": null,
-      "category": "baseline today",
+      "category": "pediatric",
       "micromorts": 2100.0,
       "exposure": "lifetime",
       "exposureDetail": "Cumulative probability of dying before age 5",
@@ -9664,7 +10368,7 @@
       "slug": "u5:japan-2023",
       "name": "Under-5 mortality — Japan (2023)",
       "description": null,
-      "category": "baseline today",
+      "category": "pediatric",
       "micromorts": 2400.0,
       "exposure": "lifetime",
       "exposureDetail": "Cumulative probability of dying before age 5",
@@ -9691,7 +10395,7 @@
       "slug": "u5:sweden-2023",
       "name": "Under-5 mortality — Sweden (2023)",
       "description": null,
-      "category": "baseline today",
+      "category": "pediatric",
       "micromorts": 2400.0,
       "exposure": "lifetime",
       "exposureDetail": "Cumulative probability of dying before age 5",
@@ -9947,7 +10651,7 @@
       "slug": "falls:falls-85plus-women",
       "name": "Fatal fall, women 85+ (US)",
       "description": null,
-      "category": "environmental",
+      "category": "falls",
       "micromorts": 3197.0,
       "exposure": "per_year",
       "exposureDetail": "Unintentional fall fatality rate, women 85+",
@@ -10176,7 +10880,7 @@
       "slug": "falls:falls-85plus-men",
       "name": "Fatal fall, men 85+ (US)",
       "description": null,
-      "category": "environmental",
+      "category": "falls",
       "micromorts": 3733.0,
       "exposure": "per_year",
       "exposureDetail": "Unintentional fall fatality rate, men 85+",
@@ -10303,7 +11007,7 @@
       "slug": "u5:uk-2023",
       "name": "Under-5 mortality — United Kingdom (2023)",
       "description": null,
-      "category": "baseline today",
+      "category": "pediatric",
       "micromorts": 4000.0,
       "exposure": "lifetime",
       "exposureDetail": "Cumulative probability of dying before age 5",
@@ -10427,10 +11131,61 @@
       ]
     },
     {
+      "slug": "stamp:hillsborough-1989",
+      "name": "Hillsborough stadium crush 1989 (per attendee)",
+      "description": null,
+      "category": "stampede",
+      "micromorts": 4041.6666666666665,
+      "exposure": "per_event",
+      "exposureDetail": "FA Cup semi-final crush at Sheffield's Leppings Lane end; 97 Liverpool fans died.",
+      "population": null,
+      "region": "GB",
+      "year": 1989,
+      "originalValue": "97 / 24,000",
+      "originalUnit": "deaths per attendee",
+      "confidence": "medium",
+      "notes": null,
+      "source": {
+        "name": "Wikipedia — List of fatal crowd crushes",
+        "url": "https://en.wikipedia.org/wiki/List_of_fatal_crowd_crushes",
+        "publisher": "Wikipedia"
+      },
+      "tags": [
+        "historical",
+        "stampede"
+      ]
+    },
+    {
+      "slug": "exec:stalin-great-purge-1937-38",
+      "name": "Stalin's Great Purge (per Soviet resident, 1937-38 campaign)",
+      "description": null,
+      "category": "execution",
+      "micromorts": 4100.0,
+      "exposure": "lifetime",
+      "exposureDetail": "~700,000 executed in 1937-38 / ~170M Soviet pop ≈ 4,100 µmt over the 2-year campaign.",
+      "population": null,
+      "region": "SU",
+      "year": 1938,
+      "originalValue": "~700,000 / 170M",
+      "originalUnit": "lifetime",
+      "confidence": "medium",
+      "notes": null,
+      "source": {
+        "name": "Wikipedia — Great Purge / Cultural Revolution / Cambodian genocide",
+        "url": "https://en.wikipedia.org/wiki/Great_Purge",
+        "publisher": "Wikipedia"
+      },
+      "tags": [
+        "execution",
+        "historical",
+        "political"
+      ]
+    },
+    {
       "slug": "u5:high-income-2023",
       "name": "Under-5 mortality — High-income countries (2023)",
       "description": null,
-      "category": "baseline today",
+      "category": "pediatric",
       "micromorts": 4400.0,
       "exposure": "lifetime",
       "exposureDetail": "Cumulative probability of dying before age 5",
@@ -11103,7 +11858,7 @@
       "slug": "u5:us-2023",
       "name": "Under-5 mortality — United States (2023)",
       "description": null,
-      "category": "baseline today",
+      "category": "pediatric",
       "micromorts": 6300.0,
       "exposure": "lifetime",
       "exposureDetail": "Cumulative probability of dying before age 5",
@@ -11130,7 +11885,7 @@
       "slug": "u5:china-2023",
       "name": "Under-5 mortality — China (2023)",
       "description": null,
-      "category": "baseline today",
+      "category": "pediatric",
       "micromorts": 6500.0,
       "exposure": "lifetime",
       "exposureDetail": "Cumulative probability of dying before age 5",
@@ -12458,6 +13213,33 @@
       ]
     },
     {
+      "slug": "future:nuclear-war-this-century",
+      "name": "Nuclear war (per resident, this century, expert-estimated)",
+      "description": null,
+      "category": "future",
+      "micromorts": 20000.0,
+      "exposure": "lifetime",
+      "exposureDetail": "Metaculus / expert-survey central estimate: ~1-2% chance of a major nuclear war by 2100, with ~50% mortality conditional → ~10-20,000 µmt lifetime expectation. Highly uncertain; included as a reference for tail risks.",
+      "population": null,
+      "region": null,
+      "year": 2100,
+      "originalValue": "~1-2% probability by 2100",
+      "originalUnit": "lifetime",
+      "confidence": "low",
+      "notes": null,
+      "source": {
+        "name": "AI Impacts / Metaculus — Expert surveys on existential risk",
+        "url": "https://aiimpacts.org/2022-expert-survey-on-progress-in-ai/",
+        "publisher": "AI Impacts / Metaculus aggregated forecasts"
+      },
+      "tags": [
+        "existential",
+        "future",
+        "low-confidence",
+        "speculative"
+      ]
+    },
+    {
       "slug": "cdc-life:age-070-us-2022",
       "name": "All-cause mortality at age 70 (US, 2022)",
       "description": null,
@@ -12796,7 +13578,7 @@
       "slug": "u5:south-asia-2023",
       "name": "Under-5 mortality — South Asia (region) (2023)",
       "description": null,
-      "category": "baseline today",
+      "category": "pediatric",
       "micromorts": 32000.0,
       "exposure": "lifetime",
       "exposureDetail": "Cumulative probability of dying before age 5",
@@ -12823,7 +13605,7 @@
       "slug": "u5:middle-income-2023",
       "name": "Under-5 mortality — Middle-income countries (2023)",
       "description": null,
-      "category": "baseline today",
+      "category": "pediatric",
       "micromorts": 34000.0,
       "exposure": "lifetime",
       "exposureDetail": "Cumulative probability of dying before age 5",
@@ -12878,7 +13660,7 @@
       "slug": "u5:world-2023",
       "name": "Under-5 mortality — World (average) (2023)",
       "description": null,
-      "category": "baseline today",
+      "category": "pediatric",
       "micromorts": 36700.0,
       "exposure": "lifetime",
       "exposureDetail": "Cumulative probability of dying before age 5",
@@ -13139,7 +13921,7 @@
       "slug": "life:overweight-man-cvd",
       "name": "Overweight man (BMI 25-30, lifetime CVD excess)",
       "description": null,
-      "category": "disease",
+      "category": "lifestyle",
       "micromorts": 50000.0,
       "exposure": "lifetime",
       "exposureDetail": "Hazard ratio 1.21 for CVD vs normal weight; rough lifetime µmt.",
@@ -13208,6 +13990,58 @@
       },
       "tags": [
         "war"
+      ]
+    },
+    {
+      "slug": "stamp:phnom-penh-2010",
+      "name": "Phnom Penh bridge stampede 2010 (per attendee)",
+      "description": null,
+      "category": "stampede",
+      "micromorts": 50000.0,
+      "exposure": "per_event",
+      "exposureDetail": "~350 dead in panic on a single bridge of ~7,000 — 5% mortality, one of the highest per-attendee tolls of any crowd disaster.",
+      "population": null,
+      "region": "KH",
+      "year": 2010,
+      "originalValue": "350 / 7,000",
+      "originalUnit": "deaths per attendee",
+      "confidence": "medium",
+      "notes": null,
+      "source": {
+        "name": "Wikipedia — List of fatal crowd crushes",
+        "url": "https://en.wikipedia.org/wiki/List_of_fatal_crowd_crushes",
+        "publisher": "Wikipedia"
+      },
+      "tags": [
+        "historical",
+        "stampede"
+      ]
+    },
+    {
+      "slug": "future:ai-existential-this-century",
+      "name": "AI-driven existential catastrophe (per resident, this century)",
+      "description": null,
+      "category": "future",
+      "micromorts": 50000.0,
+      "exposure": "lifetime",
+      "exposureDetail": "Highly contested. Survey-of-experts central estimate: ~5% probability of an AI-caused existential catastrophe by 2100. Conditional on occurrence, ~100% mortality → ~50,000 µmt lifetime expectation. Wide range of expert opinion (0.1% to 30%+).",
+      "population": null,
+      "region": null,
+      "year": 2100,
+      "originalValue": "~5% probability by 2100",
+      "originalUnit": "lifetime",
+      "confidence": "low",
+      "notes": null,
+      "source": {
+        "name": "AI Impacts / Metaculus — Expert surveys on existential risk",
+        "url": "https://aiimpacts.org/2022-expert-survey-on-progress-in-ai/",
+        "publisher": "AI Impacts / Metaculus aggregated forecasts"
+      },
+      "tags": [
+        "existential",
+        "future",
+        "low-confidence",
+        "speculative"
       ]
     },
     {
@@ -13375,7 +14209,7 @@
       "slug": "u5:low-income-2023",
       "name": "Under-5 mortality — Low-income countries (2023)",
       "description": null,
-      "category": "baseline today",
+      "category": "pediatric",
       "micromorts": 65000.0,
       "exposure": "lifetime",
       "exposureDetail": "Cumulative probability of dying before age 5",
@@ -13458,7 +14292,7 @@
       "slug": "u5:sub-saharan-africa-2023",
       "name": "Under-5 mortality — Sub-Saharan Africa (region) (2023)",
       "description": null,
-      "category": "baseline today",
+      "category": "pediatric",
       "micromorts": 70000.0,
       "exposure": "lifetime",
       "exposureDetail": "Cumulative probability of dying before age 5",
@@ -13695,7 +14529,7 @@
       "slug": "u5:niger-2023",
       "name": "Under-5 mortality — Niger (2023)",
       "description": null,
-      "category": "baseline today",
+      "category": "pediatric",
       "micromorts": 105000.0,
       "exposure": "lifetime",
       "exposureDetail": "Cumulative probability of dying before age 5",
@@ -13722,7 +14556,7 @@
       "slug": "u5:chad-2023",
       "name": "Under-5 mortality — Chad (2023)",
       "description": null,
-      "category": "baseline today",
+      "category": "pediatric",
       "micromorts": 105000.0,
       "exposure": "lifetime",
       "exposureDetail": "Cumulative probability of dying before age 5",
@@ -13749,7 +14583,7 @@
       "slug": "u5:nigeria-2023",
       "name": "Under-5 mortality — Nigeria (2023)",
       "description": null,
-      "category": "baseline today",
+      "category": "pediatric",
       "micromorts": 107200.0,
       "exposure": "lifetime",
       "exposureDetail": "Cumulative probability of dying before age 5",
@@ -13830,7 +14664,7 @@
       "slug": "u5:somalia-2023",
       "name": "Under-5 mortality — Somalia (2023)",
       "description": null,
-      "category": "baseline today",
+      "category": "pediatric",
       "micromorts": 114600.0,
       "exposure": "lifetime",
       "exposureDetail": "Cumulative probability of dying before age 5",
@@ -14093,6 +14927,33 @@
       ]
     },
     {
+      "slug": "exec:rwandan-genocide-1994",
+      "name": "Rwandan genocide (per Rwandan resident, 1994)",
+      "description": null,
+      "category": "execution",
+      "micromorts": 143000.0,
+      "exposure": "lifetime",
+      "exposureDetail": "~800,000 deaths in 100 days / ~5.6M pop ≈ 14% mortality.",
+      "population": null,
+      "region": "RW",
+      "year": 1994,
+      "originalValue": "~800,000 / 5.6M",
+      "originalUnit": "lifetime",
+      "confidence": "medium",
+      "notes": null,
+      "source": {
+        "name": "Wikipedia — Great Purge / Cultural Revolution / Cambodian genocide",
+        "url": "https://en.wikipedia.org/wiki/Great_Purge",
+        "publisher": "Wikipedia"
+      },
+      "tags": [
+        "execution",
+        "genocide",
+        "historical",
+        "political"
+      ]
+    },
+    {
       "slug": "war:ww1-german-soldier-career",
       "name": "WWI German soldier (per mobilized, full war)",
       "description": null,
@@ -14199,7 +15060,7 @@
       "slug": "life:obese-man-cvd",
       "name": "Obese man (BMI 30-35, lifetime CVD excess)",
       "description": null,
-      "category": "disease",
+      "category": "lifestyle",
       "micromorts": 150000.0,
       "exposure": "lifetime",
       "exposureDetail": "Hazard ratio 1.67 for CVD vs normal weight.",
@@ -14431,7 +15292,7 @@
       "slug": "life:sedentary-lifestyle",
       "name": "Sedentary lifestyle (vs active, lifetime)",
       "description": null,
-      "category": "disease",
+      "category": "lifestyle",
       "micromorts": 200000.0,
       "exposure": "lifetime",
       "exposureDetail": "Estimated ~2 years life-expectancy loss from never meeting activity guidelines.",
@@ -14556,6 +15417,33 @@
         "baseline",
         "historical",
         "sweden-1751-1759"
+      ]
+    },
+    {
+      "slug": "exec:khmer-rouge",
+      "name": "Khmer Rouge (per Cambodian resident, 1975-79)",
+      "description": null,
+      "category": "execution",
+      "micromorts": 213000.0,
+      "exposure": "lifetime",
+      "exposureDetail": "~1.7M deaths from execution, starvation, forced labour, disease / ~8M pop = 21% mortality. One of the highest per-resident death tolls of any modern political event.",
+      "population": null,
+      "region": "KH",
+      "year": 1978,
+      "originalValue": "~1.7M / 8M",
+      "originalUnit": "lifetime",
+      "confidence": "medium",
+      "notes": null,
+      "source": {
+        "name": "Wikipedia — Great Purge / Cultural Revolution / Cambodian genocide",
+        "url": "https://en.wikipedia.org/wiki/Great_Purge",
+        "publisher": "Wikipedia"
+      },
+      "tags": [
+        "execution",
+        "genocide",
+        "historical",
+        "political"
       ]
     },
     {
@@ -14795,7 +15683,7 @@
       "slug": "life:obese-woman-lifetime",
       "name": "Obese woman (BMI 30+, lifetime excess mortality)",
       "description": null,
-      "category": "disease",
+      "category": "lifestyle",
       "micromorts": 350000.0,
       "exposure": "lifetime",
       "exposureDetail": "3.5 years life-expectancy lost from age 40 (UK 3.6M cohort).",
@@ -14873,7 +15761,7 @@
       "slug": "life:obese-man-lifetime",
       "name": "Obese man (BMI 30+, lifetime excess mortality)",
       "description": null,
-      "category": "disease",
+      "category": "lifestyle",
       "micromorts": 420000.0,
       "exposure": "lifetime",
       "exposureDetail": "4.2 years life-expectancy lost from age 40 (UK 3.6M cohort).",
@@ -15102,6 +15990,33 @@
       ]
     },
     {
+      "slug": "exec:holocaust",
+      "name": "Holocaust (per European Jewish resident, 1939-45)",
+      "description": null,
+      "category": "execution",
+      "micromorts": 633000.0,
+      "exposure": "lifetime",
+      "exposureDetail": "~6M Jewish deaths / ~9.5M pre-war European Jewish population ≈ 63% mortality.",
+      "population": null,
+      "region": "DE",
+      "year": 1945,
+      "originalValue": "~6M / 9.5M",
+      "originalUnit": "lifetime",
+      "confidence": "medium",
+      "notes": null,
+      "source": {
+        "name": "Wikipedia — Great Purge / Cultural Revolution / Cambodian genocide",
+        "url": "https://en.wikipedia.org/wiki/Great_Purge",
+        "publisher": "Wikipedia"
+      },
+      "tags": [
+        "execution",
+        "genocide",
+        "historical",
+        "political"
+      ]
+    },
+    {
       "slug": "hist:titanic-passenger",
       "name": "Titanic passenger (1912)",
       "description": null,
@@ -15131,7 +16046,7 @@
       "slug": "life:morbid-obese-young-adult",
       "name": "Morbid obesity (BMI ≥40, young adult, lifetime)",
       "description": null,
-      "category": "disease",
+      "category": "lifestyle",
       "micromorts": 700000.0,
       "exposure": "lifetime",
       "exposureDetail": "≥7 years life-expectancy lost when morbid obesity begins age 18-29.",

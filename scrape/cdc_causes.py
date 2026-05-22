@@ -60,6 +60,7 @@ def ingest(conn) -> int:
                     "cancer" if "cancer" in tags
                     else "cardiovascular" if "cardiovascular" in tags
                     else "infectious" if "infectious" in tags
+                    else "lifestyle" if "alcohol" in tags
                     else "disease"
                 ),
                 micromorts=micromorts,

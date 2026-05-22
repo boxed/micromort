@@ -27,6 +27,11 @@ from scrape import (
     terrorism,
     pandemics,
     nuclear,
+    stampedes,
+    executions,
+    future_risks,
+    police,
+    honor_killings,
     animals_global,
     asbestos,
     cancers_more,
@@ -153,6 +158,11 @@ SCRAPERS = [
     ("terrorism", terrorism.ingest),
     ("pandemics", pandemics.ingest),
     ("nuclear", nuclear.ingest),
+    ("stampedes", stampedes.ingest),
+    ("executions", executions.ingest),
+    ("future_risks", future_risks.ingest),
+    ("police", police.ingest),
+    ("honor_killings", honor_killings.ingest),
 ]
 
 
