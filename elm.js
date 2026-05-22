@@ -7891,7 +7891,6 @@ var $elm$html$Html$Attributes$boolProperty = F2(
 var $elm$html$Html$Attributes$checked = $elm$html$Html$Attributes$boolProperty('checked');
 var $elm$html$Html$input = _VirtualDom_node('input');
 var $elm$html$Html$label = _VirtualDom_node('label');
-var $elm$html$Html$li = _VirtualDom_node('li');
 var $elm$json$Json$Decode$at = F2(
 	function (fields, decoder) {
 		return A3($elm$core$List$foldr, $elm$json$Json$Decode$field, decoder, fields);
@@ -7909,244 +7908,64 @@ var $elm$html$Html$Events$onCheck = function (tagger) {
 		A2($elm$json$Json$Decode$map, tagger, $elm$html$Html$Events$targetChecked));
 };
 var $elm$html$Html$Attributes$type_ = $elm$html$Html$Attributes$stringProperty('type');
-var $author$project$Main$filterOption = F3(
+var $author$project$Main$filterChip = F3(
 	function (selected, toMsg, opt) {
+		var isOn = A2($elm$core$Set$member, opt, selected);
 		return A2(
-			$elm$html$Html$li,
-			_List_Nil,
+			$elm$html$Html$label,
+			_List_fromArray(
+				[
+					$elm$html$Html$Attributes$class(
+					'chip' + (isOn ? ' on' : ''))
+				]),
 			_List_fromArray(
 				[
 					A2(
-					$elm$html$Html$label,
-					_List_Nil,
+					$elm$html$Html$input,
 					_List_fromArray(
 						[
-							A2(
-							$elm$html$Html$input,
-							_List_fromArray(
-								[
-									$elm$html$Html$Attributes$type_('checkbox'),
-									$elm$html$Html$Attributes$checked(
-									A2($elm$core$Set$member, opt, selected)),
-									$elm$html$Html$Events$onCheck(
-									toMsg(opt))
-								]),
-							_List_Nil),
-							A2(
-							$elm$html$Html$span,
-							_List_fromArray(
-								[
-									$elm$html$Html$Attributes$class(
-									'badge ' + $author$project$Main$catClass(opt))
-								]),
-							_List_fromArray(
-								[
-									$elm$html$Html$text(opt)
-								]))
-						]))
+							$elm$html$Html$Attributes$type_('checkbox'),
+							$elm$html$Html$Attributes$checked(isOn),
+							$elm$html$Html$Events$onCheck(
+							toMsg(opt))
+						]),
+					_List_Nil),
+					$elm$html$Html$text(opt)
 				]));
 	});
-var $elm$html$Html$ul = _VirtualDom_node('ul');
-var $author$project$Main$filterGroup = F4(
+var $author$project$Main$inlineFilter = F4(
 	function (title, selected, toMsg, options) {
 		return A2(
 			$elm$html$Html$div,
 			_List_fromArray(
 				[
-					$elm$html$Html$Attributes$class('filter-group')
+					$elm$html$Html$Attributes$class('inline-filter')
 				]),
 			_List_fromArray(
 				[
 					A2(
-					$elm$html$Html$h2,
-					_List_Nil,
+					$elm$html$Html$span,
+					_List_fromArray(
+						[
+							$elm$html$Html$Attributes$class('inline-filter-label')
+						]),
 					_List_fromArray(
 						[
 							$elm$html$Html$text(title)
 						])),
 					A2(
-					$elm$html$Html$ul,
-					_List_Nil,
+					$elm$html$Html$div,
+					_List_fromArray(
+						[
+							$elm$html$Html$Attributes$class('inline-filter-options')
+						]),
 					A2(
 						$elm$core$List$map,
-						A2($author$project$Main$filterOption, selected, toMsg),
+						A2($author$project$Main$filterChip, selected, toMsg),
 						options))
 				]));
 	});
-var $author$project$Main$ToggleCategory = F2(
-	function (a, b) {
-		return {$: 'ToggleCategory', a: a, b: b};
-	});
-var $author$project$Main$ToggleCategoryGroup = F2(
-	function (a, b) {
-		return {$: 'ToggleCategoryGroup', a: a, b: b};
-	});
-var $elm$core$List$any = F2(
-	function (isOkay, list) {
-		any:
-		while (true) {
-			if (!list.b) {
-				return false;
-			} else {
-				var x = list.a;
-				var xs = list.b;
-				if (isOkay(x)) {
-					return true;
-				} else {
-					var $temp$isOkay = isOkay,
-						$temp$list = xs;
-					isOkay = $temp$isOkay;
-					list = $temp$list;
-					continue any;
-				}
-			}
-		}
-	});
-var $elm$core$List$all = F2(
-	function (isOkay, list) {
-		return !A2(
-			$elm$core$List$any,
-			A2($elm$core$Basics$composeL, $elm$core$Basics$not, isOkay),
-			list);
-	});
-var $author$project$Main$viewCategoryGroup = F2(
-	function (selected, _v0) {
-		var groupName = _v0.a;
-		var cats = _v0.b;
-		var anySelected = A2(
-			$elm$core$List$any,
-			function (c) {
-				return A2($elm$core$Set$member, c, selected);
-			},
-			cats);
-		var allSelected = A2(
-			$elm$core$List$all,
-			function (c) {
-				return A2($elm$core$Set$member, c, selected);
-			},
-			cats);
-		var headerClass = allSelected ? 'category-group-label all' : (anySelected ? 'category-group-label partial' : 'category-group-label');
-		var nextOn = !allSelected;
-		return A2(
-			$elm$html$Html$div,
-			_List_fromArray(
-				[
-					$elm$html$Html$Attributes$class('category-group')
-				]),
-			_List_fromArray(
-				[
-					A2(
-					$elm$html$Html$div,
-					_List_fromArray(
-						[
-							$elm$html$Html$Attributes$class('category-group-header')
-						]),
-					_List_fromArray(
-						[
-							A2(
-							$elm$html$Html$label,
-							_List_fromArray(
-								[
-									$elm$html$Html$Attributes$class(headerClass)
-								]),
-							_List_fromArray(
-								[
-									A2(
-									$elm$html$Html$input,
-									_List_fromArray(
-										[
-											$elm$html$Html$Attributes$type_('checkbox'),
-											$elm$html$Html$Attributes$checked(allSelected),
-											$elm$html$Html$Events$onCheck(
-											function (_v1) {
-												return A2($author$project$Main$ToggleCategoryGroup, cats, nextOn);
-											})
-										]),
-									_List_Nil),
-									A2(
-									$elm$html$Html$span,
-									_List_Nil,
-									_List_fromArray(
-										[
-											$elm$html$Html$text(groupName)
-										]))
-								]))
-						])),
-					A2(
-					$elm$html$Html$ul,
-					_List_Nil,
-					A2(
-						$elm$core$List$map,
-						A2($author$project$Main$filterOption, selected, $author$project$Main$ToggleCategory),
-						cats))
-				]));
-	});
-var $author$project$Main$groupedCategoryFilter = F2(
-	function (selected, existing) {
-		var groupedHere = $elm$core$Set$fromList(
-			A2($elm$core$List$concatMap, $elm$core$Tuple$second, $author$project$Main$categoryGroups));
-		var leftover = A2(
-			$elm$core$List$filter,
-			function (c) {
-				return !A2($elm$core$Set$member, c, groupedHere);
-			},
-			existing);
-		var existingSet = $elm$core$Set$fromList(existing);
-		var sections = A2(
-			$elm$core$List$filterMap,
-			function (_v0) {
-				var groupName = _v0.a;
-				var cats = _v0.b;
-				var _v1 = A2(
-					$elm$core$List$filter,
-					function (c) {
-						return A2($elm$core$Set$member, c, existingSet);
-					},
-					cats);
-				if (!_v1.b) {
-					return $elm$core$Maybe$Nothing;
-				} else {
-					var present = _v1;
-					return $elm$core$Maybe$Just(
-						_Utils_Tuple2(groupName, present));
-				}
-			},
-			$author$project$Main$categoryGroups);
-		var allSections = $elm$core$List$isEmpty(leftover) ? sections : _Utils_ap(
-			sections,
-			_List_fromArray(
-				[
-					_Utils_Tuple2(
-					'Other',
-					$elm$core$List$sort(leftover))
-				]));
-		return A2(
-			$elm$html$Html$div,
-			_List_fromArray(
-				[
-					$elm$html$Html$Attributes$class('filter-group')
-				]),
-			_List_fromArray(
-				[
-					A2(
-					$elm$html$Html$h2,
-					_List_Nil,
-					_List_fromArray(
-						[
-							$elm$html$Html$text('Category')
-						])),
-					A2(
-					$elm$html$Html$div,
-					_List_fromArray(
-						[
-							$elm$html$Html$Attributes$class('category-groups')
-						]),
-					A2(
-						$elm$core$List$map,
-						$author$project$Main$viewCategoryGroup(selected),
-						allSections))
-				]));
-	});
+var $elm$html$Html$li = _VirtualDom_node('li');
 var $elm$html$Html$Events$onClick = function (msg) {
 	return A2(
 		$elm$html$Html$Events$on,
@@ -8229,6 +8048,7 @@ var $author$project$Main$row = function (r) {
 					]))
 			]));
 };
+var $elm$html$Html$ul = _VirtualDom_node('ul');
 var $author$project$Main$listView = function (risks) {
 	var items = A2(
 		$elm$core$List$map,
@@ -8293,13 +8113,16 @@ var $author$project$Main$scaleToggle = function (current) {
 		$elm$html$Html$div,
 		_List_fromArray(
 			[
-				$elm$html$Html$Attributes$class('filter-group scale-toggle')
+				$elm$html$Html$Attributes$class('scale-toggle')
 			]),
 		_List_fromArray(
 			[
 				A2(
-				$elm$html$Html$h2,
-				_List_Nil,
+				$elm$html$Html$span,
+				_List_fromArray(
+					[
+						$elm$html$Html$Attributes$class('inline-filter-label')
+					]),
 				_List_fromArray(
 					[
 						$elm$html$Html$text('Scale')
@@ -8356,13 +8179,6 @@ var $author$project$Main$viewLoaded = F2(
 					return $.exposure;
 				},
 				risks));
-		var allCategories = $author$project$Main$uniqueSorted(
-			A2(
-				$elm$core$List$map,
-				function ($) {
-					return $.category;
-				},
-				risks));
 		return A2(
 			$elm$html$Html$div,
 			_List_fromArray(
@@ -8375,7 +8191,7 @@ var $author$project$Main$viewLoaded = F2(
 					$elm$html$Html$div,
 					_List_fromArray(
 						[
-							$elm$html$Html$Attributes$class('sidebar')
+							$elm$html$Html$Attributes$class('toolbar')
 						]),
 					_List_fromArray(
 						[
@@ -8391,8 +8207,7 @@ var $author$project$Main$viewLoaded = F2(
 								]),
 							_List_Nil),
 							$author$project$Main$scaleToggle(model.scale),
-							A2($author$project$Main$groupedCategoryFilter, model.categoryFilter, allCategories),
-							A4($author$project$Main$filterGroup, 'Exposure', model.exposureFilter, $author$project$Main$ToggleExposure, allExposures),
+							A4($author$project$Main$inlineFilter, 'Exposure', model.exposureFilter, $author$project$Main$ToggleExposure, allExposures),
 							A2(
 							$elm$html$Html$button,
 							_List_fromArray(

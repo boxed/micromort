@@ -3,7 +3,7 @@ module Main exposing (main)
 import Browser
 import Browser.Navigation as Nav
 import Dict exposing (Dict)
-import Html exposing (Html, a, button, div, footer, h1, h2, h3, header, input, label, li, main_, p, span, text, ul)
+import Html exposing (Html, a, button, div, footer, h1, h2, header, input, label, li, main_, p, span, text, ul)
 import Html.Attributes as A exposing (checked, class, href, placeholder, target, type_, value)
 import Html.Events exposing (onCheck, onClick, onInput, onMouseLeave, onMouseOver)
 import Http
@@ -447,9 +447,6 @@ view model =
 viewLoaded : Model -> List Risk -> Html Msg
 viewLoaded model risks =
     let
-        allCategories =
-            uniqueSorted (List.map .category risks)
-
         allExposures =
             uniqueSorted (List.map .exposure risks)
 
@@ -457,7 +454,7 @@ viewLoaded model risks =
             applyFilters model risks
     in
     div [ class "layout" ]
-        [ div [ class "sidebar" ]
+        [ div [ class "toolbar" ]
             [ input
                 [ type_ "search"
                 , placeholder "search name / tag / source…"
@@ -467,8 +464,7 @@ viewLoaded model risks =
                 ]
                 []
             , scaleToggle model.scale
-            , groupedCategoryFilter model.categoryFilter allCategories
-            , filterGroup "Exposure" model.exposureFilter ToggleExposure allExposures
+            , inlineFilter "Exposure" model.exposureFilter ToggleExposure allExposures
             , button [ class "clear", onClick ClearFilters ] [ text "Clear filters" ]
             , div [ class "count" ]
                 [ text (String.fromInt (List.length filtered) ++ " of " ++ String.fromInt (List.length risks) ++ " risks") ]
@@ -483,8 +479,8 @@ viewLoaded model risks =
 
 scaleToggle : Scale -> Html Msg
 scaleToggle current =
-    div [ class "filter-group scale-toggle" ]
-        [ h2 [] [ text "Scale" ]
+    div [ class "scale-toggle" ]
+        [ span [ class "inline-filter-label" ] [ text "Scale" ]
         , div [ class "seg" ]
             [ button
                 [ class
@@ -516,27 +512,39 @@ scaleToggle current =
         ]
 
 
-filterGroup : String -> Set String -> (String -> Bool -> Msg) -> List String -> Html Msg
-filterGroup title selected toMsg options =
-    div [ class "filter-group" ]
-        [ h2 [] [ text title ]
-        , ul []
-            (List.map (filterOption selected toMsg) options)
+inlineFilter : String -> Set String -> (String -> Bool -> Msg) -> List String -> Html Msg
+inlineFilter title selected toMsg options =
+    div [ class "inline-filter" ]
+        [ span [ class "inline-filter-label" ] [ text title ]
+        , div [ class "inline-filter-options" ]
+            (List.map (filterChip selected toMsg) options)
         ]
 
 
-filterOption : Set String -> (String -> Bool -> Msg) -> String -> Html Msg
-filterOption selected toMsg opt =
-    li []
-        [ label []
-            [ input
-                [ type_ "checkbox"
-                , checked (Set.member opt selected)
-                , onCheck (toMsg opt)
-                ]
-                []
-            , span [ class ("badge " ++ catClass opt) ] [ text opt ]
+filterChip : Set String -> (String -> Bool -> Msg) -> String -> Html Msg
+filterChip selected toMsg opt =
+    let
+        isOn =
+            Set.member opt selected
+    in
+    label
+        [ class
+            ("chip"
+                ++ (if isOn then
+                        " on"
+
+                    else
+                        ""
+                   )
+            )
+        ]
+        [ input
+            [ type_ "checkbox"
+            , checked isOn
+            , onCheck (toMsg opt)
             ]
+            []
+        , text opt
         ]
 
 
@@ -591,85 +599,6 @@ categoryGroups =
     ]
 
 
-groupedCategoryFilter : Set String -> List String -> Html Msg
-groupedCategoryFilter selected existing =
-    let
-        existingSet =
-            Set.fromList existing
-
-        groupedHere =
-            List.concatMap Tuple.second categoryGroups
-                |> Set.fromList
-
-        sections =
-            List.filterMap
-                (\( groupName, cats ) ->
-                    case List.filter (\c -> Set.member c existingSet) cats of
-                        [] ->
-                            Nothing
-
-                        present ->
-                            Just ( groupName, present )
-                )
-                categoryGroups
-
-        leftover =
-            existing
-                |> List.filter (\c -> not (Set.member c groupedHere))
-
-        allSections =
-            if List.isEmpty leftover then
-                sections
-
-            else
-                sections ++ [ ( "Other", List.sort leftover ) ]
-    in
-    div [ class "filter-group" ]
-        [ h2 [] [ text "Category" ]
-        , div [ class "category-groups" ]
-            (List.map (viewCategoryGroup selected) allSections)
-        ]
-
-
-viewCategoryGroup : Set String -> ( String, List String ) -> Html Msg
-viewCategoryGroup selected ( groupName, cats ) =
-    let
-        allSelected =
-            List.all (\c -> Set.member c selected) cats
-
-        anySelected =
-            List.any (\c -> Set.member c selected) cats
-
-        -- Click toggles: if everything in the group is already on, turn them
-        -- all off; otherwise turn them all on.
-        nextOn =
-            not allSelected
-
-        headerClass =
-            if allSelected then
-                "category-group-label all"
-
-            else if anySelected then
-                "category-group-label partial"
-
-            else
-                "category-group-label"
-    in
-    div [ class "category-group" ]
-        [ div [ class "category-group-header" ]
-            [ label [ class headerClass ]
-                [ input
-                    [ type_ "checkbox"
-                    , checked allSelected
-                    , onCheck (\_ -> ToggleCategoryGroup cats nextOn)
-                    ]
-                    []
-                , span [] [ text groupName ]
-                ]
-            ]
-        , ul []
-            (List.map (filterOption selected ToggleCategory) cats)
-        ]
 
 
 applyFilters : Model -> List Risk -> List Risk
