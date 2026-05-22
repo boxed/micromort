@@ -7812,7 +7812,7 @@
       "slug": "base-jumping",
       "name": "BASE jump",
       "description": null,
-      "category": "activity",
+      "category": "parachute",
       "micromorts": 430.0,
       "exposure": "per_jump",
       "exposureDetail": "One BASE jump",

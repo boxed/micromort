@@ -132,7 +132,7 @@ RISKS: list[dict] = [
     dict(
         slug="base-jumping",
         name="BASE jump",
-        category="activity",
+        category="parachute",
         micromorts=430.0,
         exposure="per_jump",
         exposure_detail="One BASE jump",
