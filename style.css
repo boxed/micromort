@@ -321,6 +321,14 @@ button.clear:hover { background: var(--border); }
   font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.04em;
+  cursor: pointer;
+}
+.group-header-label.collapsed-label {
+  font-size: 11px;
+  letter-spacing: 0.02em;
+}
+.group-header-label.collapsed-label:hover {
+  fill: var(--cat-misc);
 }
 
 @media (max-width: 800px) {

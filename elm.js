@@ -6918,9 +6918,9 @@ var $author$project$Main$CategoryRow = F2(
 	function (a, b) {
 		return {$: 'CategoryRow', a: a, b: b};
 	});
-var $author$project$Main$GroupHeader = F3(
-	function (a, b, c) {
-		return {$: 'GroupHeader', a: a, b: b, c: c};
+var $author$project$Main$GroupHeader = F4(
+	function (a, b, c, d) {
+		return {$: 'GroupHeader', a: a, b: b, c: c, d: d};
 	});
 var $author$project$Main$categoryGroups = _List_fromArray(
 	[
@@ -6999,13 +6999,13 @@ var $author$project$Main$buildChartRows = F2(
 			var cats = _v2.b;
 			var collapsed = A2($elm$core$Set$member, groupName, model.collapsedGroups);
 			var catSet = $elm$core$Set$fromList(cats);
-			var groupCount = $elm$core$List$length(
-				A2(
-					$elm$core$List$filter,
-					function (r) {
-						return A2($elm$core$Set$member, r.category, catSet);
-					},
-					risks));
+			var groupRisks = A2(
+				$elm$core$List$filter,
+				function (r) {
+					return A2($elm$core$Set$member, r.category, catSet);
+				},
+				risks);
+			var groupCount = $elm$core$List$length(groupRisks);
 			var catRows = A2(
 				$elm$core$List$map,
 				function (c) {
@@ -7022,10 +7022,10 @@ var $author$project$Main$buildChartRows = F2(
 				cats);
 			return collapsed ? _List_fromArray(
 				[
-					A3($author$project$Main$GroupHeader, groupName, true, groupCount)
+					A4($author$project$Main$GroupHeader, groupName, true, groupCount, groupRisks)
 				]) : A2(
 				$elm$core$List$cons,
-				A3($author$project$Main$GroupHeader, groupName, false, groupCount),
+				A4($author$project$Main$GroupHeader, groupName, false, groupCount, _List_Nil),
 				catRows);
 		};
 		var presentCats = $elm$core$Set$fromList(
@@ -7360,51 +7360,76 @@ var $elm$svg$Svg$Attributes$height = _VirtualDom_attribute('height');
 var $elm$svg$Svg$rect = $elm$svg$Svg$trustedNode('rect');
 var $author$project$Main$rowHeight = 30;
 var $elm$svg$Svg$Attributes$width = _VirtualDom_attribute('width');
-var $author$project$Main$renderGroupHeader = F4(
-	function (name, collapsed, count, y) {
+var $author$project$Main$renderGroupHeader = F7(
+	function (model, axis, name, collapsed, count, groupRisks, y) {
 		var arrow = collapsed ? '▸ ' : '▾ ';
 		var label = arrow + (name + (' (' + ($elm$core$String$fromInt(count) + ')')));
-		return A2(
-			$elm$svg$Svg$g,
-			_List_fromArray(
-				[
-					$elm$svg$Svg$Attributes$class(
-					'group-header ' + ($author$project$Main$groupClass(name) + (collapsed ? ' collapsed' : ''))),
-					$elm$svg$Svg$Events$onClick(
-					$author$project$Main$ToggleGroup(name))
-				]),
-			_List_fromArray(
-				[
-					A2(
-					$elm$svg$Svg$rect,
-					_List_fromArray(
-						[
-							$elm$svg$Svg$Attributes$x('0'),
-							$elm$svg$Svg$Attributes$y(
-							$elm$core$String$fromFloat((y - ($author$project$Main$rowHeight / 2)) + 1)),
-							$elm$svg$Svg$Attributes$width(
-							$elm$core$String$fromFloat($author$project$Main$chartWidth)),
-							$elm$svg$Svg$Attributes$height(
-							$elm$core$String$fromFloat($author$project$Main$rowHeight - 2)),
-							$elm$svg$Svg$Attributes$class('group-header-bg')
-						]),
-					_List_Nil),
-					A2(
-					$elm$svg$Svg$text_,
-					_List_fromArray(
-						[
-							$elm$svg$Svg$Attributes$x(
-							$elm$core$String$fromFloat(8)),
-							$elm$svg$Svg$Attributes$y(
-							$elm$core$String$fromFloat(y + 4)),
-							$elm$svg$Svg$Attributes$class('group-header-label'),
-							$elm$svg$Svg$Attributes$textAnchor('start')
-						]),
-					_List_fromArray(
-						[
-							$elm$svg$Svg$text(label)
-						]))
-				]));
+		return collapsed ? A2(
+			$elm$core$List$cons,
+			A2(
+				$elm$svg$Svg$text_,
+				_List_fromArray(
+					[
+						$elm$svg$Svg$Attributes$x(
+						$elm$core$String$fromFloat($author$project$Main$padLeft - 10)),
+						$elm$svg$Svg$Attributes$y(
+						$elm$core$String$fromFloat(y + 4)),
+						$elm$svg$Svg$Attributes$class('group-header-label collapsed-label'),
+						$elm$svg$Svg$Attributes$textAnchor('end'),
+						$elm$svg$Svg$Events$onClick(
+						$author$project$Main$ToggleGroup(name))
+					]),
+				_List_fromArray(
+					[
+						$elm$svg$Svg$text(label)
+					])),
+			A2(
+				$elm$core$List$map,
+				A3($author$project$Main$dot, model, axis, y),
+				groupRisks)) : _List_fromArray(
+			[
+				A2(
+				$elm$svg$Svg$g,
+				_List_fromArray(
+					[
+						$elm$svg$Svg$Attributes$class(
+						'group-header ' + $author$project$Main$groupClass(name)),
+						$elm$svg$Svg$Events$onClick(
+						$author$project$Main$ToggleGroup(name))
+					]),
+				_List_fromArray(
+					[
+						A2(
+						$elm$svg$Svg$rect,
+						_List_fromArray(
+							[
+								$elm$svg$Svg$Attributes$x('0'),
+								$elm$svg$Svg$Attributes$y(
+								$elm$core$String$fromFloat((y - ($author$project$Main$rowHeight / 2)) + 1)),
+								$elm$svg$Svg$Attributes$width(
+								$elm$core$String$fromFloat($author$project$Main$chartWidth)),
+								$elm$svg$Svg$Attributes$height(
+								$elm$core$String$fromFloat($author$project$Main$rowHeight - 2)),
+								$elm$svg$Svg$Attributes$class('group-header-bg')
+							]),
+						_List_Nil),
+						A2(
+						$elm$svg$Svg$text_,
+						_List_fromArray(
+							[
+								$elm$svg$Svg$Attributes$x(
+								$elm$core$String$fromFloat(8)),
+								$elm$svg$Svg$Attributes$y(
+								$elm$core$String$fromFloat(y + 4)),
+								$elm$svg$Svg$Attributes$class('group-header-label'),
+								$elm$svg$Svg$Attributes$textAnchor('start')
+							]),
+						_List_fromArray(
+							[
+								$elm$svg$Svg$text(label)
+							]))
+					]))
+			]);
 	});
 var $author$project$Main$renderChartRows = F3(
 	function (model, axis, rows) {
@@ -7418,10 +7443,8 @@ var $author$project$Main$renderChartRows = F3(
 							var name = r.a;
 							var collapsed = r.b;
 							var count = r.c;
-							return _List_fromArray(
-								[
-									A4($author$project$Main$renderGroupHeader, name, collapsed, count, y)
-								]);
+							var groupRisks = r.d;
+							return A7($author$project$Main$renderGroupHeader, model, axis, name, collapsed, count, groupRisks, y);
 						} else {
 							var cat = r.a;
 							var rs = r.b;

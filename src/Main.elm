@@ -933,7 +933,7 @@ xForMicromorts axis mm =
 category row with its dots.
 -}
 type ChartRow
-    = GroupHeader String Bool Int -- name, collapsed?, count of risks in group
+    = GroupHeader String Bool Int (List Risk) -- name, collapsed?, count, risks (populated only when collapsed)
     | CategoryRow String (List Risk)
 
 
@@ -1005,8 +1005,11 @@ buildChartRows model risks =
                 catSet =
                     Set.fromList cats
 
+                groupRisks =
+                    List.filter (\r -> Set.member r.category catSet) risks
+
                 groupCount =
-                    List.length (List.filter (\r -> Set.member r.category catSet) risks)
+                    List.length groupRisks
 
                 catRows =
                     List.map (\c -> CategoryRow c (List.filter (\r -> r.category == c) risks)) cats
@@ -1015,10 +1018,10 @@ buildChartRows model risks =
                     Set.member groupName model.collapsedGroups
             in
             if collapsed then
-                [ GroupHeader groupName True groupCount ]
+                [ GroupHeader groupName True groupCount groupRisks ]
 
             else
-                GroupHeader groupName False groupCount :: catRows
+                GroupHeader groupName False groupCount [] :: catRows
     in
     List.concatMap toRows allSections
 
@@ -1033,8 +1036,8 @@ renderChartRows model axis rows =
                         padTop + (toFloat i + 0.5) * rowHeight
                 in
                 case r of
-                    GroupHeader name collapsed count ->
-                        [ renderGroupHeader name collapsed count y ]
+                    GroupHeader name collapsed count groupRisks ->
+                        renderGroupHeader model axis name collapsed count groupRisks y
 
                     CategoryRow cat rs ->
                         renderCategoryRow model axis cat rs y
@@ -1043,8 +1046,8 @@ renderChartRows model axis rows =
         )
 
 
-renderGroupHeader : String -> Bool -> Int -> Float -> Svg Msg
-renderGroupHeader name collapsed count y =
+renderGroupHeader : Model -> Axis -> String -> Bool -> Int -> List Risk -> Float -> List (Svg Msg)
+renderGroupHeader model axis name collapsed count groupRisks y =
     let
         arrow =
             if collapsed then
@@ -1056,34 +1059,40 @@ renderGroupHeader name collapsed count y =
         label =
             arrow ++ name ++ " (" ++ String.fromInt count ++ ")"
     in
-    g
-        [ SA.class
-            ("group-header "
-                ++ groupClass name
-                ++ (if collapsed then
-                        " collapsed"
-
-                    else
-                        ""
-                   )
-            )
-        , SE.onClick (ToggleGroup name)
-        ]
-        [ rect
-            [ SA.x "0"
-            , SA.y (String.fromFloat (y - rowHeight / 2 + 1))
-            , SA.width (String.fromFloat chartWidth)
-            , SA.height (String.fromFloat (rowHeight - 2))
-            , SA.class "group-header-bg"
-            ]
-            []
-        , text_
-            [ SA.x (String.fromFloat 8)
+    if collapsed then
+        -- Render the collapsed group as a single row: label on the left, all
+        -- the group's dots inlined on the same row keeping their own colors.
+        text_
+            [ SA.x (String.fromFloat (padLeft - 10))
             , SA.y (String.fromFloat (y + 4))
-            , SA.class "group-header-label"
-            , SA.textAnchor "start"
+            , SA.class "group-header-label collapsed-label"
+            , SA.textAnchor "end"
+            , SE.onClick (ToggleGroup name)
             ]
             [ Svg.text label ]
+            :: List.map (dot model axis y) groupRisks
+
+    else
+        [ g
+            [ SA.class ("group-header " ++ groupClass name)
+            , SE.onClick (ToggleGroup name)
+            ]
+            [ rect
+                [ SA.x "0"
+                , SA.y (String.fromFloat (y - rowHeight / 2 + 1))
+                , SA.width (String.fromFloat chartWidth)
+                , SA.height (String.fromFloat (rowHeight - 2))
+                , SA.class "group-header-bg"
+                ]
+                []
+            , text_
+                [ SA.x (String.fromFloat 8)
+                , SA.y (String.fromFloat (y + 4))
+                , SA.class "group-header-label"
+                , SA.textAnchor "start"
+                ]
+                [ Svg.text label ]
+            ]
         ]
 
 
