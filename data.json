@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "count": 547,
+  "count": 554,
   "risks": [
     {
       "slug": "wiki:train-mile",
@@ -2631,6 +2631,58 @@
       ]
     },
     {
+      "slug": "ma:basketball-japan-school-year",
+      "name": "Basketball (Japanese middle/HS athlete, sudden death per year)",
+      "description": null,
+      "category": "activity",
+      "micromorts": 3.2,
+      "exposure": "per_year",
+      "exposureDetail": "0.32 deaths per 100,000 student athlete-years.",
+      "population": null,
+      "region": "JP",
+      "year": 2016,
+      "originalValue": "0.32 per 100,000 athlete-years",
+      "originalUnit": "per_year",
+      "confidence": "medium",
+      "notes": null,
+      "source": {
+        "name": "Yamasawa et al. — Epidemiology of sudden death in organized school sports in Japan",
+        "url": "https://injepijournal.biomedcentral.com/articles/10.1186/s40621-021-00326-w",
+        "publisher": "Injury Epidemiology (BioMed Central, 2021)"
+      },
+      "tags": [
+        "basketball",
+        "school",
+        "sport"
+      ]
+    },
+    {
+      "slug": "ma:japan-school-sports-mean-year",
+      "name": "Japanese school sports (mean sudden death per athlete-year)",
+      "description": null,
+      "category": "activity",
+      "micromorts": 3.8,
+      "exposure": "per_year",
+      "exposureDetail": "0.38 deaths per 100,000 athlete-years averaged across all organised middle/HS sports in Japan — baseline for the sport-specific rows.",
+      "population": null,
+      "region": "JP",
+      "year": 2016,
+      "originalValue": "0.38 per 100,000 athlete-years",
+      "originalUnit": "per_year",
+      "confidence": "medium",
+      "notes": null,
+      "source": {
+        "name": "Yamasawa et al. — Epidemiology of sudden death in organized school sports in Japan",
+        "url": "https://injepijournal.biomedcentral.com/articles/10.1186/s40621-021-00326-w",
+        "publisher": "Injury Epidemiology (BioMed Central, 2021)"
+      },
+      "tags": [
+        "baseline",
+        "school",
+        "sport"
+      ]
+    },
+    {
       "slug": "wx:heat",
       "name": "Extreme heat (US average resident)",
       "description": null,
@@ -2753,6 +2805,32 @@
       "tags": [
         "travel",
         "vaccine"
+      ]
+    },
+    {
+      "slug": "ma:soccer-japan-school-year",
+      "name": "Soccer/futsal (Japanese middle/HS athlete, sudden death per year)",
+      "description": null,
+      "category": "activity",
+      "micromorts": 4.0,
+      "exposure": "per_year",
+      "exposureDetail": "0.40 deaths per 100,000 student athlete-years.",
+      "population": null,
+      "region": "JP",
+      "year": 2016,
+      "originalValue": "0.40 per 100,000 athlete-years",
+      "originalUnit": "per_year",
+      "confidence": "medium",
+      "notes": null,
+      "source": {
+        "name": "Yamasawa et al. — Epidemiology of sudden death in organized school sports in Japan",
+        "url": "https://injepijournal.biomedcentral.com/articles/10.1186/s40621-021-00326-w",
+        "publisher": "Injury Epidemiology (BioMed Central, 2021)"
+      },
+      "tags": [
+        "school",
+        "soccer",
+        "sport"
       ]
     },
     {
@@ -3033,6 +3111,33 @@
       ]
     },
     {
+      "slug": "ma:kendo-japan-school-year",
+      "name": "Kendo (Japanese middle/HS athlete, sudden death per year)",
+      "description": null,
+      "category": "activity",
+      "micromorts": 5.0,
+      "exposure": "per_year",
+      "exposureDetail": "0.50 sudden deaths per 100,000 student athlete-years (Japan, 2005-2016).",
+      "population": null,
+      "region": "JP",
+      "year": 2016,
+      "originalValue": "0.50 per 100,000 athlete-years",
+      "originalUnit": "per_year",
+      "confidence": "medium",
+      "notes": null,
+      "source": {
+        "name": "Yamasawa et al. — Epidemiology of sudden death in organized school sports in Japan",
+        "url": "https://injepijournal.biomedcentral.com/articles/10.1186/s40621-021-00326-w",
+        "publisher": "Injury Epidemiology (BioMed Central, 2021)"
+      },
+      "tags": [
+        "kendo",
+        "martial-arts",
+        "school",
+        "sport"
+      ]
+    },
+    {
       "slug": "unodc:homicide-norway-2022",
       "name": "Homicide — Norway (2022)",
       "description": null,
@@ -3134,6 +3239,32 @@
         "desert",
         "outdoor",
         "parks"
+      ]
+    },
+    {
+      "slug": "ma:baseball-japan-school-year",
+      "name": "Baseball (Japanese middle/HS athlete, sudden death per year)",
+      "description": null,
+      "category": "activity",
+      "micromorts": 5.9,
+      "exposure": "per_year",
+      "exposureDetail": "0.59 deaths per 100,000 student athlete-years.",
+      "population": null,
+      "region": "JP",
+      "year": 2016,
+      "originalValue": "0.59 per 100,000 athlete-years",
+      "originalUnit": "per_year",
+      "confidence": "medium",
+      "notes": null,
+      "source": {
+        "name": "Yamasawa et al. — Epidemiology of sudden death in organized school sports in Japan",
+        "url": "https://injepijournal.biomedcentral.com/articles/10.1186/s40621-021-00326-w",
+        "publisher": "Injury Epidemiology (BioMed Central, 2021)"
+      },
+      "tags": [
+        "baseball",
+        "school",
+        "sport"
       ]
     },
     {
@@ -4835,6 +4966,33 @@
       ]
     },
     {
+      "slug": "ma:judo-japan-school-year",
+      "name": "Judo (Japanese middle/HS athlete, sudden death per year)",
+      "description": null,
+      "category": "activity",
+      "micromorts": 37.6,
+      "exposure": "per_year",
+      "exposureDetail": "3.76 sudden deaths per 100,000 student athlete-years; ~10x the all-sport mean. Japanese school judo is unusually deadly compared to other countries (JJAVA: 118 child judo deaths in 30 years in Japan, near zero abroad).",
+      "population": null,
+      "region": "JP",
+      "year": 2016,
+      "originalValue": "3.76 per 100,000 athlete-years",
+      "originalUnit": "per_year",
+      "confidence": "medium",
+      "notes": null,
+      "source": {
+        "name": "Yamasawa et al. — Epidemiology of sudden death in organized school sports in Japan",
+        "url": "https://injepijournal.biomedcentral.com/articles/10.1186/s40621-021-00326-w",
+        "publisher": "Injury Epidemiology (BioMed Central, 2021)"
+      },
+      "tags": [
+        "judo",
+        "martial-arts",
+        "school",
+        "sport"
+      ]
+    },
+    {
       "slug": "background-mortality-uk-avg-day",
       "name": "Average background mortality (UK, one day)",
       "description": null,
@@ -4932,6 +5090,32 @@
       },
       "tags": [
         "rugby",
+        "sport"
+      ]
+    },
+    {
+      "slug": "ma:rugby-japan-school-year",
+      "name": "Rugby (Japanese middle/HS athlete, sudden death per year)",
+      "description": null,
+      "category": "activity",
+      "micromorts": 45.9,
+      "exposure": "per_year",
+      "exposureDetail": "4.59 deaths per 100,000 student athlete-years — highest rate of any Japanese school sport in the cohort.",
+      "population": null,
+      "region": "JP",
+      "year": 2016,
+      "originalValue": "4.59 per 100,000 athlete-years",
+      "originalUnit": "per_year",
+      "confidence": "medium",
+      "notes": null,
+      "source": {
+        "name": "Yamasawa et al. — Epidemiology of sudden death in organized school sports in Japan",
+        "url": "https://injepijournal.biomedcentral.com/articles/10.1186/s40621-021-00326-w",
+        "publisher": "Injury Epidemiology (BioMed Central, 2021)"
+      },
+      "tags": [
+        "rugby",
+        "school",
         "sport"
       ]
     },
