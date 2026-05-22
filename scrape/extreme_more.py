@@ -100,6 +100,7 @@ def ingest(conn) -> int:
                 name=name,
                 category=(
                     "parachute" if "elastic" in tags
+                    else "climbing" if "climbing" in tags
                     else "sports" if "extreme-sports" in tags
                     else "activity"
                 ),

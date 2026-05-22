@@ -106,7 +106,7 @@ RISKS: list[dict] = [
     dict(
         slug="mountaineering-everest",
         name="Climbing Mount Everest (summit attempt)",
-        category="sports",
+        category="climbing",
         micromorts=37_932.0,
         exposure="per_climb",
         exposure_detail="One Everest summit attempt above base camp",
@@ -121,7 +121,7 @@ RISKS: list[dict] = [
     dict(
         slug="mountaineering-himalayan-8000m",
         name="Himalayan 8000m climb",
-        category="sports",
+        category="climbing",
         micromorts=43_000.0,
         exposure="per_climb",
         exposure_detail="One climb above 8,000 m (excluding Everest)",

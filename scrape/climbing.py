@@ -33,12 +33,12 @@ SOURCES = {
 ROWS = [
     ("aac", "rock-climbing-uk-participant",
      "Rock climbing (UK, active participant per year)",
-     "sports", from_one_in(10_000), "per_year",
+     "climbing", from_one_in(10_000), "per_year",
      "1 in 10,000 active participants per year (UK mountain leader data)",
      ("climbing", "outdoor")),
     ("victoria_2010", "rock-climbing-aus-participant",
      "Rock climbing (Victoria, AU, active participant per year)",
-     "sports", from_rate_per_100k(6.6), "per_year",
+     "climbing", from_rate_per_100k(6.6), "per_year",
      "6.6 serious-injury-or-deaths per 100k participants",
      ("climbing", "outdoor")),
 ]
