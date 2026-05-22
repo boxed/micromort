@@ -52,7 +52,7 @@ def ingest(conn) -> int:
                 conn,
                 slug=f"iata:{slug}",
                 name=f"Commercial flight, fatal accident ({year})",
-                category="transport",
+                category="aviation",
                 micromorts=rate,
                 exposure="per_event",
                 exposure_detail="Per passenger sector (one flight leg)",

@@ -56,7 +56,7 @@ def ingest(conn) -> int:
                 conn,
                 slug=f"cdc:{suffix}-us-{YEAR}",
                 name=f"{name} (US, {YEAR})",
-                category="disease",
+                category="cancer" if "cancer" in tags else "disease",
                 micromorts=micromorts,
                 exposure="per_year",
                 exposure_detail=f"Age-adjusted US mortality, {YEAR}",

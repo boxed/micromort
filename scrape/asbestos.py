@@ -67,7 +67,11 @@ def ingest(conn) -> int:
     n = 0
     with transaction(conn):
         for src_key, slug, name, mm, tags, note in ROWS:
-            cat = "occupation" if "occupation" in tags else "environmental"
+            cat = (
+                "occupation" if "occupation" in tags
+                else "cancer" if "cancer" in tags
+                else "environmental"
+            )
             risk_id = upsert_risk(
                 conn,
                 slug=f"asb:{slug}",

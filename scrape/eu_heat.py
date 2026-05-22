@@ -155,7 +155,7 @@ def ingest(conn) -> int:
                 conn,
                 slug=f"heat:{slug}",
                 name=name,
-                category="environmental",
+                category="weather",
                 micromorts=mm,
                 exposure="per_year",
                 exposure_detail=note,

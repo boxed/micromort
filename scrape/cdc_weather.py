@@ -57,7 +57,7 @@ def ingest(conn) -> int:
                 conn,
                 slug=f"wx:{suffix}",
                 name=name,
-                category="environmental",
+                category="weather",
                 micromorts=mm,
                 exposure="per_year",
                 exposure_detail=note,

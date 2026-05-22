@@ -192,7 +192,7 @@ RISKS: list[dict] = [
     dict(
         slug="airliner-1000mi-1979",
         name="Commercial airliner, 1,000 miles (Howard 1979)",
-        category="transport",
+        category="aviation",
         micromorts=1.0,
         exposure="per_trip",
         exposure_detail="Flying 1,000 miles on a commercial airliner",
@@ -304,7 +304,7 @@ RISKS: list[dict] = [
     dict(
         slug="lightning-strike-usa-year",
         name="Lightning strike (USA, one year)",
-        category="environmental",
+        category="weather",
         micromorts=0.05,
         exposure="per_year",
         exposure_detail="Killed by lightning, average US resident",

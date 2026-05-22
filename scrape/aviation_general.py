@@ -61,7 +61,7 @@ def ingest(conn) -> int:
                 conn,
                 slug=f"ga:{suffix}",
                 name=name,
-                category="transport",
+                category="aviation",
                 micromorts=mm,
                 exposure="per_hour",
                 exposure_detail=note,

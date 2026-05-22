@@ -58,7 +58,7 @@ def ingest(conn) -> int:
                 conn,
                 slug=f"cancer:{suffix}-us-{YEAR}",
                 name=name,
-                category="disease",
+                category="cancer",
                 micromorts=from_probability(p),
                 exposure="lifetime",
                 exposure_detail="Cumulative US lifetime probability of dying from this cancer",
