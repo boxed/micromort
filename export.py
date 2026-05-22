@@ -4,6 +4,7 @@ from __future__ import annotations
 import json
 from pathlib import Path
 
+from micromort.category_groups import group_for
 from micromort.db import connect
 
 OUT = Path(__file__).resolve().parent / "data.json"
@@ -51,6 +52,7 @@ def export(out_path: Path = OUT) -> int:
             "name":            r["name"],
             "description":     r["description"],
             "category":        r["category"],
+            "group":           group_for(r["category"]),
             "micromorts":      r["micromorts"],
             "exposure":        r["exposure"],
             "exposureDetail":  r["exposure_detail"],

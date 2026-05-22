@@ -255,6 +255,7 @@ type Msg
     = GotData (Result Http.Error (List Risk))
     | QueryChanged String
     | ToggleCategory String Bool
+    | ToggleCategoryGroup (List String) Bool
     | ToggleExposure String Bool
     | Hover (Maybe String)
     | Select (Maybe String)
@@ -298,6 +299,17 @@ update msg model =
 
                         else
                             Set.remove c model.categoryFilter
+                }
+
+        ToggleCategoryGroup cats on ->
+            withUrl
+                { model
+                    | categoryFilter =
+                        if on then
+                            List.foldl Set.insert model.categoryFilter cats
+
+                        else
+                            List.foldl Set.remove model.categoryFilter cats
                 }
 
         ToggleExposure e on ->
@@ -593,8 +605,40 @@ groupedCategoryFilter selected existing =
 
 viewCategoryGroup : Set String -> ( String, List String ) -> Html Msg
 viewCategoryGroup selected ( groupName, cats ) =
+    let
+        allSelected =
+            List.all (\c -> Set.member c selected) cats
+
+        anySelected =
+            List.any (\c -> Set.member c selected) cats
+
+        -- Click toggles: if everything in the group is already on, turn them
+        -- all off; otherwise turn them all on.
+        nextOn =
+            not allSelected
+
+        headerClass =
+            if allSelected then
+                "category-group-label all"
+
+            else if anySelected then
+                "category-group-label partial"
+
+            else
+                "category-group-label"
+    in
     div [ class "category-group" ]
-        [ h3 [ class "category-group-label" ] [ text groupName ]
+        [ div [ class "category-group-header" ]
+            [ label [ class headerClass ]
+                [ input
+                    [ type_ "checkbox"
+                    , checked allSelected
+                    , onCheck (\_ -> ToggleCategoryGroup cats nextOn)
+                    ]
+                    []
+                , span [] [ text groupName ]
+                ]
+            ]
         , ul []
             (List.map (filterOption selected ToggleCategory) cats)
         ]

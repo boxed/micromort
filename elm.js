@@ -6644,6 +6644,15 @@ var $author$project$Main$update = F2(
 						{
 							categoryFilter: on ? A2($elm$core$Set$insert, c, model.categoryFilter) : A2($elm$core$Set$remove, c, model.categoryFilter)
 						}));
+			case 'ToggleCategoryGroup':
+				var cats = msg.a;
+				var on = msg.b;
+				return $author$project$Main$withUrl(
+					_Utils_update(
+						model,
+						{
+							categoryFilter: on ? A3($elm$core$List$foldl, $elm$core$Set$insert, model.categoryFilter, cats) : A3($elm$core$List$foldl, $elm$core$Set$remove, model.categoryFilter, cats)
+						}));
 			case 'ToggleExposure':
 				var e = msg.a;
 				var on = msg.b;
@@ -7793,11 +7802,56 @@ var $author$project$Main$ToggleCategory = F2(
 	function (a, b) {
 		return {$: 'ToggleCategory', a: a, b: b};
 	});
-var $elm$html$Html$h3 = _VirtualDom_node('h3');
+var $author$project$Main$ToggleCategoryGroup = F2(
+	function (a, b) {
+		return {$: 'ToggleCategoryGroup', a: a, b: b};
+	});
+var $elm$core$List$any = F2(
+	function (isOkay, list) {
+		any:
+		while (true) {
+			if (!list.b) {
+				return false;
+			} else {
+				var x = list.a;
+				var xs = list.b;
+				if (isOkay(x)) {
+					return true;
+				} else {
+					var $temp$isOkay = isOkay,
+						$temp$list = xs;
+					isOkay = $temp$isOkay;
+					list = $temp$list;
+					continue any;
+				}
+			}
+		}
+	});
+var $elm$core$List$all = F2(
+	function (isOkay, list) {
+		return !A2(
+			$elm$core$List$any,
+			A2($elm$core$Basics$composeL, $elm$core$Basics$not, isOkay),
+			list);
+	});
 var $author$project$Main$viewCategoryGroup = F2(
 	function (selected, _v0) {
 		var groupName = _v0.a;
 		var cats = _v0.b;
+		var anySelected = A2(
+			$elm$core$List$any,
+			function (c) {
+				return A2($elm$core$Set$member, c, selected);
+			},
+			cats);
+		var allSelected = A2(
+			$elm$core$List$all,
+			function (c) {
+				return A2($elm$core$Set$member, c, selected);
+			},
+			cats);
+		var headerClass = allSelected ? 'category-group-label all' : (anySelected ? 'category-group-label partial' : 'category-group-label');
+		var nextOn = !allSelected;
 		return A2(
 			$elm$html$Html$div,
 			_List_fromArray(
@@ -7807,14 +7861,41 @@ var $author$project$Main$viewCategoryGroup = F2(
 			_List_fromArray(
 				[
 					A2(
-					$elm$html$Html$h3,
+					$elm$html$Html$div,
 					_List_fromArray(
 						[
-							$elm$html$Html$Attributes$class('category-group-label')
+							$elm$html$Html$Attributes$class('category-group-header')
 						]),
 					_List_fromArray(
 						[
-							$elm$html$Html$text(groupName)
+							A2(
+							$elm$html$Html$label,
+							_List_fromArray(
+								[
+									$elm$html$Html$Attributes$class(headerClass)
+								]),
+							_List_fromArray(
+								[
+									A2(
+									$elm$html$Html$input,
+									_List_fromArray(
+										[
+											$elm$html$Html$Attributes$type_('checkbox'),
+											$elm$html$Html$Attributes$checked(allSelected),
+											$elm$html$Html$Events$onCheck(
+											function (_v1) {
+												return A2($author$project$Main$ToggleCategoryGroup, cats, nextOn);
+											})
+										]),
+									_List_Nil),
+									A2(
+									$elm$html$Html$span,
+									_List_Nil,
+									_List_fromArray(
+										[
+											$elm$html$Html$text(groupName)
+										]))
+								]))
 						])),
 					A2(
 					$elm$html$Html$ul,

@@ -158,16 +158,27 @@ html, body {
 .category-group {
   margin: 0.4rem 0 0.6rem;
 }
+.category-group-header {
+  margin: 0.35rem 0 0.2rem;
+}
 .category-group-label {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
   font-size: 0.7rem;
   font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.04em;
   color: var(--muted);
   opacity: 0.85;
-  margin: 0.35rem 0 0.2rem;
+  cursor: pointer;
   padding-left: 0.1rem;
 }
+.category-group-label:hover { opacity: 1; }
+.category-group-label.partial input[type="checkbox"] {
+  opacity: 0.55;
+}
+.category-group-label.all { opacity: 1; color: var(--fg, currentColor); }
 
 @media (max-width: 800px) {
   .filter-group ul {
