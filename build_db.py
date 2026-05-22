@@ -32,6 +32,7 @@ from scrape import (
     future_risks,
     police,
     honor_killings,
+    drowning,
     animals_global,
     asbestos,
     cancers_more,
@@ -163,6 +164,7 @@ SCRAPERS = [
     ("future_risks", future_risks.ingest),
     ("police", police.ingest),
     ("honor_killings", honor_killings.ingest),
+    ("drowning", drowning.ingest),
 ]
 
 

@@ -30,12 +30,6 @@ SOURCES = {
         publisher="US Geological Survey",
         notes="Background rate of caldera-forming supervolcano eruptions: ~1 per 100k yr.",
     ),
-    "expert_survey": dict(
-        name="AI Impacts / Metaculus — Expert surveys on existential risk",
-        url="https://aiimpacts.org/2022-expert-survey-on-progress-in-ai/",
-        publisher="AI Impacts / Metaculus aggregated forecasts",
-        notes="Crowd / expert survey estimates of catastrophic-risk probabilities by 2100.",
-    ),
 }
 
 # (source, slug, name, micromorts, exposure, region, year, tags, note, original)
@@ -76,22 +70,6 @@ ROWS = [
      "Heat-exposed tropical residents face an order-of-magnitude higher projected climate "
      "burden than the global average; ~500 µmt/year by mid-century (Climate Impact Lab).",
      "~50 per 100k per year (projected)"),
-    ("expert_survey", "ai-existential-this-century",
-     "AI-driven existential catastrophe (per resident, this century)",
-     50_000.0, "lifetime", None, 2100,
-     ("future", "speculative", "existential", "low-confidence"),
-     "Highly contested. Survey-of-experts central estimate: ~5% probability of an "
-     "AI-caused existential catastrophe by 2100. Conditional on occurrence, ~100% mortality "
-     "→ ~50,000 µmt lifetime expectation. Wide range of expert opinion (0.1% to 30%+).",
-     "~5% probability by 2100"),
-    ("expert_survey", "nuclear-war-this-century",
-     "Nuclear war (per resident, this century, expert-estimated)",
-     20_000.0, "lifetime", None, 2100,
-     ("future", "speculative", "existential", "low-confidence"),
-     "Metaculus / expert-survey central estimate: ~1-2% chance of a major nuclear war by 2100, "
-     "with ~50% mortality conditional → ~10-20,000 µmt lifetime expectation. "
-     "Highly uncertain; included as a reference for tail risks.",
-     "~1-2% probability by 2100"),
 ]
 
 

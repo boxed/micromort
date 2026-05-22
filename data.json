@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "count": 635,
+  "count": 640,
   "risks": [
     {
       "slug": "wiki:train-mile",
@@ -3821,6 +3821,32 @@
       ]
     },
     {
+      "slug": "drown:us-infants-under-1",
+      "name": "Drowning (US infants under 1, per infant-year)",
+      "description": null,
+      "category": "drowning",
+      "micromorts": 6.0,
+      "exposure": "per_year",
+      "exposureDetail": "Most infant drowning happens in bathtubs (75%).",
+      "population": null,
+      "region": "US",
+      "year": 2019,
+      "originalValue": "0.6 per 100,000 per year",
+      "originalUnit": "deaths per 100k per year",
+      "confidence": "medium",
+      "notes": null,
+      "source": {
+        "name": "CDC NCHS Data Brief 413 — Unintentional Drowning Deaths Among Children 0-17",
+        "url": "https://www.cdc.gov/nchs/products/databriefs/db413.htm",
+        "publisher": "US CDC / NCHS"
+      },
+      "tags": [
+        "drowning",
+        "pediatric",
+        "water"
+      ]
+    },
+    {
       "slug": "ga:ga-fixed-wing-2023",
       "name": "General aviation fixed-wing (per flight hour, 2023)",
       "description": null,
@@ -4706,6 +4732,31 @@
       ]
     },
     {
+      "slug": "drown:us-all-ages-2020-22",
+      "name": "Drowning (US all ages, 2020-22 average)",
+      "description": null,
+      "category": "drowning",
+      "micromorts": 14.0,
+      "exposure": "per_year",
+      "exposureDetail": "~4,500 unintentional drowning deaths/year / 333M = 14 per million per year. About 500 more deaths/yr than the pre-pandemic baseline.",
+      "population": null,
+      "region": "US",
+      "year": 2022,
+      "originalValue": "1.4 per 100,000 per year",
+      "originalUnit": "deaths per 100k per year",
+      "confidence": "medium",
+      "notes": null,
+      "source": {
+        "name": "CDC — Drowning Prevention Vital Signs / MMWR 2024",
+        "url": "https://www.cdc.gov/mmwr/volumes/73/wr/mm7320e1.htm",
+        "publisher": "US CDC / MMWR"
+      },
+      "tags": [
+        "drowning",
+        "water"
+      ]
+    },
+    {
       "slug": "wiki:homicide-ca-year",
       "name": "Homicide (Canada)",
       "description": null,
@@ -5312,6 +5363,32 @@
       ]
     },
     {
+      "slug": "drown:us-children-1-4",
+      "name": "Drowning (US children age 1-4, per child-year)",
+      "description": null,
+      "category": "drowning",
+      "micromorts": 24.0,
+      "exposure": "per_year",
+      "exposureDetail": "2.4 per 100,000 — leading cause of death in this age group.",
+      "population": null,
+      "region": "US",
+      "year": 2019,
+      "originalValue": "2.4 per 100,000 per year",
+      "originalUnit": "deaths per 100k per year",
+      "confidence": "medium",
+      "notes": null,
+      "source": {
+        "name": "CDC NCHS Data Brief 413 — Unintentional Drowning Deaths Among Children 0-17",
+        "url": "https://www.cdc.gov/nchs/products/databriefs/db413.htm",
+        "publisher": "US CDC / NCHS"
+      },
+      "tags": [
+        "drowning",
+        "pediatric",
+        "water"
+      ]
+    },
+    {
       "slug": "space:iss-1-day",
       "name": "ISS — 1 day on orbit (radiation)",
       "description": null,
@@ -5385,6 +5462,32 @@
       "tags": [
         "country",
         "road"
+      ]
+    },
+    {
+      "slug": "drown:us-men-65plus",
+      "name": "Drowning (US men 65+, per man-year)",
+      "description": null,
+      "category": "drowning",
+      "micromorts": 27.0,
+      "exposure": "per_year",
+      "exposureDetail": "Elderly men are the second-highest-risk US group (after small children); often involves alcohol and pre-existing conditions while swimming or boating.",
+      "population": null,
+      "region": "US",
+      "year": 2022,
+      "originalValue": "~2.7 per 100,000 per year",
+      "originalUnit": "deaths per 100k per year",
+      "confidence": "medium",
+      "notes": null,
+      "source": {
+        "name": "CDC — Drowning Prevention Vital Signs / MMWR 2024",
+        "url": "https://www.cdc.gov/mmwr/volumes/73/wr/mm7320e1.htm",
+        "publisher": "US CDC / MMWR"
+      },
+      "tags": [
+        "demographic",
+        "drowning",
+        "water"
       ]
     },
     {
@@ -5768,6 +5871,31 @@
         "martial-arts",
         "school",
         "sport"
+      ]
+    },
+    {
+      "slug": "drown:world-2021",
+      "name": "Drowning (world average, 2021)",
+      "description": null,
+      "category": "drowning",
+      "micromorts": 38.0,
+      "exposure": "per_year",
+      "exposureDetail": "300,000+ deaths in 2021 / 7.9B = 3.8 per 100,000 per year. ~92% in low- and middle-income countries.",
+      "population": null,
+      "region": "WORLD",
+      "year": 2021,
+      "originalValue": "3.8 per 100,000 per year",
+      "originalUnit": "deaths per 100k per year",
+      "confidence": "medium",
+      "notes": null,
+      "source": {
+        "name": "WHO — Global Status Report on Drowning Prevention 2024",
+        "url": "https://www.who.int/news/item/13-12-2024-drowning-deaths-decline-globally-but-the-most-vulnerable-remain-at-risk",
+        "publisher": "World Health Organization"
+      },
+      "tags": [
+        "drowning",
+        "water"
       ]
     },
     {
@@ -6635,6 +6763,31 @@
       ]
     },
     {
+      "slug": "drown:africa-2021",
+      "name": "Drowning (WHO African Region, 2021)",
+      "description": null,
+      "category": "drowning",
+      "micromorts": 80.0,
+      "exposure": "per_year",
+      "exposureDetail": "African Region has the highest drowning rate by WHO region — ~8 per 100,000.",
+      "population": null,
+      "region": "WHO-AFR",
+      "year": 2021,
+      "originalValue": "~8 per 100,000 per year",
+      "originalUnit": "deaths per 100k per year",
+      "confidence": "medium",
+      "notes": null,
+      "source": {
+        "name": "WHO — Global Status Report on Drowning Prevention 2024",
+        "url": "https://www.who.int/news/item/13-12-2024-drowning-deaths-decline-globally-but-the-most-vulnerable-remain-at-risk",
+        "publisher": "World Health Organization"
+      },
+      "tags": [
+        "drowning",
+        "water"
+      ]
+    },
+    {
       "slug": "cdc:overdose-cocaine-us-2023",
       "name": "Cocaine overdose (US, 2023)",
       "description": null,
@@ -7386,6 +7539,32 @@
       "tags": [
         "country",
         "road"
+      ]
+    },
+    {
+      "slug": "drown:world-children-0-4",
+      "name": "Drowning (world children age 0-4, per child-year)",
+      "description": null,
+      "category": "drowning",
+      "micromorts": 150.0,
+      "exposure": "per_year",
+      "exposureDetail": "Highest age-specific drowning rate globally; ~25% of all drowning deaths are children under 5.",
+      "population": null,
+      "region": "WORLD",
+      "year": 2021,
+      "originalValue": "~15 per 100,000 per year",
+      "originalUnit": "deaths per 100k per year",
+      "confidence": "medium",
+      "notes": null,
+      "source": {
+        "name": "WHO — Global Status Report on Drowning Prevention 2024",
+        "url": "https://www.who.int/news/item/13-12-2024-drowning-deaths-decline-globally-but-the-most-vulnerable-remain-at-risk",
+        "publisher": "World Health Organization"
+      },
+      "tags": [
+        "drowning",
+        "pediatric",
+        "water"
       ]
     },
     {
@@ -13213,33 +13392,6 @@
       ]
     },
     {
-      "slug": "future:nuclear-war-this-century",
-      "name": "Nuclear war (per resident, this century, expert-estimated)",
-      "description": null,
-      "category": "future",
-      "micromorts": 20000.0,
-      "exposure": "lifetime",
-      "exposureDetail": "Metaculus / expert-survey central estimate: ~1-2% chance of a major nuclear war by 2100, with ~50% mortality conditional → ~10-20,000 µmt lifetime expectation. Highly uncertain; included as a reference for tail risks.",
-      "population": null,
-      "region": null,
-      "year": 2100,
-      "originalValue": "~1-2% probability by 2100",
-      "originalUnit": "lifetime",
-      "confidence": "low",
-      "notes": null,
-      "source": {
-        "name": "AI Impacts / Metaculus — Expert surveys on existential risk",
-        "url": "https://aiimpacts.org/2022-expert-survey-on-progress-in-ai/",
-        "publisher": "AI Impacts / Metaculus aggregated forecasts"
-      },
-      "tags": [
-        "existential",
-        "future",
-        "low-confidence",
-        "speculative"
-      ]
-    },
-    {
       "slug": "cdc-life:age-070-us-2022",
       "name": "All-cause mortality at age 70 (US, 2022)",
       "description": null,
@@ -14015,33 +14167,6 @@
       "tags": [
         "historical",
         "stampede"
-      ]
-    },
-    {
-      "slug": "future:ai-existential-this-century",
-      "name": "AI-driven existential catastrophe (per resident, this century)",
-      "description": null,
-      "category": "future",
-      "micromorts": 50000.0,
-      "exposure": "lifetime",
-      "exposureDetail": "Highly contested. Survey-of-experts central estimate: ~5% probability of an AI-caused existential catastrophe by 2100. Conditional on occurrence, ~100% mortality → ~50,000 µmt lifetime expectation. Wide range of expert opinion (0.1% to 30%+).",
-      "population": null,
-      "region": null,
-      "year": 2100,
-      "originalValue": "~5% probability by 2100",
-      "originalUnit": "lifetime",
-      "confidence": "low",
-      "notes": null,
-      "source": {
-        "name": "AI Impacts / Metaculus — Expert surveys on existential risk",
-        "url": "https://aiimpacts.org/2022-expert-survey-on-progress-in-ai/",
-        "publisher": "AI Impacts / Metaculus aggregated forecasts"
-      },
-      "tags": [
-        "existential",
-        "future",
-        "low-confidence",
-        "speculative"
       ]
     },
     {
