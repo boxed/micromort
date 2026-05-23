@@ -4685,10 +4685,9 @@ var $author$project$Main$LinkClicked = function (a) {
 var $author$project$Main$UrlChanged = function (a) {
 	return {$: 'UrlChanged', a: a};
 };
-var $elm$core$Basics$always = F2(
-	function (a, _v0) {
-		return a;
-	});
+var $author$project$Main$WindowResized = function (a) {
+	return {$: 'WindowResized', a: a};
+};
 var $elm$core$Result$Err = function (a) {
 	return {$: 'Err', a: a};
 };
@@ -6458,7 +6457,7 @@ var $author$project$Main$payloadDecoder = A2(
 	'risks',
 	$elm$json$Json$Decode$list($author$project$Main$riskDecoder));
 var $author$project$Main$init = F3(
-	function (_v0, url, key) {
+	function (initialWidth, url, key) {
 		var p = $author$project$Main$parseUrl(url);
 		return _Utils_Tuple2(
 			{
@@ -6473,7 +6472,8 @@ var $author$project$Main$init = F3(
 				scale: p.scale,
 				selected: p.selected,
 				state: $author$project$Main$Loading,
-				userSelected: !_Utils_eq(p.selected, $elm$core$Maybe$Nothing)
+				userSelected: !_Utils_eq(p.selected, $elm$core$Maybe$Nothing),
+				windowWidth: initialWidth
 			},
 			$elm$http$Http$get(
 				{
@@ -6481,8 +6481,277 @@ var $author$project$Main$init = F3(
 					url: 'data.json'
 				}));
 	});
-var $elm$core$Platform$Sub$batch = _Platform_batch;
-var $elm$core$Platform$Sub$none = $elm$core$Platform$Sub$batch(_List_Nil);
+var $elm$browser$Browser$Events$Window = {$: 'Window'};
+var $elm$browser$Browser$Events$MySub = F3(
+	function (a, b, c) {
+		return {$: 'MySub', a: a, b: b, c: c};
+	});
+var $elm$browser$Browser$Events$State = F2(
+	function (subs, pids) {
+		return {pids: pids, subs: subs};
+	});
+var $elm$browser$Browser$Events$init = $elm$core$Task$succeed(
+	A2($elm$browser$Browser$Events$State, _List_Nil, $elm$core$Dict$empty));
+var $elm$browser$Browser$Events$nodeToKey = function (node) {
+	if (node.$ === 'Document') {
+		return 'd_';
+	} else {
+		return 'w_';
+	}
+};
+var $elm$browser$Browser$Events$addKey = function (sub) {
+	var node = sub.a;
+	var name = sub.b;
+	return _Utils_Tuple2(
+		_Utils_ap(
+			$elm$browser$Browser$Events$nodeToKey(node),
+			name),
+		sub);
+};
+var $elm$core$Dict$foldl = F3(
+	function (func, acc, dict) {
+		foldl:
+		while (true) {
+			if (dict.$ === 'RBEmpty_elm_builtin') {
+				return acc;
+			} else {
+				var key = dict.b;
+				var value = dict.c;
+				var left = dict.d;
+				var right = dict.e;
+				var $temp$func = func,
+					$temp$acc = A3(
+					func,
+					key,
+					value,
+					A3($elm$core$Dict$foldl, func, acc, left)),
+					$temp$dict = right;
+				func = $temp$func;
+				acc = $temp$acc;
+				dict = $temp$dict;
+				continue foldl;
+			}
+		}
+	});
+var $elm$core$Dict$merge = F6(
+	function (leftStep, bothStep, rightStep, leftDict, rightDict, initialResult) {
+		var stepState = F3(
+			function (rKey, rValue, _v0) {
+				stepState:
+				while (true) {
+					var list = _v0.a;
+					var result = _v0.b;
+					if (!list.b) {
+						return _Utils_Tuple2(
+							list,
+							A3(rightStep, rKey, rValue, result));
+					} else {
+						var _v2 = list.a;
+						var lKey = _v2.a;
+						var lValue = _v2.b;
+						var rest = list.b;
+						if (_Utils_cmp(lKey, rKey) < 0) {
+							var $temp$rKey = rKey,
+								$temp$rValue = rValue,
+								$temp$_v0 = _Utils_Tuple2(
+								rest,
+								A3(leftStep, lKey, lValue, result));
+							rKey = $temp$rKey;
+							rValue = $temp$rValue;
+							_v0 = $temp$_v0;
+							continue stepState;
+						} else {
+							if (_Utils_cmp(lKey, rKey) > 0) {
+								return _Utils_Tuple2(
+									list,
+									A3(rightStep, rKey, rValue, result));
+							} else {
+								return _Utils_Tuple2(
+									rest,
+									A4(bothStep, lKey, lValue, rValue, result));
+							}
+						}
+					}
+				}
+			});
+		var _v3 = A3(
+			$elm$core$Dict$foldl,
+			stepState,
+			_Utils_Tuple2(
+				$elm$core$Dict$toList(leftDict),
+				initialResult),
+			rightDict);
+		var leftovers = _v3.a;
+		var intermediateResult = _v3.b;
+		return A3(
+			$elm$core$List$foldl,
+			F2(
+				function (_v4, result) {
+					var k = _v4.a;
+					var v = _v4.b;
+					return A3(leftStep, k, v, result);
+				}),
+			intermediateResult,
+			leftovers);
+	});
+var $elm$browser$Browser$Events$Event = F2(
+	function (key, event) {
+		return {event: event, key: key};
+	});
+var $elm$browser$Browser$Events$spawn = F3(
+	function (router, key, _v0) {
+		var node = _v0.a;
+		var name = _v0.b;
+		var actualNode = function () {
+			if (node.$ === 'Document') {
+				return _Browser_doc;
+			} else {
+				return _Browser_window;
+			}
+		}();
+		return A2(
+			$elm$core$Task$map,
+			function (value) {
+				return _Utils_Tuple2(key, value);
+			},
+			A3(
+				_Browser_on,
+				actualNode,
+				name,
+				function (event) {
+					return A2(
+						$elm$core$Platform$sendToSelf,
+						router,
+						A2($elm$browser$Browser$Events$Event, key, event));
+				}));
+	});
+var $elm$core$Dict$union = F2(
+	function (t1, t2) {
+		return A3($elm$core$Dict$foldl, $elm$core$Dict$insert, t2, t1);
+	});
+var $elm$browser$Browser$Events$onEffects = F3(
+	function (router, subs, state) {
+		var stepRight = F3(
+			function (key, sub, _v6) {
+				var deads = _v6.a;
+				var lives = _v6.b;
+				var news = _v6.c;
+				return _Utils_Tuple3(
+					deads,
+					lives,
+					A2(
+						$elm$core$List$cons,
+						A3($elm$browser$Browser$Events$spawn, router, key, sub),
+						news));
+			});
+		var stepLeft = F3(
+			function (_v4, pid, _v5) {
+				var deads = _v5.a;
+				var lives = _v5.b;
+				var news = _v5.c;
+				return _Utils_Tuple3(
+					A2($elm$core$List$cons, pid, deads),
+					lives,
+					news);
+			});
+		var stepBoth = F4(
+			function (key, pid, _v2, _v3) {
+				var deads = _v3.a;
+				var lives = _v3.b;
+				var news = _v3.c;
+				return _Utils_Tuple3(
+					deads,
+					A3($elm$core$Dict$insert, key, pid, lives),
+					news);
+			});
+		var newSubs = A2($elm$core$List$map, $elm$browser$Browser$Events$addKey, subs);
+		var _v0 = A6(
+			$elm$core$Dict$merge,
+			stepLeft,
+			stepBoth,
+			stepRight,
+			state.pids,
+			$elm$core$Dict$fromList(newSubs),
+			_Utils_Tuple3(_List_Nil, $elm$core$Dict$empty, _List_Nil));
+		var deadPids = _v0.a;
+		var livePids = _v0.b;
+		var makeNewPids = _v0.c;
+		return A2(
+			$elm$core$Task$andThen,
+			function (pids) {
+				return $elm$core$Task$succeed(
+					A2(
+						$elm$browser$Browser$Events$State,
+						newSubs,
+						A2(
+							$elm$core$Dict$union,
+							livePids,
+							$elm$core$Dict$fromList(pids))));
+			},
+			A2(
+				$elm$core$Task$andThen,
+				function (_v1) {
+					return $elm$core$Task$sequence(makeNewPids);
+				},
+				$elm$core$Task$sequence(
+					A2($elm$core$List$map, $elm$core$Process$kill, deadPids))));
+	});
+var $elm$browser$Browser$Events$onSelfMsg = F3(
+	function (router, _v0, state) {
+		var key = _v0.key;
+		var event = _v0.event;
+		var toMessage = function (_v2) {
+			var subKey = _v2.a;
+			var _v3 = _v2.b;
+			var node = _v3.a;
+			var name = _v3.b;
+			var decoder = _v3.c;
+			return _Utils_eq(subKey, key) ? A2(_Browser_decodeEvent, decoder, event) : $elm$core$Maybe$Nothing;
+		};
+		var messages = A2($elm$core$List$filterMap, toMessage, state.subs);
+		return A2(
+			$elm$core$Task$andThen,
+			function (_v1) {
+				return $elm$core$Task$succeed(state);
+			},
+			$elm$core$Task$sequence(
+				A2(
+					$elm$core$List$map,
+					$elm$core$Platform$sendToApp(router),
+					messages)));
+	});
+var $elm$browser$Browser$Events$subMap = F2(
+	function (func, _v0) {
+		var node = _v0.a;
+		var name = _v0.b;
+		var decoder = _v0.c;
+		return A3(
+			$elm$browser$Browser$Events$MySub,
+			node,
+			name,
+			A2($elm$json$Json$Decode$map, func, decoder));
+	});
+_Platform_effectManagers['Browser.Events'] = _Platform_createManager($elm$browser$Browser$Events$init, $elm$browser$Browser$Events$onEffects, $elm$browser$Browser$Events$onSelfMsg, 0, $elm$browser$Browser$Events$subMap);
+var $elm$browser$Browser$Events$subscription = _Platform_leaf('Browser.Events');
+var $elm$browser$Browser$Events$on = F3(
+	function (node, name, decoder) {
+		return $elm$browser$Browser$Events$subscription(
+			A3($elm$browser$Browser$Events$MySub, node, name, decoder));
+	});
+var $elm$browser$Browser$Events$onResize = function (func) {
+	return A3(
+		$elm$browser$Browser$Events$on,
+		$elm$browser$Browser$Events$Window,
+		'resize',
+		A2(
+			$elm$json$Json$Decode$field,
+			'target',
+			A3(
+				$elm$json$Json$Decode$map2,
+				func,
+				A2($elm$json$Json$Decode$field, 'innerWidth', $elm$json$Json$Decode$int),
+				A2($elm$json$Json$Decode$field, 'innerHeight', $elm$json$Json$Decode$int))));
+};
 var $author$project$Main$Failed = function (a) {
 	return {$: 'Failed', a: a};
 };
@@ -6755,7 +7024,7 @@ var $author$project$Main$update = F2(
 					$elm$core$Platform$Cmd$none);
 			case 'UrlChanged':
 				return _Utils_Tuple2(model, $elm$core$Platform$Cmd$none);
-			default:
+			case 'LinkClicked':
 				var req = msg.a;
 				if (req.$ === 'Internal') {
 					return _Utils_Tuple2(model, $elm$core$Platform$Cmd$none);
@@ -6765,6 +7034,13 @@ var $author$project$Main$update = F2(
 						model,
 						$elm$browser$Browser$Navigation$load(href));
 				}
+			default:
+				var w = msg.a;
+				return _Utils_Tuple2(
+					_Utils_update(
+						model,
+						{windowWidth: w}),
+					$elm$core$Platform$Cmd$none);
 		}
 	});
 var $elm$json$Json$Encode$string = _Json_wrap;
@@ -6835,6 +7111,9 @@ var $author$project$Main$applyFilters = F2(
 			risks);
 	});
 var $elm$html$Html$button = _VirtualDom_node('button');
+var $author$project$Main$chartWidthFor = function (w) {
+	return ((w > 0) && (w < 800)) ? A2($elm$core$Basics$max, 320, w) : 900;
+};
 var $elm$core$Basics$pow = _Basics_pow;
 var $author$project$Main$niceStep = function (raw) {
 	if (raw <= 0) {
@@ -6903,9 +7182,12 @@ var $author$project$Main$niceCeiling = function (x) {
 		return niceF * A2($elm$core$Basics$pow, 10, e);
 	}
 };
+var $author$project$Main$padLeftFor = function (w) {
+	return ((w > 0) && (w < 800)) ? 100 : 120;
+};
 var $elm$core$Basics$round = _Basics_round;
-var $author$project$Main$buildAxis = F2(
-	function (scale, risks) {
+var $author$project$Main$buildAxis = F3(
+	function (scale, windowWidth, risks) {
 		var values = A2(
 			$elm$core$List$map,
 			function ($) {
@@ -6921,10 +7203,12 @@ var $author$project$Main$buildAxis = F2(
 			1,
 			$elm$core$List$maximum(values));
 		var safeMax = (rawMax <= 0) ? 1 : rawMax;
+		var pl = $author$project$Main$padLeftFor(windowWidth);
+		var cw = $author$project$Main$chartWidthFor(windowWidth);
 		if (scale.$ === 'Linear') {
 			var upper = $author$project$Main$niceCeiling(safeMax);
 			var ticks = A3($author$project$Main$linearTicks, 0, upper, 6);
-			return {maxVal: upper, minVal: 0, scale: scale, ticks: ticks};
+			return {chartWidth: cw, maxVal: upper, minVal: 0, padLeft: pl, scale: scale, ticks: ticks};
 		} else {
 			var minExp = $elm$core$Basics$floor(
 				A2(
@@ -6939,8 +7223,10 @@ var $author$project$Main$buildAxis = F2(
 			var lo = A2($elm$core$Basics$min, minExp, maxExp - 1);
 			var hi = A2($elm$core$Basics$max, maxExp, lo + 1);
 			return {
+				chartWidth: cw,
 				maxVal: A2($elm$core$Basics$pow, 10, hi),
 				minVal: A2($elm$core$Basics$pow, 10, lo),
+				padLeft: pl,
 				scale: scale,
 				ticks: A2(
 					$elm$core$List$map,
@@ -7071,7 +7357,6 @@ var $author$project$Main$buildChartRows = F2(
 				]));
 		return A2($elm$core$List$concatMap, toRows, allSections);
 	});
-var $author$project$Main$chartWidth = 900;
 var $elm$svg$Svg$Attributes$class = _VirtualDom_attribute('class');
 var $elm$core$String$fromFloat = _String_fromNumber;
 var $author$project$Main$padBottom = 40;
@@ -7251,16 +7536,15 @@ var $elm$core$Basics$clamp = F3(
 	function (low, high, number) {
 		return (_Utils_cmp(number, low) < 0) ? low : ((_Utils_cmp(number, high) > 0) ? high : number);
 	});
-var $author$project$Main$padLeft = 120;
 var $author$project$Main$padRight = 20;
 var $author$project$Main$xForMicromorts = F2(
 	function (axis, mm) {
-		var usable = ($author$project$Main$chartWidth - $author$project$Main$padLeft) - $author$project$Main$padRight;
+		var usable = (axis.chartWidth - axis.padLeft) - $author$project$Main$padRight;
 		var _v0 = axis.scale;
 		if (_v0.$ === 'Linear') {
 			var clamped = A3($elm$core$Basics$clamp, 0, axis.maxVal, mm);
 			var f = (!axis.maxVal) ? 0 : (clamped / axis.maxVal);
-			return $author$project$Main$padLeft + (f * usable);
+			return axis.padLeft + (f * usable);
 		} else {
 			var lo = A2($elm$core$Basics$logBase, 10, axis.minVal);
 			var hi = A2($elm$core$Basics$logBase, 10, axis.maxVal);
@@ -7270,7 +7554,7 @@ var $author$project$Main$xForMicromorts = F2(
 				A2($elm$core$Basics$max, 1.0e-12, mm));
 			var clamped = A3($elm$core$Basics$clamp, lo, hi, e);
 			var f = _Utils_eq(hi, lo) ? 0 : ((clamped - lo) / (hi - lo));
-			return $author$project$Main$padLeft + (f * usable);
+			return axis.padLeft + (f * usable);
 		}
 	});
 var $author$project$Main$dot = F4(
@@ -7329,7 +7613,7 @@ var $author$project$Main$renderCategoryRow = F5(
 				_List_fromArray(
 					[
 						$elm$svg$Svg$Attributes$x(
-						$elm$core$String$fromFloat($author$project$Main$padLeft - 10)),
+						$elm$core$String$fromFloat(axis.padLeft - 10)),
 						$elm$svg$Svg$Attributes$y(
 						$elm$core$String$fromFloat(y + 4)),
 						$elm$svg$Svg$Attributes$class(
@@ -7371,7 +7655,7 @@ var $author$project$Main$renderGroupHeader = F6(
 			_List_fromArray(
 				[
 					$elm$svg$Svg$Attributes$x(
-					$elm$core$String$fromFloat($author$project$Main$padLeft - 10)),
+					$elm$core$String$fromFloat(axis.padLeft - 10)),
 					$elm$svg$Svg$Attributes$y(
 					$elm$core$String$fromFloat(y + 4)),
 					$elm$svg$Svg$Attributes$class('group-header-label'),
@@ -7412,7 +7696,7 @@ var $author$project$Main$renderGroupHeader = F6(
 								$elm$svg$Svg$Attributes$y(
 								$elm$core$String$fromFloat((y - ($author$project$Main$rowHeight / 2)) + 1)),
 								$elm$svg$Svg$Attributes$width(
-								$elm$core$String$fromFloat($author$project$Main$chartWidth)),
+								$elm$core$String$fromFloat(axis.chartWidth)),
 								$elm$svg$Svg$Attributes$height(
 								$elm$core$String$fromFloat($author$project$Main$rowHeight - 2)),
 								$elm$svg$Svg$Attributes$class('group-header-bg collapsed')
@@ -7444,7 +7728,7 @@ var $author$project$Main$renderGroupHeader = F6(
 								$elm$svg$Svg$Attributes$y(
 								$elm$core$String$fromFloat((y - ($author$project$Main$rowHeight / 2)) + 1)),
 								$elm$svg$Svg$Attributes$width(
-								$elm$core$String$fromFloat($author$project$Main$chartWidth)),
+								$elm$core$String$fromFloat(axis.chartWidth)),
 								$elm$svg$Svg$Attributes$height(
 								$elm$core$String$fromFloat($author$project$Main$rowHeight - 2)),
 								$elm$svg$Svg$Attributes$class('group-header-bg')
@@ -7609,9 +7893,9 @@ var $author$project$Main$xAxis = F2(
 					_List_fromArray(
 						[
 							$elm$svg$Svg$Attributes$x1(
-							$elm$core$String$fromFloat($author$project$Main$padLeft)),
+							$elm$core$String$fromFloat(axis.padLeft)),
 							$elm$svg$Svg$Attributes$x2(
-							$elm$core$String$fromFloat($author$project$Main$chartWidth - $author$project$Main$padRight)),
+							$elm$core$String$fromFloat(axis.chartWidth - $author$project$Main$padRight)),
 							$elm$svg$Svg$Attributes$y1(
 							$elm$core$String$fromFloat(axisY)),
 							$elm$svg$Svg$Attributes$y2(
@@ -7631,7 +7915,7 @@ var $author$project$Main$xAxis = F2(
 							_List_fromArray(
 								[
 									$elm$svg$Svg$Attributes$x(
-									$elm$core$String$fromFloat((($author$project$Main$padLeft + $author$project$Main$chartWidth) - $author$project$Main$padRight) / 2)),
+									$elm$core$String$fromFloat(((axis.padLeft + axis.chartWidth) - $author$project$Main$padRight) / 2)),
 									$elm$svg$Svg$Attributes$y('18'),
 									$elm$svg$Svg$Attributes$class('axis-title'),
 									$elm$svg$Svg$Attributes$textAnchor('middle')
@@ -7650,7 +7934,7 @@ var $author$project$Main$chart = F2(
 			1,
 			$elm$core$List$length(rows));
 		var chartHeight = ($author$project$Main$padTop + $author$project$Main$padBottom) + ($author$project$Main$rowHeight * nRows);
-		var axis = A2($author$project$Main$buildAxis, model.scale, risks);
+		var axis = A3($author$project$Main$buildAxis, model.scale, model.windowWidth, risks);
 		return A2(
 			$elm$html$Html$div,
 			_List_fromArray(
@@ -7664,7 +7948,7 @@ var $author$project$Main$chart = F2(
 					_List_fromArray(
 						[
 							$elm$svg$Svg$Attributes$viewBox(
-							'0 0 ' + ($elm$core$String$fromFloat($author$project$Main$chartWidth) + (' ' + $elm$core$String$fromFloat(chartHeight)))),
+							'0 0 ' + ($elm$core$String$fromFloat(axis.chartWidth) + (' ' + $elm$core$String$fromFloat(chartHeight)))),
 							$elm$svg$Svg$Attributes$class('chart')
 						]),
 					A2(
@@ -8274,7 +8558,13 @@ var $author$project$Main$main = $elm$browser$Browser$application(
 		init: $author$project$Main$init,
 		onUrlChange: $author$project$Main$UrlChanged,
 		onUrlRequest: $author$project$Main$LinkClicked,
-		subscriptions: $elm$core$Basics$always($elm$core$Platform$Sub$none),
+		subscriptions: function (_v0) {
+			return $elm$browser$Browser$Events$onResize(
+				F2(
+					function (w, _v1) {
+						return $author$project$Main$WindowResized(w);
+					}));
+		},
 		update: $author$project$Main$update,
 		view: function (m) {
 			return {
@@ -8286,5 +8576,4 @@ var $author$project$Main$main = $elm$browser$Browser$application(
 			};
 		}
 	});
-_Platform_export({'Main':{'init':$author$project$Main$main(
-	$elm$json$Json$Decode$succeed(_Utils_Tuple0))(0)}});}(this));
+_Platform_export({'Main':{'init':$author$project$Main$main($elm$json$Json$Decode$int)(0)}});}(this));

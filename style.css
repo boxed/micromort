@@ -351,12 +351,15 @@ button.clear:hover { background: var(--border); }
     border-right: 0;
     border-radius: 0;
   }
-  .axis-label, .axis-title, .row-label {
-    font-size: 12px;
-  }
+  /* Chart text and dots are sized in SVG units; on mobile the viewBox
+     matches the viewport pixel width (see chartWidthFor in Main.elm)
+     so SVG units ≈ screen pixels and we can size things normally. */
   .dot {
-    /* a touch easier to tap */
+    r: 7;
     stroke-width: 1.5;
+  }
+  .dot:hover, .dot.selected {
+    r: 10;
   }
 }
 

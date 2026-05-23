@@ -1,6 +1,7 @@
 module Main exposing (main)
 
 import Browser
+import Browser.Events
 import Browser.Navigation as Nav
 import Dict exposing (Dict)
 import Html exposing (Html, a, button, div, footer, h1, h2, header, input, label, main_, p, span, text)
@@ -59,6 +60,7 @@ type alias Model =
     , userSelected : Bool
     , scale : Scale
     , collapsedGroups : Set String
+    , windowWidth : Int
     }
 
 
@@ -73,8 +75,8 @@ type LoadState
     | Loaded (List Risk)
 
 
-init : () -> Url -> Nav.Key -> ( Model, Cmd Msg )
-init _ url key =
+init : Int -> Url -> Nav.Key -> ( Model, Cmd Msg )
+init initialWidth url key =
     let
         p =
             parseUrl url
@@ -90,6 +92,7 @@ init _ url key =
       , userSelected = p.selected /= Nothing
       , scale = p.scale
       , collapsedGroups = Set.fromList (List.map Tuple.first categoryGroups)
+      , windowWidth = initialWidth
       }
     , Http.get
         { url = "data.json"
@@ -266,6 +269,7 @@ type Msg
     | ToggleGroup String
     | UrlChanged Url
     | LinkClicked Browser.UrlRequest
+    | WindowResized Int
 
 
 update : Msg -> Model -> ( Model, Cmd Msg )
@@ -369,6 +373,9 @@ update msg model =
 
                 Browser.External href ->
                     ( model, Nav.load href )
+
+        WindowResized w ->
+            ( { model | windowWidth = w }, Cmd.none )
 
 
 withUrl : Model -> ( Model, Cmd Msg )
@@ -649,14 +656,26 @@ applyFilters m risks =
 -- CHART ----------------------------------------------------------------------
 
 
-chartWidth : Float
-chartWidth =
-    900
+{-| Match the SVG's viewBox width to the actual rendered pixel width on
+mobile so 1 SVG unit ≈ 1 screen pixel; otherwise text scales down with the
+viewport and becomes unreadable. Desktop keeps a fixed 900-unit canvas.
+-}
+chartWidthFor : Int -> Float
+chartWidthFor w =
+    if w > 0 && w < 800 then
+        toFloat (max 320 w)
+
+    else
+        900
 
 
-padLeft : Float
-padLeft =
-    120
+padLeftFor : Int -> Float
+padLeftFor w =
+    if w > 0 && w < 800 then
+        100
+
+    else
+        120
 
 
 padRight : Float
@@ -684,11 +703,13 @@ type alias Axis =
     , maxVal : Float
     , minVal : Float
     , ticks : List Float
+    , chartWidth : Float
+    , padLeft : Float
     }
 
 
-buildAxis : Scale -> List Risk -> Axis
-buildAxis scale risks =
+buildAxis : Scale -> Int -> List Risk -> Axis
+buildAxis scale windowWidth risks =
     let
         values =
             List.map .micromorts risks
@@ -705,6 +726,12 @@ buildAxis scale risks =
 
             else
                 rawMax
+
+        cw =
+            chartWidthFor windowWidth
+
+        pl =
+            padLeftFor windowWidth
     in
     case scale of
         Linear ->
@@ -715,7 +742,7 @@ buildAxis scale risks =
                 ticks =
                     linearTicks 0 upper 6
             in
-            { scale = scale, maxVal = upper, minVal = 0, ticks = ticks }
+            { scale = scale, maxVal = upper, minVal = 0, ticks = ticks, chartWidth = cw, padLeft = pl }
 
         Log ->
             let
@@ -735,6 +762,8 @@ buildAxis scale risks =
             , maxVal = 10 ^ hi
             , minVal = 10 ^ lo
             , ticks = List.map (\e -> 10 ^ toFloat e) (List.range (round lo) (round hi))
+            , chartWidth = cw
+            , padLeft = pl
             }
 
 
@@ -822,7 +851,7 @@ xForMicromorts : Axis -> Float -> Float
 xForMicromorts axis mm =
     let
         usable =
-            chartWidth - padLeft - padRight
+            axis.chartWidth - axis.padLeft - padRight
     in
     case axis.scale of
         Linear ->
@@ -837,7 +866,7 @@ xForMicromorts axis mm =
                     else
                         clamped / axis.maxVal
             in
-            padLeft + f * usable
+            axis.padLeft + f * usable
 
         Log ->
             let
@@ -860,7 +889,7 @@ xForMicromorts axis mm =
                     else
                         (clamped - lo) / (hi - lo)
             in
-            padLeft + f * usable
+            axis.padLeft + f * usable
 
 
 {-| One row in the chart — either a clickable group-header band or a
@@ -884,11 +913,11 @@ chart model risks =
             padTop + padBottom + rowHeight * toFloat nRows
 
         axis =
-            buildAxis model.scale risks
+            buildAxis model.scale model.windowWidth risks
     in
     div [ class "chart-wrap" ]
         [ svg
-            [ SA.viewBox ("0 0 " ++ String.fromFloat chartWidth ++ " " ++ String.fromFloat chartHeight)
+            [ SA.viewBox ("0 0 " ++ String.fromFloat axis.chartWidth ++ " " ++ String.fromFloat chartHeight)
             , SA.class "chart"
             ]
             (xAxis axis chartHeight :: renderChartRows model axis rows)
@@ -996,7 +1025,7 @@ renderGroupHeader model axis name collapsed groupRisks y =
         -- across all groups regardless of label length.
         labelEl =
             text_
-                [ SA.x (String.fromFloat (padLeft - 10))
+                [ SA.x (String.fromFloat (axis.padLeft - 10))
                 , SA.y (String.fromFloat (y + 4))
                 , SA.class "group-header-label"
                 , SA.textAnchor "end"
@@ -1013,7 +1042,7 @@ renderGroupHeader model axis name collapsed groupRisks y =
             [ rect
                 [ SA.x "0"
                 , SA.y (String.fromFloat (y - rowHeight / 2 + 1))
-                , SA.width (String.fromFloat chartWidth)
+                , SA.width (String.fromFloat axis.chartWidth)
                 , SA.height (String.fromFloat (rowHeight - 2))
                 , SA.class "group-header-bg collapsed"
                 ]
@@ -1030,7 +1059,7 @@ renderGroupHeader model axis name collapsed groupRisks y =
             [ rect
                 [ SA.x "0"
                 , SA.y (String.fromFloat (y - rowHeight / 2 + 1))
-                , SA.width (String.fromFloat chartWidth)
+                , SA.width (String.fromFloat axis.chartWidth)
                 , SA.height (String.fromFloat (rowHeight - 2))
                 , SA.class "group-header-bg"
                 ]
@@ -1051,7 +1080,7 @@ renderCategoryRow model axis cat rs y =
                 cat
     in
     text_
-        [ SA.x (String.fromFloat (padLeft - 10))
+        [ SA.x (String.fromFloat (axis.padLeft - 10))
         , SA.y (String.fromFloat (y + 4))
         , SA.class ("row-label " ++ catClass cat)
         , SA.textAnchor "end"
@@ -1115,8 +1144,8 @@ xAxis axis chartHeight =
     in
     g [ SA.class "axis" ]
         (line
-            [ SA.x1 (String.fromFloat padLeft)
-            , SA.x2 (String.fromFloat (chartWidth - padRight))
+            [ SA.x1 (String.fromFloat axis.padLeft)
+            , SA.x2 (String.fromFloat (axis.chartWidth - padRight))
             , SA.y1 (String.fromFloat axisY)
             , SA.y2 (String.fromFloat axisY)
             , SA.class "axis-line"
@@ -1124,7 +1153,7 @@ xAxis axis chartHeight =
             []
             :: List.concatMap (tickGroup axis chartHeight) axis.ticks
             ++ [ text_
-                    [ SA.x (String.fromFloat ((padLeft + chartWidth - padRight) / 2))
+                    [ SA.x (String.fromFloat ((axis.padLeft + axis.chartWidth - padRight) / 2))
                     , SA.y "18"
                     , SA.class "axis-title"
                     , SA.textAnchor "middle"
@@ -1477,12 +1506,12 @@ formatInt n =
 -- MAIN -----------------------------------------------------------------------
 
 
-main : Program () Model Msg
+main : Program Int Model Msg
 main =
     Browser.application
         { init = init
         , update = update
-        , subscriptions = always Sub.none
+        , subscriptions = \_ -> Browser.Events.onResize (\w _ -> WindowResized w)
         , view = \m -> { title = "Micromort risk visualizer", body = [ view m ] }
         , onUrlRequest = LinkClicked
         , onUrlChange = UrlChanged
