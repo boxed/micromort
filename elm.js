@@ -8216,7 +8216,8 @@ var $author$project$Main$filterChip = F3(
 							toMsg(opt))
 						]),
 					_List_Nil),
-					$elm$html$Html$text(opt)
+					$elm$html$Html$text(
+					A3($elm$core$String$replace, '_', ' ', opt))
 				]));
 	});
 var $author$project$Main$inlineFilter = F4(
@@ -8393,20 +8394,7 @@ var $author$project$Main$viewLoaded = F2(
 											$elm$html$Html$Events$onInput($author$project$Main$QueryChanged),
 											$elm$html$Html$Attributes$class('search')
 										]),
-									_List_Nil),
-									A2(
-									$elm$html$Html$div,
-									_List_fromArray(
-										[
-											$elm$html$Html$Attributes$class('count')
-										]),
-									_List_fromArray(
-										[
-											$elm$html$Html$text(
-											$elm$core$String$fromInt(
-												$elm$core$List$length(filtered)) + (' of ' + ($elm$core$String$fromInt(
-												$elm$core$List$length(risks)) + ' risks')))
-										]))
+									_List_Nil)
 								])),
 							A2(
 							$elm$html$Html$div,

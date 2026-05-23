@@ -471,8 +471,6 @@ viewLoaded model risks =
                     , class "search"
                     ]
                     []
-                , div [ class "count" ]
-                    [ text (String.fromInt (List.length filtered) ++ " of " ++ String.fromInt (List.length risks) ++ " risks") ]
                 ]
             , div [ class "toolbar-row toolbar-row-mid" ]
                 [ scaleToggle model.scale
@@ -556,7 +554,7 @@ filterChip selected toMsg opt =
             , onCheck (toMsg opt)
             ]
             []
-        , text opt
+        , text (String.replace "_" " " opt)
         ]
 
 
