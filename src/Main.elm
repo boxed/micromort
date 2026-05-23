@@ -455,19 +455,23 @@ viewLoaded model risks =
     in
     div [ class "layout" ]
         [ div [ class "toolbar" ]
-            [ input
-                [ type_ "search"
-                , placeholder "search name / tag / source…"
-                , value model.query
-                , onInput QueryChanged
-                , class "search"
+            [ div [ class "toolbar-row toolbar-row-top" ]
+                [ input
+                    [ type_ "search"
+                    , placeholder "search name / tag / source…"
+                    , value model.query
+                    , onInput QueryChanged
+                    , class "search"
+                    ]
+                    []
+                , div [ class "count" ]
+                    [ text (String.fromInt (List.length filtered) ++ " of " ++ String.fromInt (List.length risks) ++ " risks") ]
                 ]
-                []
-            , scaleToggle model.scale
-            , inlineFilter "Exposure" model.exposureFilter ToggleExposure allExposures
-            , button [ class "clear", onClick ClearFilters ] [ text "Clear filters" ]
-            , div [ class "count" ]
-                [ text (String.fromInt (List.length filtered) ++ " of " ++ String.fromInt (List.length risks) ++ " risks") ]
+            , div [ class "toolbar-row toolbar-row-bottom" ]
+                [ scaleToggle model.scale
+                , inlineFilter "Exposure" model.exposureFilter ToggleExposure allExposures
+                , button [ class "clear", onClick ClearFilters ] [ text "Clear filters" ]
+                ]
             ]
         , div [ class "content" ]
             [ chart model filtered
@@ -570,7 +574,7 @@ categoryGroups =
     [ ( "Baselines"
       , [ "baseline today", "baseline 1700s", "baseline 1800s", "baseline 1900s", "baseline hunter-gatherer" ]
       )
-    , ( "Health & Medicine"
+    , ( "Health"
       , [ "disease", "cancer", "cardiovascular", "infectious", "pandemic"
         , "childbirth", "pediatric", "surgery", "medical", "radiation"
         ]
@@ -578,16 +582,16 @@ categoryGroups =
     , ( "Lifestyle"
       , [ "lifestyle", "drugs", "food" ]
       )
-    , ( "Sports & Recreation"
+    , ( "Sports"
       , [ "sports", "martial arts", "climbing", "motor sport", "parachute", "activity" ]
       )
     , ( "Transport"
       , [ "transport", "aviation", "space" ]
       )
-    , ( "Environment & Hazards"
+    , ( "Hazards"
       , [ "environmental", "weather", "animal", "pollution", "falls", "drowning", "nuclear", "stampede" ]
       )
-    , ( "Violence & Conflict"
+    , ( "Violence"
       , [ "violence", "suicide", "war", "terrorism", "execution", "femicide", "police" ]
       )
     , ( "Work"
@@ -1005,7 +1009,21 @@ renderGroupHeader model axis name collapsed count groupRisks y =
                 ]
     in
     if collapsed then
-        labelEl :: List.map (dot model axis y) groupRisks
+        g
+            [ SA.class ("group-header collapsed " ++ groupClass name)
+            , SE.onClick (ToggleGroup name)
+            ]
+            [ rect
+                [ SA.x "0"
+                , SA.y (String.fromFloat (y - rowHeight / 2 + 1))
+                , SA.width (String.fromFloat chartWidth)
+                , SA.height (String.fromFloat (rowHeight - 2))
+                , SA.class "group-header-bg collapsed"
+                ]
+                []
+            , labelEl
+            ]
+            :: List.map (dot model axis y) groupRisks
 
     else
         [ g

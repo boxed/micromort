@@ -5409,7 +5409,7 @@ var $author$project$Main$categoryGroups = _List_fromArray(
 		_List_fromArray(
 			['baseline today', 'baseline 1700s', 'baseline 1800s', 'baseline 1900s', 'baseline hunter-gatherer'])),
 		_Utils_Tuple2(
-		'Health & Medicine',
+		'Health',
 		_List_fromArray(
 			['disease', 'cancer', 'cardiovascular', 'infectious', 'pandemic', 'childbirth', 'pediatric', 'surgery', 'medical', 'radiation'])),
 		_Utils_Tuple2(
@@ -5417,7 +5417,7 @@ var $author$project$Main$categoryGroups = _List_fromArray(
 		_List_fromArray(
 			['lifestyle', 'drugs', 'food'])),
 		_Utils_Tuple2(
-		'Sports & Recreation',
+		'Sports',
 		_List_fromArray(
 			['sports', 'martial arts', 'climbing', 'motor sport', 'parachute', 'activity'])),
 		_Utils_Tuple2(
@@ -5425,11 +5425,11 @@ var $author$project$Main$categoryGroups = _List_fromArray(
 		_List_fromArray(
 			['transport', 'aviation', 'space'])),
 		_Utils_Tuple2(
-		'Environment & Hazards',
+		'Hazards',
 		_List_fromArray(
 			['environmental', 'weather', 'animal', 'pollution', 'falls', 'drowning', 'nuclear', 'stampede'])),
 		_Utils_Tuple2(
-		'Violence & Conflict',
+		'Violence',
 		_List_fromArray(
 			['violence', 'suicide', 'war', 'terrorism', 'execution', 'femicide', 'police'])),
 		_Utils_Tuple2(
@@ -7395,7 +7395,33 @@ var $author$project$Main$renderGroupHeader = F7(
 				]));
 		return collapsed ? A2(
 			$elm$core$List$cons,
-			labelEl,
+			A2(
+				$elm$svg$Svg$g,
+				_List_fromArray(
+					[
+						$elm$svg$Svg$Attributes$class(
+						'group-header collapsed ' + $author$project$Main$groupClass(name)),
+						$elm$svg$Svg$Events$onClick(
+						$author$project$Main$ToggleGroup(name))
+					]),
+				_List_fromArray(
+					[
+						A2(
+						$elm$svg$Svg$rect,
+						_List_fromArray(
+							[
+								$elm$svg$Svg$Attributes$x('0'),
+								$elm$svg$Svg$Attributes$y(
+								$elm$core$String$fromFloat((y - ($author$project$Main$rowHeight / 2)) + 1)),
+								$elm$svg$Svg$Attributes$width(
+								$elm$core$String$fromFloat($author$project$Main$chartWidth)),
+								$elm$svg$Svg$Attributes$height(
+								$elm$core$String$fromFloat($author$project$Main$rowHeight - 2)),
+								$elm$svg$Svg$Attributes$class('group-header-bg collapsed')
+							]),
+						_List_Nil),
+						labelEl
+					])),
 			A2(
 				$elm$core$List$map,
 				A3($author$project$Main$dot, model, axis, y),
@@ -8196,41 +8222,59 @@ var $author$project$Main$viewLoaded = F2(
 					_List_fromArray(
 						[
 							A2(
-							$elm$html$Html$input,
+							$elm$html$Html$div,
 							_List_fromArray(
 								[
-									$elm$html$Html$Attributes$type_('search'),
-									$elm$html$Html$Attributes$placeholder('search name / tag / source…'),
-									$elm$html$Html$Attributes$value(model.query),
-									$elm$html$Html$Events$onInput($author$project$Main$QueryChanged),
-									$elm$html$Html$Attributes$class('search')
-								]),
-							_List_Nil),
-							$author$project$Main$scaleToggle(model.scale),
-							A4($author$project$Main$inlineFilter, 'Exposure', model.exposureFilter, $author$project$Main$ToggleExposure, allExposures),
-							A2(
-							$elm$html$Html$button,
-							_List_fromArray(
-								[
-									$elm$html$Html$Attributes$class('clear'),
-									$elm$html$Html$Events$onClick($author$project$Main$ClearFilters)
+									$elm$html$Html$Attributes$class('toolbar-row toolbar-row-top')
 								]),
 							_List_fromArray(
 								[
-									$elm$html$Html$text('Clear filters')
+									A2(
+									$elm$html$Html$input,
+									_List_fromArray(
+										[
+											$elm$html$Html$Attributes$type_('search'),
+											$elm$html$Html$Attributes$placeholder('search name / tag / source…'),
+											$elm$html$Html$Attributes$value(model.query),
+											$elm$html$Html$Events$onInput($author$project$Main$QueryChanged),
+											$elm$html$Html$Attributes$class('search')
+										]),
+									_List_Nil),
+									A2(
+									$elm$html$Html$div,
+									_List_fromArray(
+										[
+											$elm$html$Html$Attributes$class('count')
+										]),
+									_List_fromArray(
+										[
+											$elm$html$Html$text(
+											$elm$core$String$fromInt(
+												$elm$core$List$length(filtered)) + (' of ' + ($elm$core$String$fromInt(
+												$elm$core$List$length(risks)) + ' risks')))
+										]))
 								])),
 							A2(
 							$elm$html$Html$div,
 							_List_fromArray(
 								[
-									$elm$html$Html$Attributes$class('count')
+									$elm$html$Html$Attributes$class('toolbar-row toolbar-row-bottom')
 								]),
 							_List_fromArray(
 								[
-									$elm$html$Html$text(
-									$elm$core$String$fromInt(
-										$elm$core$List$length(filtered)) + (' of ' + ($elm$core$String$fromInt(
-										$elm$core$List$length(risks)) + ' risks')))
+									$author$project$Main$scaleToggle(model.scale),
+									A4($author$project$Main$inlineFilter, 'Exposure', model.exposureFilter, $author$project$Main$ToggleExposure, allExposures),
+									A2(
+									$elm$html$Html$button,
+									_List_fromArray(
+										[
+											$elm$html$Html$Attributes$class('clear'),
+											$elm$html$Html$Events$onClick($author$project$Main$ClearFilters)
+										]),
+									_List_fromArray(
+										[
+											$elm$html$Html$text('Clear filters')
+										]))
 								]))
 						])),
 					A2(
