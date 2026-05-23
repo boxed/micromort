@@ -7252,7 +7252,7 @@ var $elm$core$Basics$clamp = F3(
 	function (low, high, number) {
 		return (_Utils_cmp(number, low) < 0) ? low : ((_Utils_cmp(number, high) > 0) ? high : number);
 	});
-var $author$project$Main$padLeft = 160;
+var $author$project$Main$padLeft = 120;
 var $author$project$Main$padRight = 20;
 var $author$project$Main$xForMicromorts = F2(
 	function (axis, mm) {
@@ -7322,6 +7322,7 @@ var $elm$svg$Svg$Attributes$x = _VirtualDom_attribute('x');
 var $elm$svg$Svg$Attributes$y = _VirtualDom_attribute('y');
 var $author$project$Main$renderCategoryRow = F5(
 	function (model, axis, cat, rs, y) {
+		var displayCat = A2($elm$core$String$startsWith, 'baseline ', cat) ? A2($elm$core$String$dropLeft, 9, cat) : cat;
 		return A2(
 			$elm$core$List$cons,
 			A2(
@@ -7338,7 +7339,7 @@ var $author$project$Main$renderCategoryRow = F5(
 					]),
 				_List_fromArray(
 					[
-						$elm$svg$Svg$text(cat)
+						$elm$svg$Svg$text(displayCat)
 					])),
 			A2(
 				$elm$core$List$map,
@@ -8256,12 +8257,11 @@ var $author$project$Main$viewLoaded = F2(
 							$elm$html$Html$div,
 							_List_fromArray(
 								[
-									$elm$html$Html$Attributes$class('toolbar-row toolbar-row-bottom')
+									$elm$html$Html$Attributes$class('toolbar-row toolbar-row-mid')
 								]),
 							_List_fromArray(
 								[
 									$author$project$Main$scaleToggle(model.scale),
-									A4($author$project$Main$inlineFilter, 'Exposure', model.exposureFilter, $author$project$Main$ToggleExposure, allExposures),
 									A2(
 									$elm$html$Html$button,
 									_List_fromArray(
@@ -8273,6 +8273,16 @@ var $author$project$Main$viewLoaded = F2(
 										[
 											$elm$html$Html$text('Clear filters')
 										]))
+								])),
+							A2(
+							$elm$html$Html$div,
+							_List_fromArray(
+								[
+									$elm$html$Html$Attributes$class('toolbar-row toolbar-row-filters')
+								]),
+							_List_fromArray(
+								[
+									A4($author$project$Main$inlineFilter, 'Exposure', model.exposureFilter, $author$project$Main$ToggleExposure, allExposures)
 								]))
 						])),
 					A2(

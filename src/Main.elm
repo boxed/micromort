@@ -467,10 +467,12 @@ viewLoaded model risks =
                 , div [ class "count" ]
                     [ text (String.fromInt (List.length filtered) ++ " of " ++ String.fromInt (List.length risks) ++ " risks") ]
                 ]
-            , div [ class "toolbar-row toolbar-row-bottom" ]
+            , div [ class "toolbar-row toolbar-row-mid" ]
                 [ scaleToggle model.scale
-                , inlineFilter "Exposure" model.exposureFilter ToggleExposure allExposures
                 , button [ class "clear", onClick ClearFilters ] [ text "Clear filters" ]
+                ]
+            , div [ class "toolbar-row toolbar-row-filters" ]
+                [ inlineFilter "Exposure" model.exposureFilter ToggleExposure allExposures
                 ]
             ]
         , div [ class "content" ]
@@ -655,7 +657,7 @@ chartWidth =
 
 padLeft : Float
 padLeft =
-    160
+    120
 
 
 padRight : Float
@@ -1044,13 +1046,21 @@ renderGroupHeader model axis name collapsed count groupRisks y =
 
 renderCategoryRow : Model -> Axis -> String -> List Risk -> Float -> List (Svg Msg)
 renderCategoryRow model axis cat rs y =
+    let
+        displayCat =
+            if String.startsWith "baseline " cat then
+                String.dropLeft 9 cat
+
+            else
+                cat
+    in
     text_
         [ SA.x (String.fromFloat (padLeft - 10))
         , SA.y (String.fromFloat (y + 4))
         , SA.class ("row-label " ++ catClass cat)
         , SA.textAnchor "end"
         ]
-        [ Svg.text cat ]
+        [ Svg.text displayCat ]
         :: List.map (dot model axis y) rs
 
 
