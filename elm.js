@@ -6958,9 +6958,9 @@ var $author$project$Main$CategoryRow = F2(
 	function (a, b) {
 		return {$: 'CategoryRow', a: a, b: b};
 	});
-var $author$project$Main$GroupHeader = F4(
-	function (a, b, c, d) {
-		return {$: 'GroupHeader', a: a, b: b, c: c, d: d};
+var $author$project$Main$GroupHeader = F3(
+	function (a, b, c) {
+		return {$: 'GroupHeader', a: a, b: b, c: c};
 	});
 var $elm$core$List$append = F2(
 	function (xs, ys) {
@@ -7006,7 +7006,6 @@ var $author$project$Main$buildChartRows = F2(
 					return A2($elm$core$Set$member, r.category, catSet);
 				},
 				risks);
-			var groupCount = $elm$core$List$length(groupRisks);
 			var catRows = A2(
 				$elm$core$List$map,
 				function (c) {
@@ -7023,10 +7022,10 @@ var $author$project$Main$buildChartRows = F2(
 				cats);
 			return collapsed ? _List_fromArray(
 				[
-					A4($author$project$Main$GroupHeader, groupName, true, groupCount, groupRisks)
+					A3($author$project$Main$GroupHeader, groupName, true, groupRisks)
 				]) : A2(
 				$elm$core$List$cons,
-				A4($author$project$Main$GroupHeader, groupName, false, groupCount, _List_Nil),
+				A3($author$project$Main$GroupHeader, groupName, false, _List_Nil),
 				catRows);
 		};
 		var presentCats = $elm$core$Set$fromList(
@@ -7363,9 +7362,9 @@ var $elm$svg$Svg$rect = $elm$svg$Svg$trustedNode('rect');
 var $author$project$Main$rowHeight = 30;
 var $elm$svg$Svg$tspan = $elm$svg$Svg$trustedNode('tspan');
 var $elm$svg$Svg$Attributes$width = _VirtualDom_attribute('width');
-var $author$project$Main$renderGroupHeader = F7(
-	function (model, axis, name, collapsed, count, groupRisks, y) {
-		var labelText = name + (' (' + ($elm$core$String$fromInt(count) + ') '));
+var $author$project$Main$renderGroupHeader = F6(
+	function (model, axis, name, collapsed, groupRisks, y) {
+		var labelText = name + ' ';
 		var arrow = collapsed ? '▸' : '▾';
 		var labelEl = A2(
 			$elm$svg$Svg$text_,
@@ -7466,9 +7465,8 @@ var $author$project$Main$renderChartRows = F3(
 						if (r.$ === 'GroupHeader') {
 							var name = r.a;
 							var collapsed = r.b;
-							var count = r.c;
-							var groupRisks = r.d;
-							return A7($author$project$Main$renderGroupHeader, model, axis, name, collapsed, count, groupRisks, y);
+							var groupRisks = r.c;
+							return A6($author$project$Main$renderGroupHeader, model, axis, name, collapsed, groupRisks, y);
 						} else {
 							var cat = r.a;
 							var rs = r.b;
@@ -7990,117 +7988,11 @@ var $author$project$Main$inlineFilter = F4(
 						options))
 				]));
 	});
-var $elm$html$Html$li = _VirtualDom_node('li');
 var $elm$html$Html$Events$onClick = function (msg) {
 	return A2(
 		$elm$html$Html$Events$on,
 		'click',
 		$elm$json$Json$Decode$succeed(msg));
-};
-var $elm$html$Html$Events$onMouseOver = function (msg) {
-	return A2(
-		$elm$html$Html$Events$on,
-		'mouseover',
-		$elm$json$Json$Decode$succeed(msg));
-};
-var $author$project$Main$row = function (r) {
-	return A2(
-		$elm$html$Html$li,
-		_List_fromArray(
-			[
-				$elm$html$Html$Attributes$class('risk-row'),
-				$elm$html$Html$Events$onMouseOver(
-				$author$project$Main$Hover(
-					$elm$core$Maybe$Just(r.slug))),
-				$elm$html$Html$Events$onClick(
-				$author$project$Main$Select(
-					$elm$core$Maybe$Just(r.slug)))
-			]),
-		_List_fromArray(
-			[
-				A2(
-				$elm$html$Html$span,
-				_List_fromArray(
-					[
-						$elm$html$Html$Attributes$class('mm')
-					]),
-				_List_fromArray(
-					[
-						$elm$html$Html$text(
-						$author$project$Main$formatMicromorts(r.micromorts))
-					])),
-				A2(
-				$elm$html$Html$span,
-				_List_fromArray(
-					[
-						$elm$html$Html$Attributes$class('mm-unit')
-					]),
-				_List_fromArray(
-					[
-						$elm$html$Html$text('µmt')
-					])),
-				A2(
-				$elm$html$Html$span,
-				_List_fromArray(
-					[
-						$elm$html$Html$Attributes$class(
-						'badge ' + $author$project$Main$catClass(r.category))
-					]),
-				_List_fromArray(
-					[
-						$elm$html$Html$text(r.category)
-					])),
-				A2(
-				$elm$html$Html$span,
-				_List_fromArray(
-					[
-						$elm$html$Html$Attributes$class('exp')
-					]),
-				_List_fromArray(
-					[
-						$elm$html$Html$text(
-						$author$project$Main$humanizeExposure(r.exposure))
-					])),
-				A2(
-				$elm$html$Html$span,
-				_List_fromArray(
-					[
-						$elm$html$Html$Attributes$class('name')
-					]),
-				_List_fromArray(
-					[
-						$elm$html$Html$text(r.name)
-					]))
-			]));
-};
-var $elm$html$Html$ul = _VirtualDom_node('ul');
-var $author$project$Main$listView = function (risks) {
-	var items = A2(
-		$elm$core$List$map,
-		$author$project$Main$row,
-		A2(
-			$elm$core$List$sortBy,
-			function ($) {
-				return $.micromorts;
-			},
-			risks));
-	return A2(
-		$elm$html$Html$div,
-		_List_fromArray(
-			[
-				$elm$html$Html$Attributes$class('list')
-			]),
-		_List_fromArray(
-			[
-				A2(
-				$elm$html$Html$h2,
-				_List_Nil,
-				_List_fromArray(
-					[
-						$elm$html$Html$text('All risks (ascending)')
-					])),
-				A2($elm$html$Html$ul, _List_Nil, items)
-			]));
 };
 var $elm$html$Html$Events$alwaysStop = function (x) {
 	return _Utils_Tuple2(x, true);
@@ -8294,8 +8186,7 @@ var $author$project$Main$viewLoaded = F2(
 					_List_fromArray(
 						[
 							A2($author$project$Main$chart, model, filtered),
-							A2($author$project$Main$detailPanel, model, risks),
-							$author$project$Main$listView(filtered)
+							A2($author$project$Main$detailPanel, model, risks)
 						]))
 				]));
 	});

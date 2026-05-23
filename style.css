@@ -339,14 +339,7 @@ button.clear:hover { background: var(--border); }
      touch-action lets vertical page scrolling pass through when the user's
      finger happens to land on the chart. */
   .chart-wrap {
-    overflow-x: auto;
-    -webkit-overflow-scrolling: touch;
-    touch-action: pan-x pan-y;
     padding: 0.5rem 0.25rem;
-  }
-  .chart {
-    width: 640px;
-    min-width: 640px;
   }
   .axis-label, .axis-title, .row-label {
     font-size: 12px;
@@ -528,50 +521,6 @@ button.clear:hover { background: var(--border); }
 .badge.cat-future          { background: var(--cat-future); color: #0f1115; }
 
 .badge.cat-misc            { background: var(--cat-misc); color: #0f1115; }
-
-.list {
-  background: var(--panel);
-  border: 1px solid var(--border);
-  border-radius: 10px;
-  padding: 1rem 1.1rem;
-}
-.list h2 { margin: 0 0 0.6rem; font-size: 0.95rem; color: var(--muted); }
-.list ul { list-style: none; padding: 0; margin: 0; }
-.risk-row {
-  display: grid;
-  grid-template-columns: 90px 30px 110px 100px 1fr;
-  align-items: center;
-  gap: 0.5rem;
-  padding: 0.25rem 0;
-  border-top: 1px solid var(--border);
-  cursor: pointer;
-  font-variant-numeric: tabular-nums;
-}
-.risk-row:first-child { border-top: 0; }
-.risk-row:hover { background: rgba(127,127,127,0.08); }
-.risk-row .mm { text-align: right; font-weight: 600; }
-.risk-row .mm-unit { color: var(--muted); }
-.risk-row .exp { color: var(--muted); font-size: 0.85rem; }
-
-@media (max-width: 800px) {
-  .list { padding: 0.75rem 0.85rem; }
-  /* Two-line layout on phones: top line shows the value + badge,
-     bottom line shows the name and exposure. */
-  .risk-row {
-    grid-template-columns: auto auto 1fr;
-    grid-template-areas:
-      "mm unit badge"
-      "name name name"
-      "exp exp exp";
-    gap: 0.15rem 0.4rem;
-    padding: 0.5rem 0;
-  }
-  .risk-row .mm { grid-area: mm; text-align: left; }
-  .risk-row .mm-unit { grid-area: unit; }
-  .risk-row .badge { grid-area: badge; justify-self: end; }
-  .risk-row .name { grid-area: name; font-size: 0.95rem; }
-  .risk-row .exp { grid-area: exp; }
-}
 
 .placeholder {
   padding: 2rem;

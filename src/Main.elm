@@ -3,7 +3,7 @@ module Main exposing (main)
 import Browser
 import Browser.Navigation as Nav
 import Dict exposing (Dict)
-import Html exposing (Html, a, button, div, footer, h1, h2, header, input, label, li, main_, p, span, text, ul)
+import Html exposing (Html, a, button, div, footer, h1, h2, header, input, label, main_, p, span, text)
 import Html.Attributes as A exposing (checked, class, href, placeholder, target, type_, value)
 import Html.Events exposing (onCheck, onClick, onInput, onMouseLeave, onMouseOver)
 import Http
@@ -478,7 +478,6 @@ viewLoaded model risks =
         , div [ class "content" ]
             [ chart model filtered
             , detailPanel model risks
-            , listView filtered
             ]
         ]
 
@@ -868,7 +867,7 @@ xForMicromorts axis mm =
 category row with its dots.
 -}
 type ChartRow
-    = GroupHeader String Bool Int (List Risk) -- name, collapsed?, count, risks (populated only when collapsed)
+    = GroupHeader String Bool (List Risk) -- name, collapsed?, risks (populated only when collapsed)
     | CategoryRow String (List Risk)
 
 
@@ -943,9 +942,6 @@ buildChartRows model risks =
                 groupRisks =
                     List.filter (\r -> Set.member r.category catSet) risks
 
-                groupCount =
-                    List.length groupRisks
-
                 catRows =
                     List.map (\c -> CategoryRow c (List.filter (\r -> r.category == c) risks)) cats
 
@@ -953,10 +949,10 @@ buildChartRows model risks =
                     Set.member groupName model.collapsedGroups
             in
             if collapsed then
-                [ GroupHeader groupName True groupCount groupRisks ]
+                [ GroupHeader groupName True groupRisks ]
 
             else
-                GroupHeader groupName False groupCount [] :: catRows
+                GroupHeader groupName False [] :: catRows
     in
     List.concatMap toRows allSections
 
@@ -971,8 +967,8 @@ renderChartRows model axis rows =
                         padTop + (toFloat i + 0.5) * rowHeight
                 in
                 case r of
-                    GroupHeader name collapsed count groupRisks ->
-                        renderGroupHeader model axis name collapsed count groupRisks y
+                    GroupHeader name collapsed groupRisks ->
+                        renderGroupHeader model axis name collapsed groupRisks y
 
                     CategoryRow cat rs ->
                         renderCategoryRow model axis cat rs y
@@ -981,8 +977,8 @@ renderChartRows model axis rows =
         )
 
 
-renderGroupHeader : Model -> Axis -> String -> Bool -> Int -> List Risk -> Float -> List (Svg Msg)
-renderGroupHeader model axis name collapsed count groupRisks y =
+renderGroupHeader : Model -> Axis -> String -> Bool -> List Risk -> Float -> List (Svg Msg)
+renderGroupHeader model axis name collapsed groupRisks y =
     let
         arrow =
             if collapsed then
@@ -992,7 +988,7 @@ renderGroupHeader model axis name collapsed count groupRisks y =
                 "▾"
 
         labelText =
-            name ++ " (" ++ String.fromInt count ++ ") "
+            name ++ " "
 
         -- Label as a single right-aligned text element with the chevron as
         -- the last character. textAnchor "end" anchors the rightmost glyph
@@ -1350,32 +1346,6 @@ viewSource s =
 findBy : String -> List Risk -> Maybe Risk
 findBy slug =
     List.filter (\r -> r.slug == slug) >> List.head
-
-
-listView : List Risk -> Html Msg
-listView risks =
-    let
-        items =
-            risks
-                |> List.sortBy .micromorts
-                |> List.map row
-    in
-    div [ class "list" ]
-        [ h2 [] [ text "All risks (ascending)" ]
-        , ul [] items
-        ]
-
-
-row : Risk -> Html Msg
-row r =
-    li [ class "risk-row", onMouseOver (Hover (Just r.slug)), onClick (Select (Just r.slug)) ]
-        [ span [ class "mm" ] [ text (formatMicromorts r.micromorts) ]
-        , span [ class "mm-unit" ] [ text "µmt" ]
-        , span [ class ("badge " ++ catClass r.category) ] [ text r.category ]
-        , span [ class "exp" ] [ text (humanizeExposure r.exposure) ]
-        , span [ class "name" ] [ text r.name ]
-        ]
-
 
 
 -- HELPERS --------------------------------------------------------------------
