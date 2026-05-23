@@ -1002,7 +1002,6 @@ renderGroupHeader model axis name collapsed count groupRisks y =
                 , SA.y (String.fromFloat (y + 4))
                 , SA.class "group-header-label"
                 , SA.textAnchor "end"
-                , SE.onClick (ToggleGroup name)
                 ]
                 [ Svg.text labelText
                 , tspan [ SA.class "chevron" ] [ Svg.text arrow ]

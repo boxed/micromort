@@ -7375,9 +7375,7 @@ var $author$project$Main$renderGroupHeader = F7(
 					$elm$svg$Svg$Attributes$y(
 					$elm$core$String$fromFloat(y + 4)),
 					$elm$svg$Svg$Attributes$class('group-header-label'),
-					$elm$svg$Svg$Attributes$textAnchor('end'),
-					$elm$svg$Svg$Events$onClick(
-					$author$project$Main$ToggleGroup(name))
+					$elm$svg$Svg$Attributes$textAnchor('end')
 				]),
 			_List_fromArray(
 				[
