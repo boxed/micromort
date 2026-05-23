@@ -42,7 +42,7 @@ CANADA_POP = 40_000_000
 ROWS = [
     ("hardclimbs", "free-solo-climb",
      "Free solo rock climb (per attempt)",
-     1, 2_000, "per_climb",
+     1, 2_000, "per_event",
      ("climbing", "extreme-sports"),
      "Approx 1 fatal fall per 2,000 free-solo attempts."),
     ("statcan_snowmobile", "snowmobile-canada",
@@ -57,7 +57,7 @@ ROWS = [
      "~127 US snowmobile deaths/year (200 NA total minus ~73 Canada)."),
     ("mei_dan_bungee", "bungee-jump",
      "Bungee jump (per jump)",
-     1, 500_000, "per_jump",
+     1, 500_000, "per_event",
      ("extreme-sports", "elastic"),
      "Very rare; pooled estimate ≈ 1 fatality per 500,000 jumps."),
     ("hardclimbs", "mountain-bike-park-day",
@@ -67,7 +67,7 @@ ROWS = [
      "Rough estimate from US bike-park incident reports."),
     ("hardclimbs", "free-diving",
      "Free diving (per dive, advanced/competition)",
-     1, 50_000, "per_dive",
+     1, 50_000, "per_event",
      ("water", "extreme-sports", "free-diving"),
      "Higher-end estimate for breath-hold competitive dives."),
 ]

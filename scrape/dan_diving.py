@@ -68,7 +68,7 @@ def ingest(conn) -> int:
                 name=name,
                 category="activity",
                 micromorts=from_deaths_per(deaths, per_n),
-                exposure="per_dive",
+                exposure="per_event",
                 exposure_detail=note,
                 year=year,
                 source_id=source_id,

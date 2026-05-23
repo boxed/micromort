@@ -54,7 +54,7 @@ def ingest(conn) -> int:
                 name=name,
                 category="parachute",
                 micromorts=from_deaths_per(deaths, per_n),
-                exposure="per_jump",
+                exposure="per_event",
                 exposure_detail=note,
                 source_id=source_id,
                 original_value=f"{deaths} in {per_n} jumps",

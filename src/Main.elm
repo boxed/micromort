@@ -1406,18 +1406,6 @@ humanizeExposure e =
         "per_km" ->
             "per km"
 
-        "per_trip" ->
-            "per trip"
-
-        "per_jump" ->
-            "per jump"
-
-        "per_dive" ->
-            "per dive"
-
-        "per_climb" ->
-            "per climb"
-
         "lifetime" ->
             "lifetime"
 
