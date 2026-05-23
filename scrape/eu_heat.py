@@ -32,7 +32,7 @@ SOURCES = {
         notes="WHO European Region (53 countries); 2000-2019 average.",
     ),
     "ukhsa_2024": dict(
-        name="UKHSA — Heat mortality monitoring report, England 2024",
+        name="UK Health Security Agency — Heat mortality monitoring report, England 2024",
         url="https://www.gov.uk/government/statistics/heat-mortality-monitoring-report-england-2024/heat-mortality-monitoring-report-england-2024",
         publisher="UK Health Security Agency",
         notes="England only; 4 heat episodes in 2024.",
@@ -100,7 +100,7 @@ ROWS = [
 
     # --- UK / England (UKHSA monitoring report) ----------------------------
     ("ukhsa_2024", "england-2024",
-     "Heat (England, 2024 UKHSA monitored episodes)",
+     "Heat (England, 2024 monitored episodes)",
      1_311, 57_700_000, "GB-ENG", 2024,
      ("weather", "heat"),
      "1,311 heat-associated deaths across 4 episodes; 282 above prediction."),

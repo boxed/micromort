@@ -93,13 +93,13 @@ PROGRAM_ROWS = [
 # -----------------------------------------------------------------------------
 RAD_ROWS = [
     # slug, name, mSv equivalent dose, exposure, source_key, tags, note
-    ("iss-1-day",      "ISS — 1 day on orbit (radiation)",         0.5, "per_day",
+    ("iss-1-day",      "International Space Station — 1 day on orbit (radiation)",         0.5, "per_day",
      "nasa_radiation", ("space", "iss", "radiation"),
      "Daily effective dose ≈ 0.5 mSv aboard the ISS."),
-    ("iss-6mo-solar-max","ISS — 6-month mission (solar max)",       80, "per_event",
+    ("iss-6mo-solar-max","International Space Station — 6-month mission (solar max)",       80, "per_event",
      "nasa_radiation", ("space", "iss", "radiation"),
      "Effective dose ≈ 80 mSv during solar maximum (lower GCR)."),
-    ("iss-6mo-solar-min","ISS — 6-month mission (solar min)",      160, "per_event",
+    ("iss-6mo-solar-min","International Space Station — 6-month mission (solar min)",      160, "per_event",
      "nasa_radiation", ("space", "iss", "radiation"),
      "Effective dose ≈ 160 mSv during solar minimum (higher GCR)."),
     ("lunar-1-year",   "Lunar surface — 1 year (radiation)",        110, "per_year",
@@ -107,10 +107,10 @@ RAD_ROWS = [
      "Estimated 100-120 mGy / yr from GCR + secondaries."),
     ("mars-roundtrip-rad","Mars mission — 3-yr roundtrip (radiation only)", 375, "per_event",
      "plos_mars",     ("space", "mars", "radiation"),
-     "Transit + surface stay total, midpoint of 300-450 mGy range. NASA REID estimates 3-10%."),
-    ("mars-roundtrip-reid","Mars mission — total REID estimate (NASA central)", 1, "per_event",
+     "Transit + surface stay total, midpoint of 300-450 mGy range. NASA risk-of-exposure-induced-death estimates 3-10%."),
+    ("mars-roundtrip-reid","Mars mission — total cancer-death risk estimate (NASA central)", 1, "per_event",
      "plos_mars",     ("space", "mars", "radiation"),
-     "NASA central REID 5%; upper-95% CI of order 10%."),
+     "NASA central exposure-death risk 5%; upper-95% CI of order 10%."),
 ]
 
 

@@ -17,7 +17,7 @@ from scrape._http import fetch
 
 SOURCES = {
     "ukhsa": dict(
-        name="UKHSA — 30-day all-cause mortality after MRSA/MSSA/C diff (2022-23)",
+        name="UK Health Security Agency — 30-day all-cause mortality after MRSA/MSSA/C diff (2022-23)",
         url="https://www.gov.uk/government/statistics/mrsa-mssa-and-e-coli-bacteraemia-and-c-difficile-infection-30-day-all-cause-fatality",
         publisher="UK Health Security Agency",
     ),
@@ -41,12 +41,12 @@ SOURCES = {
 ROWS = [
     # source, slug, name, mortality probability, exposure, tags, note
     ("ukhsa", "mrsa-bacteremia-30d",
-     "MRSA bacteraemia (per episode, 30-day)",
+     "Methicillin-resistant S. aureus (MRSA) bacteraemia (per episode, 30-day)",
      0.34, "per_event",
      ("infection", "mrsa"),
      "30-day all-cause mortality ≈ 34% (UK 2022-23)."),
     ("ukhsa", "mssa-bacteremia-30d",
-     "MSSA bacteraemia (per episode, 30-day)",
+     "Methicillin-sensitive S. aureus (MSSA) bacteraemia (per episode, 30-day)",
      0.27, "per_event",
      ("infection", "mrsa"),
      "30-day all-cause mortality ≈ 27%."),
@@ -66,7 +66,7 @@ ROWS = [
      ("infection", "rabies"),
      "≥99% case-fatality once symptoms appear; preventable by timely PEP."),
     ("who_rabies", "rabies-dog-bite-endemic",
-     "Dog bite in rabies-endemic area (no PEP)",
+     "Dog bite in rabies-endemic area (no post-exposure prophylaxis)",
      0.18, "per_event",
      ("infection", "rabies", "animal"),
      "~15-20% of untreated bites by a confirmed-rabid dog result in rabies death."),

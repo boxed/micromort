@@ -2,7 +2,7 @@
 
 Sources:
 - ISAF (Florida Museum) — shark attack statistics.
-- CDC / CPSC — ATV / OHV fatality data.
+- CDC / CPSC — ATV / off-highway-vehicle fatality data.
 - US Coast Guard — Recreational Boating Statistics 2024.
 - IHEA / CDC — hunting injury / fatality estimates.
 """
@@ -54,7 +54,7 @@ ROWS = [
      "~800 annual OHV deaths, ~2/3 ATV.",
      ("vehicle", "off-road")),
     ("cpsc_atv", "atv-male-us-year",
-     "ATV / OHV fatality (US male per year)",
+     "ATV / off-highway-vehicle fatality (US male per year)",
      1_000_000 * 0.55 / 100_000, "per_year",
      "0.55/100k for males (~6× female rate).",
      ("vehicle", "off-road", "demographic")),

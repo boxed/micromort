@@ -100,7 +100,7 @@ ROWS = [
      "1 SCD per 19,164 NCAA basketball player-years — highest rate by sport.",
      "1 in 19,164 player-years"),
     ("harmon_ncaa", "ncaa-d1-mbb-scd-career",
-     "NCAA Division I men's basketball (SCD over 4-year career)",
+     "NCAA Division I men's basketball (sudden cardiac death over 4-year career)",
      500.0, "lifetime", "US", 2022,
      ("sport", "basketball", "college", "cardiac"),
      "1 SCD in ~2,000 D-I male basketball players over a 4-year career — "

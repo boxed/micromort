@@ -58,7 +58,7 @@ def ingest(conn) -> int:
             ry = upsert_risk(
                 conn,
                 slug=f"bls:{suffix}-year-{YEAR}",
-                name=f"{name} (per FTE year, {YEAR})",
+                name=f"{name} (per full-time-equivalent year, {YEAR})",
                 category="occupation",
                 micromorts=mm_year,
                 exposure="per_year",

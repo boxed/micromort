@@ -115,10 +115,10 @@ ROWS = [
 
     # --- Motor sport: Isle of Man TT ---------------------------------------
     ("iomtt_fatalities", "motor", "iomtt-rider-event",
-     "Isle of Man TT (per rider per TT event)",
+     "Isle of Man TT (per rider per event)",
      15500.0, "per_year", "IM", 2024,
      ("motorsport", "motorcycle", "racing"),
-     "~2.3 deaths/yr ÷ ~150 active competitors ≈ 1.5% per rider per TT event. "
+     "~2.3 deaths/yr ÷ ~150 active competitors ≈ 1.5% per rider per event. "
      "Among the deadliest mainstream sporting events on Earth.",
      "~2.3 deaths/yr per ~150 starters"),
 
@@ -139,7 +139,7 @@ ROWS = [
 
     # --- Cheerleading ------------------------------------------------------
     ("nccsir_cheer", "sport", "cheerleading-participation",
-     "Cheerleading (per participation, HS+collegiate)",
+     "Cheerleading (per participation, high-school + collegiate)",
      1.1, "per_event", "US", 2014,
      ("sport", "school", "cheerleading"),
      "0.11 fatalities per 100,000 participations (NCCSIR). Catastrophic injury "

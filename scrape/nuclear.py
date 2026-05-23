@@ -88,7 +88,7 @@ ROWS = [
 
     # --- Hiroshima / Nagasaki ---------------------------------------------
     ("rerf_lss", "hiroshima-nagasaki-survivor-lifetime",
-     "Hiroshima/Nagasaki LSS survivor (excess solid cancer death, lifetime)",
+     "Hiroshima/Nagasaki atomic-bomb survivor (excess solid cancer death, lifetime)",
      9_000.0, "lifetime", "JP", 1950,
      ("nuclear", "radiation", "historical"),
      "848 excess solid-cancer deaths attributed to radiation, 1958-1998, among ~94,000 "

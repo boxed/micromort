@@ -23,14 +23,14 @@ SOURCES = {
         name="Yamasawa et al. — Epidemiology of sudden death in organized school sports in Japan",
         url="https://injepijournal.biomedcentral.com/articles/10.1186/s40621-021-00326-w",
         publisher="Injury Epidemiology (BioMed Central, 2021)",
-        notes="Japan Sport Council insurance data 2005-2016, ~5M annual middle/HS athlete-years.",
+        notes="Japan Sport Council insurance data 2005-2016, ~5M annual middle/high-school athlete-years.",
     ),
 }
 
 # (source_key, slug, name, micromorts, exposure, region, year, tags, note, original)
 ROWS = [
     ("japan_school_sports", "judo-japan-school-year",
-     "Judo (Japanese middle/HS athlete, sudden death per year)",
+     "Judo (Japanese middle/high-school athlete, sudden death per year)",
      37.6, "per_year", "JP", 2016,
      ("sport", "judo", "martial-arts", "school"),
      "3.76 sudden deaths per 100,000 student athlete-years; ~10x the all-sport "
@@ -38,7 +38,7 @@ ROWS = [
      "(JJAVA: 118 child judo deaths in 30 years in Japan, near zero abroad).",
      "3.76 per 100,000 athlete-years"),
     ("japan_school_sports", "kendo-japan-school-year",
-     "Kendo (Japanese middle/HS athlete, sudden death per year)",
+     "Kendo (Japanese middle/high-school athlete, sudden death per year)",
      5.0, "per_year", "JP", 2016,
      ("sport", "kendo", "martial-arts", "school"),
      "0.50 sudden deaths per 100,000 student athlete-years (Japan, 2005-2016).",
@@ -48,31 +48,31 @@ ROWS = [
      3.8, "per_year", "JP", 2016,
      ("sport", "school", "baseline"),
      "0.38 deaths per 100,000 athlete-years averaged across all organised "
-     "middle/HS sports in Japan — baseline for the sport-specific rows.",
+     "middle/high-school sports in Japan — baseline for the sport-specific rows.",
      "0.38 per 100,000 athlete-years"),
     # Comparison rows from the same cohort (additional value vs the NZ/AU
     # rugby rows we already have in sports_extra.py).
     ("japan_school_sports", "rugby-japan-school-year",
-     "Rugby (Japanese middle/HS athlete, sudden death per year)",
+     "Rugby (Japanese middle/high-school athlete, sudden death per year)",
      45.9, "per_year", "JP", 2016,
      ("sport", "rugby", "school"),
      "4.59 deaths per 100,000 student athlete-years — highest rate of any "
      "Japanese school sport in the cohort.",
      "4.59 per 100,000 athlete-years"),
     ("japan_school_sports", "baseball-japan-school-year",
-     "Baseball (Japanese middle/HS athlete, sudden death per year)",
+     "Baseball (Japanese middle/high-school athlete, sudden death per year)",
      5.9, "per_year", "JP", 2016,
      ("sport", "baseball", "school"),
      "0.59 deaths per 100,000 student athlete-years.",
      "0.59 per 100,000 athlete-years"),
     ("japan_school_sports", "soccer-japan-school-year",
-     "Soccer/futsal (Japanese middle/HS athlete, sudden death per year)",
+     "Soccer/futsal (Japanese middle/high-school athlete, sudden death per year)",
      4.0, "per_year", "JP", 2016,
      ("sport", "soccer", "school"),
      "0.40 deaths per 100,000 student athlete-years.",
      "0.40 per 100,000 athlete-years"),
     ("japan_school_sports", "basketball-japan-school-year",
-     "Basketball (Japanese middle/HS athlete, sudden death per year)",
+     "Basketball (Japanese middle/high-school athlete, sudden death per year)",
      3.2, "per_year", "JP", 2016,
      ("sport", "basketball", "school"),
      "0.32 deaths per 100,000 student athlete-years.",

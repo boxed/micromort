@@ -105,7 +105,7 @@
     },
     {
       "slug": "envm:dui-fatal-us-mile",
-      "name": "Alcohol-impaired driving (per VMT, US, 2023)",
+      "name": "Alcohol-impaired driving (per vehicle-mile, US, 2023)",
       "description": null,
       "category": "transport",
       "group": "Transport",
@@ -751,7 +751,7 @@
     },
     {
       "slug": "food:stec",
-      "name": "Shiga-toxin E. coli (STEC, US)",
+      "name": "Shiga-toxin E. coli (US)",
       "description": null,
       "category": "food",
       "group": "Lifestyle",
@@ -2310,7 +2310,7 @@
     },
     {
       "slug": "sport:cheerleading-participation",
-      "name": "Cheerleading (per participation, HS+collegiate)",
+      "name": "Cheerleading (per participation, high-school + collegiate)",
       "description": null,
       "category": "sports",
       "group": "Sports & Recreation",
@@ -3075,7 +3075,7 @@
     },
     {
       "slug": "ma:basketball-japan-school-year",
-      "name": "Basketball (Japanese middle/HS athlete, sudden death per year)",
+      "name": "Basketball (Japanese middle/high-school athlete, sudden death per year)",
       "description": null,
       "category": "sports",
       "group": "Sports & Recreation",
@@ -3108,7 +3108,7 @@
       "group": "Sports & Recreation",
       "micromorts": 3.8,
       "exposure": "per_year",
-      "exposureDetail": "0.38 deaths per 100,000 athlete-years averaged across all organised middle/HS sports in Japan — baseline for the sport-specific rows.",
+      "exposureDetail": "0.38 deaths per 100,000 athlete-years averaged across all organised middle/high-school sports in Japan — baseline for the sport-specific rows.",
       "population": null,
       "region": "JP",
       "year": 2016,
@@ -3284,7 +3284,7 @@
     },
     {
       "slug": "ma:soccer-japan-school-year",
-      "name": "Soccer/futsal (Japanese middle/HS athlete, sudden death per year)",
+      "name": "Soccer/futsal (Japanese middle/high-school athlete, sudden death per year)",
       "description": null,
       "category": "sports",
       "group": "Sports & Recreation",
@@ -3573,7 +3573,7 @@
     },
     {
       "slug": "wiki:scuba-uk-bsac",
-      "name": "Scuba diving (UK, BSAC members)",
+      "name": "Scuba diving (UK, British Sub-Aqua Club members)",
       "description": null,
       "category": "activity",
       "group": "Sports & Recreation",
@@ -3704,7 +3704,7 @@
     },
     {
       "slug": "ma:kendo-japan-school-year",
-      "name": "Kendo (Japanese middle/HS athlete, sudden death per year)",
+      "name": "Kendo (Japanese middle/high-school athlete, sudden death per year)",
       "description": null,
       "category": "martial arts",
       "group": "Sports & Recreation",
@@ -3759,13 +3759,13 @@
     },
     {
       "slug": "dan:dan-uk-bsac-2007",
-      "name": "Scuba dive (UK BSAC member, 2007)",
+      "name": "Scuba dive (UK British Sub-Aqua Club member, 2007)",
       "description": null,
       "category": "activity",
       "group": "Sports & Recreation",
       "micromorts": 5.4,
       "exposure": "per_event",
-      "exposureDetail": "0.54 deaths per 100k BSAC dives.",
+      "exposureDetail": "0.54 deaths per 100k British Sub-Aqua Club dives.",
       "population": null,
       "region": null,
       "year": 2007,
@@ -3786,7 +3786,7 @@
     },
     {
       "slug": "rec:atv-male-us-year",
-      "name": "ATV / OHV fatality (US male per year)",
+      "name": "ATV / off-highway-vehicle fatality (US male per year)",
       "description": null,
       "category": "activity",
       "group": "Sports & Recreation",
@@ -3813,7 +3813,7 @@
     },
     {
       "slug": "nps:nps-big-bend",
-      "name": "Visiting Big Bend NP",
+      "name": "Visiting Big Bend National Park",
       "description": null,
       "category": "activity",
       "group": "Sports & Recreation",
@@ -3840,7 +3840,7 @@
     },
     {
       "slug": "ma:baseball-japan-school-year",
-      "name": "Baseball (Japanese middle/HS athlete, sudden death per year)",
+      "name": "Baseball (Japanese middle/high-school athlete, sudden death per year)",
       "description": null,
       "category": "sports",
       "group": "Sports & Recreation",
@@ -3867,7 +3867,7 @@
     },
     {
       "slug": "nps:nps-virgin-islands",
-      "name": "Visiting Virgin Islands NP",
+      "name": "Visiting Virgin Islands National Park",
       "description": null,
       "category": "activity",
       "group": "Sports & Recreation",
@@ -4448,7 +4448,7 @@
     },
     {
       "slug": "wiki:scuba-uk-nonbsac",
-      "name": "Scuba diving (UK, non-BSAC)",
+      "name": "Scuba diving (UK, non–club members)",
       "description": null,
       "category": "activity",
       "group": "Sports & Recreation",
@@ -4580,13 +4580,13 @@
     },
     {
       "slug": "dan:dan-uk-nonbsac-2007",
-      "name": "Scuba dive (UK non-BSAC, 2007)",
+      "name": "Scuba dive (UK non–club member, 2007)",
       "description": null,
       "category": "activity",
       "group": "Sports & Recreation",
       "micromorts": 10.299999999999999,
       "exposure": "per_event",
-      "exposureDetail": "1.03 deaths per 100k non-BSAC dives.",
+      "exposureDetail": "1.03 deaths per 100k non-club dives.",
       "population": null,
       "region": null,
       "year": 2007,
@@ -5499,7 +5499,7 @@
     },
     {
       "slug": "heat:england-2024",
-      "name": "Heat (England, 2024 UKHSA monitored episodes)",
+      "name": "Heat (England, 2024 monitored episodes)",
       "description": null,
       "category": "weather",
       "group": "Environment & Hazards",
@@ -5514,7 +5514,7 @@
       "confidence": "medium",
       "notes": null,
       "source": {
-        "name": "UKHSA — Heat mortality monitoring report, England 2024",
+        "name": "UK Health Security Agency — Heat mortality monitoring report, England 2024",
         "url": "https://www.gov.uk/government/statistics/heat-mortality-monitoring-report-england-2024/heat-mortality-monitoring-report-england-2024",
         "publisher": "UK Health Security Agency"
       },
@@ -5604,7 +5604,7 @@
     },
     {
       "slug": "space:iss-1-day",
-      "name": "ISS — 1 day on orbit (radiation)",
+      "name": "International Space Station — 1 day on orbit (radiation)",
       "description": null,
       "category": "space",
       "group": "Transport",
@@ -5947,7 +5947,7 @@
     },
     {
       "slug": "bls:all-workers-year-2023",
-      "name": "All US workers (average) (per FTE year, 2023)",
+      "name": "All US workers (average) (per full-time-equivalent year, 2023)",
       "description": null,
       "category": "occupation",
       "group": "Work",
@@ -6080,7 +6080,7 @@
     },
     {
       "slug": "ma:judo-japan-school-year",
-      "name": "Judo (Japanese middle/HS athlete, sudden death per year)",
+      "name": "Judo (Japanese middle/high-school athlete, sudden death per year)",
       "description": null,
       "category": "martial arts",
       "group": "Sports & Recreation",
@@ -6267,7 +6267,7 @@
     },
     {
       "slug": "ma:rugby-japan-school-year",
-      "name": "Rugby (Japanese middle/HS athlete, sudden death per year)",
+      "name": "Rugby (Japanese middle/high-school athlete, sudden death per year)",
       "description": null,
       "category": "sports",
       "group": "Sports & Recreation",
@@ -6415,7 +6415,7 @@
       "confidence": "medium",
       "notes": null,
       "source": {
-        "name": "UKHSA — Heat mortality monitoring report, England 2024",
+        "name": "UK Health Security Agency — Heat mortality monitoring report, England 2024",
         "url": "https://www.gov.uk/government/statistics/heat-mortality-monitoring-report-england-2024/heat-mortality-monitoring-report-england-2024",
         "publisher": "UK Health Security Agency"
       },
@@ -6507,13 +6507,13 @@
     },
     {
       "slug": "nps:nps-north-cascades",
-      "name": "Visiting North Cascades NP",
+      "name": "Visiting North Cascades National Park",
       "description": null,
       "category": "activity",
       "group": "Sports & Recreation",
       "micromorts": 60.0,
       "exposure": "per_event",
-      "exposureDetail": "Highest per-visit fatality rate of any US NP (~60/M visits).",
+      "exposureDetail": "Highest per-visit fatality rate of any US national park (~60/M visits).",
       "population": null,
       "region": "US",
       "year": null,
@@ -6637,7 +6637,7 @@
     },
     {
       "slug": "med:upper-endoscopy",
-      "name": "Upper GI endoscopy (diagnostic)",
+      "name": "Upper gastrointestinal endoscopy (diagnostic)",
       "description": null,
       "category": "medical",
       "group": "Health & Medicine",
@@ -6690,7 +6690,7 @@
     },
     {
       "slug": "climb:rock-climbing-aus-participant",
-      "name": "Rock climbing (Victoria, AU, active participant per year)",
+      "name": "Rock climbing (Victoria, Australia, active participant per year)",
       "description": null,
       "category": "climbing",
       "group": "Sports & Recreation",
@@ -7581,7 +7581,7 @@
     },
     {
       "slug": "resp:firefighter-line-of-duty",
-      "name": "Firefighter (line-of-duty, US, per FTE year)",
+      "name": "Firefighter (line-of-duty, US, per full-time-equivalent year)",
       "description": null,
       "category": "occupation",
       "group": "Work",
@@ -7659,7 +7659,7 @@
     },
     {
       "slug": "resp:police-officer-line-of-duty",
-      "name": "Police officer (line-of-duty, US, per FTE year)",
+      "name": "Police officer (line-of-duty, US, per full-time-equivalent year)",
       "description": null,
       "category": "occupation",
       "group": "Work",
@@ -8109,7 +8109,7 @@
     },
     {
       "slug": "resp:police-suicide",
-      "name": "Police officer suicide (US, per FTE year)",
+      "name": "Police officer suicide (US, per full-time-equivalent year)",
       "description": null,
       "category": "occupation",
       "group": "Work",
@@ -8162,7 +8162,7 @@
     },
     {
       "slug": "resp:firefighter-suicide",
-      "name": "Firefighter suicide (US, per FTE year)",
+      "name": "Firefighter suicide (US, per full-time-equivalent year)",
       "description": null,
       "category": "occupation",
       "group": "Work",
@@ -8903,7 +8903,7 @@
     },
     {
       "slug": "bls:pilots-year-2023",
-      "name": "Aircraft pilots & flight engineers (per FTE year, 2023)",
+      "name": "Aircraft pilots & flight engineers (per full-time-equivalent year, 2023)",
       "description": null,
       "category": "occupation",
       "group": "Work",
@@ -9273,7 +9273,7 @@
     },
     {
       "slug": "bls:refuse-year-2023",
-      "name": "Refuse & recyclable material collectors (per FTE year, 2023)",
+      "name": "Refuse & recyclable material collectors (per full-time-equivalent year, 2023)",
       "description": null,
       "category": "occupation",
       "group": "Work",
@@ -9639,7 +9639,7 @@
     },
     {
       "slug": "sport:ncaa-d1-mbb-scd-career",
-      "name": "NCAA Division I men's basketball (SCD over 4-year career)",
+      "name": "NCAA Division I men's basketball (sudden cardiac death over 4-year career)",
       "description": null,
       "category": "sports",
       "group": "Sports & Recreation",
@@ -9800,7 +9800,7 @@
     },
     {
       "slug": "bls:roofing-year-2023",
-      "name": "Roofers (per FTE year, 2023)",
+      "name": "Roofers (per full-time-equivalent year, 2023)",
       "description": null,
       "category": "occupation",
       "group": "Work",
@@ -10306,7 +10306,7 @@
     },
     {
       "slug": "bls:fishing-year-2023",
-      "name": "Fishing & hunting workers (per FTE year, 2023)",
+      "name": "Fishing & hunting workers (per full-time-equivalent year, 2023)",
       "description": null,
       "category": "occupation",
       "group": "Work",
@@ -10358,7 +10358,7 @@
     },
     {
       "slug": "bls:logging-year-2023",
-      "name": "Logging workers (per FTE year, 2023)",
+      "name": "Logging workers (per full-time-equivalent year, 2023)",
       "description": null,
       "category": "occupation",
       "group": "Work",
@@ -11599,7 +11599,7 @@
     },
     {
       "slug": "space:iss-6mo-solar-max",
-      "name": "ISS — 6-month mission (solar max)",
+      "name": "International Space Station — 6-month mission (solar max)",
       "description": null,
       "category": "space",
       "group": "Transport",
@@ -12810,7 +12810,7 @@
     },
     {
       "slug": "space:iss-6mo-solar-min",
-      "name": "ISS — 6-month mission (solar min)",
+      "name": "International Space Station — 6-month mission (solar min)",
       "description": null,
       "category": "space",
       "group": "Transport",
@@ -12863,7 +12863,7 @@
     },
     {
       "slug": "hist:wwii-us-soldier",
-      "name": "US WWII soldier (per 1000 combatants — KIA)",
+      "name": "US WWII soldier (per 1000 combatants — killed in action)",
       "description": null,
       "category": "war",
       "group": "Violence & Conflict",
@@ -12941,7 +12941,7 @@
     },
     {
       "slug": "nuc:hiroshima-nagasaki-survivor-lifetime",
-      "name": "Hiroshima/Nagasaki LSS survivor (excess solid cancer death, lifetime)",
+      "name": "Hiroshima/Nagasaki atomic-bomb survivor (excess solid cancer death, lifetime)",
       "description": null,
       "category": "nuclear",
       "group": "Environment & Hazards",
@@ -13646,13 +13646,13 @@
     },
     {
       "slug": "motor:iomtt-rider-event",
-      "name": "Isle of Man TT (per rider per TT event)",
+      "name": "Isle of Man TT (per rider per event)",
       "description": null,
       "category": "motor sport",
       "group": "Sports & Recreation",
       "micromorts": 15500.0,
       "exposure": "per_year",
-      "exposureDetail": "~2.3 deaths/yr ÷ ~150 active competitors ≈ 1.5% per rider per TT event. Among the deadliest mainstream sporting events on Earth.",
+      "exposureDetail": "~2.3 deaths/yr ÷ ~150 active competitors ≈ 1.5% per rider per event. Among the deadliest mainstream sporting events on Earth.",
       "population": null,
       "region": "IM",
       "year": 2024,
@@ -13673,7 +13673,7 @@
     },
     {
       "slug": "medm:ivf-stillbirth",
-      "name": "Stillbirth following IVF/ICSI (per pregnancy)",
+      "name": "Stillbirth after IVF/intracytoplasmic sperm injection (per pregnancy)",
       "description": null,
       "category": "childbirth",
       "group": "Health & Medicine",
@@ -13789,7 +13789,7 @@
       "group": "Transport",
       "micromorts": 18750.0,
       "exposure": "per_event",
-      "exposureDetail": "Transit + surface stay total, midpoint of 300-450 mGy range. NASA REID estimates 3-10%.",
+      "exposureDetail": "Transit + surface stay total, midpoint of 300-450 mGy range. NASA risk-of-exposure-induced-death estimates 3-10%.",
       "population": null,
       "region": null,
       "year": null,
@@ -14026,7 +14026,7 @@
     },
     {
       "slug": "surg:cabg-isolated",
-      "name": "Coronary artery bypass graft (isolated CABG)",
+      "name": "Coronary artery bypass graft (isolated)",
       "description": null,
       "category": "surgery",
       "group": "Health & Medicine",
@@ -14597,13 +14597,13 @@
     },
     {
       "slug": "space:mars-roundtrip-reid",
-      "name": "Mars mission — total REID estimate (NASA central)",
+      "name": "Mars mission — total cancer-death risk estimate (NASA central)",
       "description": null,
       "category": "space",
       "group": "Transport",
       "micromorts": 50000.0,
       "exposure": "per_event",
-      "exposureDetail": "NASA central REID 5%; upper-95% CI of order 10%.",
+      "exposureDetail": "NASA central exposure-death risk 5%; upper-95% CI of order 10%.",
       "population": null,
       "region": null,
       "year": null,
@@ -14624,7 +14624,7 @@
     },
     {
       "slug": "life:overweight-man-cvd",
-      "name": "Overweight man (BMI 25-30, lifetime CVD excess)",
+      "name": "Overweight man (BMI 25-30, lifetime cardiovascular-disease excess)",
       "description": null,
       "category": "lifestyle",
       "group": "Lifestyle",
@@ -15550,7 +15550,7 @@
       "confidence": "medium",
       "notes": null,
       "source": {
-        "name": "UKHSA — 30-day all-cause mortality after MRSA/MSSA/C diff (2022-23)",
+        "name": "UK Health Security Agency — 30-day all-cause mortality after MRSA/MSSA/C diff (2022-23)",
         "url": "https://www.gov.uk/government/statistics/mrsa-mssa-and-e-coli-bacteraemia-and-c-difficile-infection-30-day-all-cause-fatality",
         "publisher": "UK Health Security Agency"
       },
@@ -15778,7 +15778,7 @@
     },
     {
       "slug": "life:obese-man-cvd",
-      "name": "Obese man (BMI 30-35, lifetime CVD excess)",
+      "name": "Obese man (BMI 30-35, lifetime cardiovascular-disease excess)",
       "description": null,
       "category": "lifestyle",
       "group": "Lifestyle",
@@ -15859,7 +15859,7 @@
     },
     {
       "slug": "inf:rabies-dog-bite-endemic",
-      "name": "Dog bite in rabies-endemic area (no PEP)",
+      "name": "Dog bite in rabies-endemic area (no post-exposure prophylaxis)",
       "description": null,
       "category": "infectious",
       "group": "Health & Medicine",
@@ -16319,7 +16319,7 @@
     },
     {
       "slug": "inf:mssa-bacteremia-30d",
-      "name": "MSSA bacteraemia (per episode, 30-day)",
+      "name": "Methicillin-sensitive S. aureus (MSSA) bacteraemia (per episode, 30-day)",
       "description": null,
       "category": "infectious",
       "group": "Health & Medicine",
@@ -16334,7 +16334,7 @@
       "confidence": "medium",
       "notes": null,
       "source": {
-        "name": "UKHSA — 30-day all-cause mortality after MRSA/MSSA/C diff (2022-23)",
+        "name": "UK Health Security Agency — 30-day all-cause mortality after MRSA/MSSA/C diff (2022-23)",
         "url": "https://www.gov.uk/government/statistics/mrsa-mssa-and-e-coli-bacteraemia-and-c-difficile-infection-30-day-all-cause-fatality",
         "publisher": "UK Health Security Agency"
       },
@@ -16399,7 +16399,7 @@
     },
     {
       "slug": "inf:mrsa-bacteremia-30d",
-      "name": "MRSA bacteraemia (per episode, 30-day)",
+      "name": "Methicillin-resistant S. aureus (MRSA) bacteraemia (per episode, 30-day)",
       "description": null,
       "category": "infectious",
       "group": "Health & Medicine",
@@ -16414,7 +16414,7 @@
       "confidence": "medium",
       "notes": null,
       "source": {
-        "name": "UKHSA — 30-day all-cause mortality after MRSA/MSSA/C diff (2022-23)",
+        "name": "UK Health Security Agency — 30-day all-cause mortality after MRSA/MSSA/C diff (2022-23)",
         "url": "https://www.gov.uk/government/statistics/mrsa-mssa-and-e-coli-bacteraemia-and-c-difficile-infection-30-day-all-cause-fatality",
         "publisher": "UK Health Security Agency"
       },
@@ -16721,7 +16721,7 @@
     },
     {
       "slug": "vhf:ebola-2025-meta",
-      "name": "Ebola virus disease (1996-2023 meta-CFR)",
+      "name": "Ebola virus disease (1996-2023 meta-analysis case-fatality)",
       "description": null,
       "category": "infectious",
       "group": "Health & Medicine",
@@ -16829,7 +16829,7 @@
     },
     {
       "slug": "vhf:marburg-2025-meta",
-      "name": "Marburg virus disease (1996-2023 meta-CFR)",
+      "name": "Marburg virus disease (1996-2023 meta-analysis case-fatality)",
       "description": null,
       "category": "infectious",
       "group": "Health & Medicine",
@@ -16855,7 +16855,7 @@
     },
     {
       "slug": "acute:ohca-witnessed",
-      "name": "OHCA, bystander-witnessed (per event)",
+      "name": "Out-of-hospital cardiac arrest, bystander-witnessed (per event)",
       "description": null,
       "category": "cardiovascular",
       "group": "Health & Medicine",
@@ -16870,7 +16870,7 @@
       "confidence": "high",
       "notes": null,
       "source": {
-        "name": "AHA — CPR facts & stats / OHCA outcomes",
+        "name": "AHA — CPR facts & stats / out-of-hospital cardiac arrest outcomes",
         "url": "https://cpr.heart.org/en/resources/cpr-facts-and-stats",
         "publisher": "American Heart Association"
       },
@@ -16914,7 +16914,7 @@
       "group": "Health & Medicine",
       "micromorts": 900000.0,
       "exposure": "per_event",
-      "exposureDetail": "≈90% mortality before hospital discharge from OHCA.",
+      "exposureDetail": "≈90% mortality before hospital discharge from out-of-hospital cardiac arrest.",
       "population": null,
       "region": null,
       "year": null,
@@ -16923,7 +16923,7 @@
       "confidence": "high",
       "notes": null,
       "source": {
-        "name": "AHA — CPR facts & stats / OHCA outcomes",
+        "name": "AHA — CPR facts & stats / out-of-hospital cardiac arrest outcomes",
         "url": "https://cpr.heart.org/en/resources/cpr-facts-and-stats",
         "publisher": "American Heart Association"
       },
@@ -16934,7 +16934,7 @@
     },
     {
       "slug": "acute:ohca-unwitnessed",
-      "name": "OHCA, unwitnessed (per event)",
+      "name": "Out-of-hospital cardiac arrest, unwitnessed (per event)",
       "description": null,
       "category": "cardiovascular",
       "group": "Health & Medicine",
@@ -16949,7 +16949,7 @@
       "confidence": "high",
       "notes": null,
       "source": {
-        "name": "AHA — CPR facts & stats / OHCA outcomes",
+        "name": "AHA — CPR facts & stats / out-of-hospital cardiac arrest outcomes",
         "url": "https://cpr.heart.org/en/resources/cpr-facts-and-stats",
         "publisher": "American Heart Association"
       },

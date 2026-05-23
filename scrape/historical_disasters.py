@@ -35,7 +35,7 @@ SOURCES = {
 ROWS = [
     # source, slug, name, micromorts, exposure, tags, note
     ("wwii_museum", "wwii-us-soldier",
-     "US WWII soldier (per 1000 combatants — KIA)",
+     "US WWII soldier (per 1000 combatants — killed in action)",
      from_deaths_per(8.6, 1_000), "per_event",
      ("war", "historical", "wwii"),
      "8.6 KIA per 1,000 US combatants; 3 additional non-combat deaths."),

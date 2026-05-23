@@ -45,7 +45,7 @@ ROWS = [
      ("medical", "surgery", "donor", "demographic"), "Female donor perioperative mortality."),
     ("kidney",    "live-kidney-donor-hypertensive","Live kidney donor (hypertensive)",             36.7,  10_000,
      ("medical", "surgery", "donor", "demographic"), "Perioperative mortality with hypertension."),
-    ("endoscopy", "upper-endoscopy",              "Upper GI endoscopy (diagnostic)",               1,     16_000,
+    ("endoscopy", "upper-endoscopy",              "Upper gastrointestinal endoscopy (diagnostic)",               1,     16_000,
      ("medical", "screening"), "≈ 1/16,000 mortality across published cohorts."),
 ]
 

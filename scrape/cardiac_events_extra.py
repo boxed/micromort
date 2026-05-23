@@ -15,7 +15,7 @@ from scrape._http import fetch
 
 SOURCES = {
     "aha_cpr": dict(
-        name="AHA — CPR facts & stats / OHCA outcomes",
+        name="AHA — CPR facts & stats / out-of-hospital cardiac arrest outcomes",
         url="https://cpr.heart.org/en/resources/cpr-facts-and-stats",
         publisher="American Heart Association",
     ),
@@ -32,14 +32,14 @@ ROWS = [
      "Out-of-hospital cardiac arrest (per event, US)",
      0.90, "per_event",
      ("cardiac", "ohca"),
-     "≈90% mortality before hospital discharge from OHCA."),
+     "≈90% mortality before hospital discharge from out-of-hospital cardiac arrest."),
     ("aha_cpr", "ohca-witnessed",
-     "OHCA, bystander-witnessed (per event)",
+     "Out-of-hospital cardiac arrest, bystander-witnessed (per event)",
      0.84, "per_event",
      ("cardiac", "ohca"),
      "16% survival if a bystander witnesses the arrest."),
     ("aha_cpr", "ohca-unwitnessed",
-     "OHCA, unwitnessed (per event)",
+     "Out-of-hospital cardiac arrest, unwitnessed (per event)",
      0.955, "per_event",
      ("cardiac", "ohca"),
      "4.5% survival if the arrest is unwitnessed."),

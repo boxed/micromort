@@ -27,7 +27,7 @@ ROWS = [
      "Highest case-fatality (18-30%) among foodborne pathogens; ~1,600 cases/yr."),
     ("vibrio",            "Vibrio (foodborne, US)",                         50, ("food", "pathogen"),
      "Mostly V. vulnificus from raw shellfish (Gulf, summer)."),
-    ("stec",              "Shiga-toxin E. coli (STEC, US)",                 30, ("food", "pathogen"),
+    ("stec",              "Shiga-toxin E. coli (US)",                 30, ("food", "pathogen"),
      "Includes E. coli O157:H7 plus other Shiga-toxin strains."),
     ("norovirus",         "Norovirus foodborne (US)",                      570, ("food", "pathogen"),
      "Most common foodborne illness overall; rarely lethal but high case load."),

@@ -55,7 +55,7 @@ ROWS = [
      ("air-quality", "wildfire"),
      "≈24,100 US deaths/yr attributable to wildfire PM2.5."),
     ("nhtsa_dui", "dui-fatal-us-mile",
-     "Alcohol-impaired driving (per VMT, US, 2023)",
+     "Alcohol-impaired driving (per vehicle-mile, US, 2023)",
      0.0038, "per_mile",
      ("driving", "alcohol"),
      "0.38 fatalities per 100 million VMT in alcohol-impaired crashes."),

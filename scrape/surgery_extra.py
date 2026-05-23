@@ -42,7 +42,7 @@ SOURCES = {
 # (source_key, slug, name, deaths, per_n, year, tags, note)
 ROWS = [
     ("sts_cabg",
-     "cabg-isolated", "Coronary artery bypass graft (isolated CABG)",
+     "cabg-isolated", "Coronary artery bypass graft (isolated)",
      2.5, 100, 2021,
      ("cardiac", "surgery"),
      "STS isolated CABG 30-day op mortality, 2021."),

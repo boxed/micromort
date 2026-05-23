@@ -106,10 +106,10 @@ WIKI_ENTRIES: list[Entry] = [
           "violence", 48, "per_year", region="US", tags=("homicide",)),
 
     # --- Activities ------------------------------------------------------
-    Entry("scuba-uk-bsac", "Scuba diving (UK, BSAC members)",
+    Entry("scuba-uk-bsac", "Scuba diving (UK, British Sub-Aqua Club members)",
           "activity", 5, "per_event", "Recreational dive",
           region="GB", tags=("water", "extreme-sports")),
-    Entry("scuba-uk-nonbsac", "Scuba diving (UK, non-BSAC)",
+    Entry("scuba-uk-nonbsac", "Scuba diving (UK, non–club members)",
           "activity", 10, "per_event", "Recreational dive",
           region="GB", tags=("water", "extreme-sports")),
     Entry("paragliding-turkey", "Paragliding (Turkey)",

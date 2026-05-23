@@ -35,7 +35,7 @@ SOURCES = {
 ROWS = [
     # source, slug, name, deaths, per_n, exposure, tags, note
     ("ivf_stillbirth", "ivf-stillbirth",
-     "Stillbirth following IVF/ICSI (per pregnancy)",
+     "Stillbirth after IVF/intracytoplasmic sperm injection (per pregnancy)",
      16.2, 1_000, "per_event",
      ("pregnancy", "ivf"),
      "16.2 stillbirths per 1,000 IVF/ICSI pregnancies."),
