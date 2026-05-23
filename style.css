@@ -107,8 +107,9 @@ html, body {
 
 @media (max-width: 800px) {
   .app {
-    padding: 0.75rem 0.75rem 3rem;
+    padding: 0.75rem 0 3rem;
   }
+  .topbar, .footer { padding: 0 0.75rem; }
 }
 
 .topbar h1 {
@@ -216,7 +217,13 @@ html, body {
 }
 
 @media (max-width: 800px) {
-  .toolbar { padding: 0.5rem 0.6rem; gap: 0.45rem; }
+  .toolbar {
+    padding: 0.5rem 0.6rem;
+    gap: 0.45rem;
+    border-left: 0;
+    border-right: 0;
+    border-radius: 0;
+  }
   .toolbar-row { gap: 0.45rem 0.6rem; }
   .toolbar-row-mid .clear { margin-left: auto; }
   .toolbar-row-filters { padding-top: 0.45rem; }
@@ -339,7 +346,10 @@ button.clear:hover { background: var(--border); }
      touch-action lets vertical page scrolling pass through when the user's
      finger happens to land on the chart. */
   .chart-wrap {
-    padding: 0.5rem 0.25rem;
+    padding: 0.5rem 0;
+    border-left: 0;
+    border-right: 0;
+    border-radius: 0;
   }
   .axis-label, .axis-title, .row-label {
     font-size: 12px;
@@ -436,6 +446,9 @@ button.clear:hover { background: var(--border); }
     height: auto;
     min-height: 8rem;
     padding: 0.85rem 0.95rem;
+    border-left: 0;
+    border-right: 0;
+    border-radius: 0;
   }
   .detail h2 { font-size: 1rem; }
   .detail .headline .big { font-size: 1.3rem; }
