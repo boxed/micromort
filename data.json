@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "count": 640,
+  "count": 680,
   "risks": [
     {
       "slug": "wiki:train-mile",
@@ -5630,6 +5630,33 @@
       ]
     },
     {
+      "slug": "who-suicide:egypt-2022",
+      "name": "Suicide — Egypt (2022)",
+      "description": null,
+      "category": "suicide",
+      "group": "Violence & Conflict",
+      "micromorts": 25.0,
+      "exposure": "per_year",
+      "exposureDetail": "Population-average suicide rate per 100k per year",
+      "population": null,
+      "region": "Egypt",
+      "year": 2022,
+      "originalValue": "2.5/100,000/year",
+      "originalUnit": "suicides per 100k per year",
+      "confidence": "high",
+      "notes": null,
+      "source": {
+        "name": "WHO Global Health Estimates — Suicide mortality by country",
+        "url": "https://www.who.int/data/gho/data/themes/mental-health/suicide-rates",
+        "publisher": "World Health Organization"
+      },
+      "tags": [
+        "country",
+        "suicide",
+        "violence"
+      ]
+    },
+    {
       "slug": "surg:liposuction-low",
       "name": "Liposuction (low-end estimate)",
       "description": null,
@@ -6053,6 +6080,60 @@
       ]
     },
     {
+      "slug": "who-suicide:philippines-2022",
+      "name": "Suicide — Philippines (2022)",
+      "description": null,
+      "category": "suicide",
+      "group": "Violence & Conflict",
+      "micromorts": 37.0,
+      "exposure": "per_year",
+      "exposureDetail": "Population-average suicide rate per 100k per year",
+      "population": null,
+      "region": "Philippines",
+      "year": 2022,
+      "originalValue": "3.7/100,000/year",
+      "originalUnit": "suicides per 100k per year",
+      "confidence": "high",
+      "notes": null,
+      "source": {
+        "name": "WHO Global Health Estimates — Suicide mortality by country",
+        "url": "https://www.who.int/data/gho/data/themes/mental-health/suicide-rates",
+        "publisher": "World Health Organization"
+      },
+      "tags": [
+        "country",
+        "suicide",
+        "violence"
+      ]
+    },
+    {
+      "slug": "who-suicide:saudi-arabia-2022",
+      "name": "Suicide — Saudi Arabia (2022)",
+      "description": null,
+      "category": "suicide",
+      "group": "Violence & Conflict",
+      "micromorts": 37.0,
+      "exposure": "per_year",
+      "exposureDetail": "Population-average suicide rate per 100k per year",
+      "population": null,
+      "region": "Saudi Arabia",
+      "year": 2022,
+      "originalValue": "3.7/100,000/year",
+      "originalUnit": "suicides per 100k per year",
+      "confidence": "high",
+      "notes": null,
+      "source": {
+        "name": "WHO Global Health Estimates — Suicide mortality by country",
+        "url": "https://www.who.int/data/gho/data/themes/mental-health/suicide-rates",
+        "publisher": "World Health Organization"
+      },
+      "tags": [
+        "country",
+        "suicide",
+        "violence"
+      ]
+    },
+    {
       "slug": "road-global:germany-2022",
       "name": "Road traffic death — Germany (2022)",
       "description": null,
@@ -6182,6 +6263,33 @@
         "animal",
         "ocean",
         "surfing"
+      ]
+    },
+    {
+      "slug": "who-suicide:iran-2022",
+      "name": "Suicide — Iran (2022)",
+      "description": null,
+      "category": "suicide",
+      "group": "Violence & Conflict",
+      "micromorts": 41.0,
+      "exposure": "per_year",
+      "exposureDetail": "Population-average suicide rate per 100k per year",
+      "population": null,
+      "region": "Iran",
+      "year": 2022,
+      "originalValue": "4.1/100,000/year",
+      "originalUnit": "suicides per 100k per year",
+      "confidence": "high",
+      "notes": null,
+      "source": {
+        "name": "WHO Global Health Estimates — Suicide mortality by country",
+        "url": "https://www.who.int/data/gho/data/themes/mental-health/suicide-rates",
+        "publisher": "World Health Organization"
+      },
+      "tags": [
+        "country",
+        "suicide",
+        "violence"
       ]
     },
     {
@@ -6344,6 +6452,33 @@
       ]
     },
     {
+      "slug": "who-suicide:greece-2022",
+      "name": "Suicide — Greece (2022)",
+      "description": null,
+      "category": "suicide",
+      "group": "Violence & Conflict",
+      "micromorts": 49.0,
+      "exposure": "per_year",
+      "exposureDetail": "Population-average suicide rate per 100k per year",
+      "population": null,
+      "region": "Greece",
+      "year": 2022,
+      "originalValue": "4.9/100,000/year",
+      "originalUnit": "suicides per 100k per year",
+      "confidence": "high",
+      "notes": null,
+      "source": {
+        "name": "WHO Global Health Estimates — Suicide mortality by country",
+        "url": "https://www.who.int/data/gho/data/themes/mental-health/suicide-rates",
+        "publisher": "World Health Organization"
+      },
+      "tags": [
+        "country",
+        "suicide",
+        "violence"
+      ]
+    },
+    {
       "slug": "sport:bull-riding-year",
       "name": "Bull riding (per professional, per year)",
       "description": null,
@@ -6437,6 +6572,33 @@
       "region": "Mexico",
       "year": 2022,
       "originalValue": "5.4/100,000/year",
+      "originalUnit": "suicides per 100k per year",
+      "confidence": "high",
+      "notes": null,
+      "source": {
+        "name": "WHO Global Health Estimates — Suicide mortality by country",
+        "url": "https://www.who.int/data/gho/data/themes/mental-health/suicide-rates",
+        "publisher": "World Health Organization"
+      },
+      "tags": [
+        "country",
+        "suicide",
+        "violence"
+      ]
+    },
+    {
+      "slug": "who-suicide:israel-2022",
+      "name": "Suicide — Israel (2022)",
+      "description": null,
+      "category": "suicide",
+      "group": "Violence & Conflict",
+      "micromorts": 56.0,
+      "exposure": "per_year",
+      "exposureDetail": "Population-average suicide rate per 100k per year",
+      "population": null,
+      "region": "Israel",
+      "year": 2022,
+      "originalValue": "5.6/100,000/year",
       "originalUnit": "suicides per 100k per year",
       "confidence": "high",
       "notes": null,
@@ -6689,6 +6851,33 @@
       ]
     },
     {
+      "slug": "who-suicide:spain-2022",
+      "name": "Suicide — Spain (2022)",
+      "description": null,
+      "category": "suicide",
+      "group": "Violence & Conflict",
+      "micromorts": 63.0,
+      "exposure": "per_year",
+      "exposureDetail": "Population-average suicide rate per 100k per year",
+      "population": null,
+      "region": "Spain",
+      "year": 2022,
+      "originalValue": "6.3/100,000/year",
+      "originalUnit": "suicides per 100k per year",
+      "confidence": "high",
+      "notes": null,
+      "source": {
+        "name": "WHO Global Health Estimates — Suicide mortality by country",
+        "url": "https://www.who.int/data/gho/data/themes/mental-health/suicide-rates",
+        "publisher": "World Health Organization"
+      },
+      "tags": [
+        "country",
+        "suicide",
+        "violence"
+      ]
+    },
+    {
       "slug": "climb:rock-climbing-aus-participant",
       "name": "Rock climbing (Victoria, Australia, active participant per year)",
       "description": null,
@@ -6712,6 +6901,33 @@
       "tags": [
         "climbing",
         "outdoor"
+      ]
+    },
+    {
+      "slug": "who-suicide:china-2022",
+      "name": "Suicide — China (2022)",
+      "description": null,
+      "category": "suicide",
+      "group": "Violence & Conflict",
+      "micromorts": 67.0,
+      "exposure": "per_year",
+      "exposureDetail": "Population-average suicide rate per 100k per year",
+      "population": null,
+      "region": "China",
+      "year": 2022,
+      "originalValue": "6.7/100,000/year",
+      "originalUnit": "suicides per 100k per year",
+      "confidence": "high",
+      "notes": null,
+      "source": {
+        "name": "WHO Global Health Estimates — Suicide mortality by country",
+        "url": "https://www.who.int/data/gho/data/themes/mental-health/suicide-rates",
+        "publisher": "World Health Organization"
+      },
+      "tags": [
+        "country",
+        "suicide",
+        "violence"
       ]
     },
     {
@@ -6793,6 +7009,33 @@
       ]
     },
     {
+      "slug": "who-suicide:portugal-2022",
+      "name": "Suicide — Portugal (2022)",
+      "description": null,
+      "category": "suicide",
+      "group": "Violence & Conflict",
+      "micromorts": 72.0,
+      "exposure": "per_year",
+      "exposureDetail": "Population-average suicide rate per 100k per year",
+      "population": null,
+      "region": "Portugal",
+      "year": 2022,
+      "originalValue": "7.2/100,000/year",
+      "originalUnit": "suicides per 100k per year",
+      "confidence": "high",
+      "notes": null,
+      "source": {
+        "name": "WHO Global Health Estimates — Suicide mortality by country",
+        "url": "https://www.who.int/data/gho/data/themes/mental-health/suicide-rates",
+        "publisher": "World Health Organization"
+      },
+      "tags": [
+        "country",
+        "suicide",
+        "violence"
+      ]
+    },
+    {
       "slug": "wiki:paragliding-turkey",
       "name": "Paragliding (Turkey)",
       "description": null,
@@ -6842,6 +7085,33 @@
       "tags": [
         "medical",
         "screening"
+      ]
+    },
+    {
+      "slug": "who-suicide:brazil-2022",
+      "name": "Suicide — Brazil (2022)",
+      "description": null,
+      "category": "suicide",
+      "group": "Violence & Conflict",
+      "micromorts": 74.0,
+      "exposure": "per_year",
+      "exposureDetail": "Population-average suicide rate per 100k per year",
+      "population": null,
+      "region": "Brazil",
+      "year": 2022,
+      "originalValue": "7.4/100,000/year",
+      "originalUnit": "suicides per 100k per year",
+      "confidence": "high",
+      "notes": null,
+      "source": {
+        "name": "WHO Global Health Estimates — Suicide mortality by country",
+        "url": "https://www.who.int/data/gho/data/themes/mental-health/suicide-rates",
+        "publisher": "World Health Organization"
+      },
+      "tags": [
+        "country",
+        "suicide",
+        "violence"
       ]
     },
     {
@@ -7083,6 +7353,60 @@
       ]
     },
     {
+      "slug": "who-suicide:ireland-2022",
+      "name": "Suicide — Ireland (2022)",
+      "description": null,
+      "category": "suicide",
+      "group": "Violence & Conflict",
+      "micromorts": 89.0,
+      "exposure": "per_year",
+      "exposureDetail": "Population-average suicide rate per 100k per year",
+      "population": null,
+      "region": "Ireland",
+      "year": 2022,
+      "originalValue": "8.9/100,000/year",
+      "originalUnit": "suicides per 100k per year",
+      "confidence": "high",
+      "notes": null,
+      "source": {
+        "name": "WHO Global Health Estimates — Suicide mortality by country",
+        "url": "https://www.who.int/data/gho/data/themes/mental-health/suicide-rates",
+        "publisher": "World Health Organization"
+      },
+      "tags": [
+        "country",
+        "suicide",
+        "violence"
+      ]
+    },
+    {
+      "slug": "who-suicide:argentina-2022",
+      "name": "Suicide — Argentina (2022)",
+      "description": null,
+      "category": "suicide",
+      "group": "Violence & Conflict",
+      "micromorts": 90.0,
+      "exposure": "per_year",
+      "exposureDetail": "Population-average suicide rate per 100k per year",
+      "population": null,
+      "region": "Argentina",
+      "year": 2022,
+      "originalValue": "9.0/100,000/year",
+      "originalUnit": "suicides per 100k per year",
+      "confidence": "high",
+      "notes": null,
+      "source": {
+        "name": "WHO Global Health Estimates — Suicide mortality by country",
+        "url": "https://www.who.int/data/gho/data/themes/mental-health/suicide-rates",
+        "publisher": "World Health Organization"
+      },
+      "tags": [
+        "country",
+        "suicide",
+        "violence"
+      ]
+    },
+    {
       "slug": "who-suicide:world-2022",
       "name": "Suicide — World (average) (2022)",
       "description": null,
@@ -7134,6 +7458,60 @@
         "animal",
         "insects",
         "vector"
+      ]
+    },
+    {
+      "slug": "who-suicide:denmark-2022",
+      "name": "Suicide — Denmark (2022)",
+      "description": null,
+      "category": "suicide",
+      "group": "Violence & Conflict",
+      "micromorts": 94.0,
+      "exposure": "per_year",
+      "exposureDetail": "Population-average suicide rate per 100k per year",
+      "population": null,
+      "region": "Denmark",
+      "year": 2022,
+      "originalValue": "9.4/100,000/year",
+      "originalUnit": "suicides per 100k per year",
+      "confidence": "high",
+      "notes": null,
+      "source": {
+        "name": "WHO Global Health Estimates — Suicide mortality by country",
+        "url": "https://www.who.int/data/gho/data/themes/mental-health/suicide-rates",
+        "publisher": "World Health Organization"
+      },
+      "tags": [
+        "country",
+        "suicide",
+        "violence"
+      ]
+    },
+    {
+      "slug": "who-suicide:switzerland-2022",
+      "name": "Suicide — Switzerland (2022)",
+      "description": null,
+      "category": "suicide",
+      "group": "Violence & Conflict",
+      "micromorts": 95.0,
+      "exposure": "per_year",
+      "exposureDetail": "Population-average suicide rate per 100k per year",
+      "population": null,
+      "region": "Switzerland",
+      "year": 2022,
+      "originalValue": "9.5/100,000/year",
+      "originalUnit": "suicides per 100k per year",
+      "confidence": "high",
+      "notes": null,
+      "source": {
+        "name": "WHO Global Health Estimates — Suicide mortality by country",
+        "url": "https://www.who.int/data/gho/data/themes/mental-health/suicide-rates",
+        "publisher": "World Health Organization"
+      },
+      "tags": [
+        "country",
+        "suicide",
+        "violence"
       ]
     },
     {
@@ -7293,6 +7671,222 @@
       ]
     },
     {
+      "slug": "who-suicide:norway-2022",
+      "name": "Suicide — Norway (2022)",
+      "description": null,
+      "category": "suicide",
+      "group": "Violence & Conflict",
+      "micromorts": 101.0,
+      "exposure": "per_year",
+      "exposureDetail": "Population-average suicide rate per 100k per year",
+      "population": null,
+      "region": "Norway",
+      "year": 2022,
+      "originalValue": "10.1/100,000/year",
+      "originalUnit": "suicides per 100k per year",
+      "confidence": "high",
+      "notes": null,
+      "source": {
+        "name": "WHO Global Health Estimates — Suicide mortality by country",
+        "url": "https://www.who.int/data/gho/data/themes/mental-health/suicide-rates",
+        "publisher": "World Health Organization"
+      },
+      "tags": [
+        "country",
+        "suicide",
+        "violence"
+      ]
+    },
+    {
+      "slug": "who-suicide:canada-2022",
+      "name": "Suicide — Canada (2022)",
+      "description": null,
+      "category": "suicide",
+      "group": "Violence & Conflict",
+      "micromorts": 103.0,
+      "exposure": "per_year",
+      "exposureDetail": "Population-average suicide rate per 100k per year",
+      "population": null,
+      "region": "Canada",
+      "year": 2022,
+      "originalValue": "10.3/100,000/year",
+      "originalUnit": "suicides per 100k per year",
+      "confidence": "high",
+      "notes": null,
+      "source": {
+        "name": "WHO Global Health Estimates — Suicide mortality by country",
+        "url": "https://www.who.int/data/gho/data/themes/mental-health/suicide-rates",
+        "publisher": "World Health Organization"
+      },
+      "tags": [
+        "country",
+        "suicide",
+        "violence"
+      ]
+    },
+    {
+      "slug": "who-suicide:czechia-2022",
+      "name": "Suicide — Czechia (2022)",
+      "description": null,
+      "category": "suicide",
+      "group": "Violence & Conflict",
+      "micromorts": 104.0,
+      "exposure": "per_year",
+      "exposureDetail": "Population-average suicide rate per 100k per year",
+      "population": null,
+      "region": "Czechia",
+      "year": 2022,
+      "originalValue": "10.4/100,000/year",
+      "originalUnit": "suicides per 100k per year",
+      "confidence": "high",
+      "notes": null,
+      "source": {
+        "name": "WHO Global Health Estimates — Suicide mortality by country",
+        "url": "https://www.who.int/data/gho/data/themes/mental-health/suicide-rates",
+        "publisher": "World Health Organization"
+      },
+      "tags": [
+        "country",
+        "suicide",
+        "violence"
+      ]
+    },
+    {
+      "slug": "who-suicide:netherlands-2022",
+      "name": "Suicide — Netherlands (2022)",
+      "description": null,
+      "category": "suicide",
+      "group": "Violence & Conflict",
+      "micromorts": 106.0,
+      "exposure": "per_year",
+      "exposureDetail": "Population-average suicide rate per 100k per year",
+      "population": null,
+      "region": "Netherlands",
+      "year": 2022,
+      "originalValue": "10.6/100,000/year",
+      "originalUnit": "suicides per 100k per year",
+      "confidence": "high",
+      "notes": null,
+      "source": {
+        "name": "WHO Global Health Estimates — Suicide mortality by country",
+        "url": "https://www.who.int/data/gho/data/themes/mental-health/suicide-rates",
+        "publisher": "World Health Organization"
+      },
+      "tags": [
+        "country",
+        "suicide",
+        "violence"
+      ]
+    },
+    {
+      "slug": "who-suicide:iceland-2022",
+      "name": "Suicide — Iceland (2022)",
+      "description": null,
+      "category": "suicide",
+      "group": "Violence & Conflict",
+      "micromorts": 109.0,
+      "exposure": "per_year",
+      "exposureDetail": "Population-average suicide rate per 100k per year",
+      "population": null,
+      "region": "Iceland",
+      "year": 2022,
+      "originalValue": "10.9/100,000/year",
+      "originalUnit": "suicides per 100k per year",
+      "confidence": "high",
+      "notes": null,
+      "source": {
+        "name": "WHO Global Health Estimates — Suicide mortality by country",
+        "url": "https://www.who.int/data/gho/data/themes/mental-health/suicide-rates",
+        "publisher": "World Health Organization"
+      },
+      "tags": [
+        "country",
+        "suicide",
+        "violence"
+      ]
+    },
+    {
+      "slug": "who-suicide:australia-2022",
+      "name": "Suicide — Australia (2022)",
+      "description": null,
+      "category": "suicide",
+      "group": "Violence & Conflict",
+      "micromorts": 113.0,
+      "exposure": "per_year",
+      "exposureDetail": "Population-average suicide rate per 100k per year",
+      "population": null,
+      "region": "Australia",
+      "year": 2022,
+      "originalValue": "11.3/100,000/year",
+      "originalUnit": "suicides per 100k per year",
+      "confidence": "high",
+      "notes": null,
+      "source": {
+        "name": "WHO Global Health Estimates — Suicide mortality by country",
+        "url": "https://www.who.int/data/gho/data/themes/mental-health/suicide-rates",
+        "publisher": "World Health Organization"
+      },
+      "tags": [
+        "country",
+        "suicide",
+        "violence"
+      ]
+    },
+    {
+      "slug": "who-suicide:poland-2022",
+      "name": "Suicide — Poland (2022)",
+      "description": null,
+      "category": "suicide",
+      "group": "Violence & Conflict",
+      "micromorts": 113.0,
+      "exposure": "per_year",
+      "exposureDetail": "Population-average suicide rate per 100k per year",
+      "population": null,
+      "region": "Poland",
+      "year": 2022,
+      "originalValue": "11.3/100,000/year",
+      "originalUnit": "suicides per 100k per year",
+      "confidence": "high",
+      "notes": null,
+      "source": {
+        "name": "WHO Global Health Estimates — Suicide mortality by country",
+        "url": "https://www.who.int/data/gho/data/themes/mental-health/suicide-rates",
+        "publisher": "World Health Organization"
+      },
+      "tags": [
+        "country",
+        "suicide",
+        "violence"
+      ]
+    },
+    {
+      "slug": "who-suicide:austria-2022",
+      "name": "Suicide — Austria (2022)",
+      "description": null,
+      "category": "suicide",
+      "group": "Violence & Conflict",
+      "micromorts": 114.0,
+      "exposure": "per_year",
+      "exposureDetail": "Population-average suicide rate per 100k per year",
+      "population": null,
+      "region": "Austria",
+      "year": 2022,
+      "originalValue": "11.4/100,000/year",
+      "originalUnit": "suicides per 100k per year",
+      "confidence": "high",
+      "notes": null,
+      "source": {
+        "name": "WHO Global Health Estimates — Suicide mortality by country",
+        "url": "https://www.who.int/data/gho/data/themes/mental-health/suicide-rates",
+        "publisher": "World Health Organization"
+      },
+      "tags": [
+        "country",
+        "suicide",
+        "violence"
+      ]
+    },
+    {
       "slug": "heat:eu32-2024",
       "name": "Heat (Europe, 32-country average, summer 2024)",
       "description": null,
@@ -7317,6 +7911,33 @@
         "europe",
         "heat",
         "weather"
+      ]
+    },
+    {
+      "slug": "who-suicide:new-zealand-2022",
+      "name": "Suicide — New Zealand (2022)",
+      "description": null,
+      "category": "suicide",
+      "group": "Violence & Conflict",
+      "micromorts": 116.0,
+      "exposure": "per_year",
+      "exposureDetail": "Population-average suicide rate per 100k per year",
+      "population": null,
+      "region": "New Zealand",
+      "year": 2022,
+      "originalValue": "11.6/100,000/year",
+      "originalUnit": "suicides per 100k per year",
+      "confidence": "high",
+      "notes": null,
+      "source": {
+        "name": "WHO Global Health Estimates — Suicide mortality by country",
+        "url": "https://www.who.int/data/gho/data/themes/mental-health/suicide-rates",
+        "publisher": "World Health Organization"
+      },
+      "tags": [
+        "country",
+        "suicide",
+        "violence"
       ]
     },
     {
@@ -7529,6 +8150,87 @@
       ]
     },
     {
+      "slug": "who-suicide:france-2022",
+      "name": "Suicide — France (2022)",
+      "description": null,
+      "category": "suicide",
+      "group": "Violence & Conflict",
+      "micromorts": 123.0,
+      "exposure": "per_year",
+      "exposureDetail": "Population-average suicide rate per 100k per year",
+      "population": null,
+      "region": "France",
+      "year": 2022,
+      "originalValue": "12.3/100,000/year",
+      "originalUnit": "suicides per 100k per year",
+      "confidence": "high",
+      "notes": null,
+      "source": {
+        "name": "WHO Global Health Estimates — Suicide mortality by country",
+        "url": "https://www.who.int/data/gho/data/themes/mental-health/suicide-rates",
+        "publisher": "World Health Organization"
+      },
+      "tags": [
+        "country",
+        "suicide",
+        "violence"
+      ]
+    },
+    {
+      "slug": "who-suicide:sweden-2022",
+      "name": "Suicide — Sweden (2022)",
+      "description": null,
+      "category": "suicide",
+      "group": "Violence & Conflict",
+      "micromorts": 124.0,
+      "exposure": "per_year",
+      "exposureDetail": "Population-average suicide rate per 100k per year",
+      "population": null,
+      "region": "Sweden",
+      "year": 2022,
+      "originalValue": "12.4/100,000/year",
+      "originalUnit": "suicides per 100k per year",
+      "confidence": "high",
+      "notes": null,
+      "source": {
+        "name": "WHO Global Health Estimates — Suicide mortality by country",
+        "url": "https://www.who.int/data/gho/data/themes/mental-health/suicide-rates",
+        "publisher": "World Health Organization"
+      },
+      "tags": [
+        "country",
+        "suicide",
+        "violence"
+      ]
+    },
+    {
+      "slug": "who-suicide:india-2022",
+      "name": "Suicide — India (2022)",
+      "description": null,
+      "category": "suicide",
+      "group": "Violence & Conflict",
+      "micromorts": 129.0,
+      "exposure": "per_year",
+      "exposureDetail": "Population-average suicide rate per 100k per year",
+      "population": null,
+      "region": "India",
+      "year": 2022,
+      "originalValue": "12.9/100,000/year",
+      "originalUnit": "suicides per 100k per year",
+      "confidence": "high",
+      "notes": null,
+      "source": {
+        "name": "WHO Global Health Estimates — Suicide mortality by country",
+        "url": "https://www.who.int/data/gho/data/themes/mental-health/suicide-rates",
+        "publisher": "World Health Organization"
+      },
+      "tags": [
+        "country",
+        "suicide",
+        "violence"
+      ]
+    },
+    {
       "slug": "road-global:us-2022",
       "name": "Road traffic death — United States (2022)",
       "description": null,
@@ -7631,6 +8333,60 @@
       ]
     },
     {
+      "slug": "who-suicide:croatia-2022",
+      "name": "Suicide — Croatia (2022)",
+      "description": null,
+      "category": "suicide",
+      "group": "Violence & Conflict",
+      "micromorts": 133.0,
+      "exposure": "per_year",
+      "exposureDetail": "Population-average suicide rate per 100k per year",
+      "population": null,
+      "region": "Croatia",
+      "year": 2022,
+      "originalValue": "13.3/100,000/year",
+      "originalUnit": "suicides per 100k per year",
+      "confidence": "high",
+      "notes": null,
+      "source": {
+        "name": "WHO Global Health Estimates — Suicide mortality by country",
+        "url": "https://www.who.int/data/gho/data/themes/mental-health/suicide-rates",
+        "publisher": "World Health Organization"
+      },
+      "tags": [
+        "country",
+        "suicide",
+        "violence"
+      ]
+    },
+    {
+      "slug": "who-suicide:finland-2022",
+      "name": "Suicide — Finland (2022)",
+      "description": null,
+      "category": "suicide",
+      "group": "Violence & Conflict",
+      "micromorts": 134.0,
+      "exposure": "per_year",
+      "exposureDetail": "Population-average suicide rate per 100k per year",
+      "population": null,
+      "region": "Finland",
+      "year": 2022,
+      "originalValue": "13.4/100,000/year",
+      "originalUnit": "suicides per 100k per year",
+      "confidence": "high",
+      "notes": null,
+      "source": {
+        "name": "WHO Global Health Estimates — Suicide mortality by country",
+        "url": "https://www.who.int/data/gho/data/themes/mental-health/suicide-rates",
+        "publisher": "World Health Organization"
+      },
+      "tags": [
+        "country",
+        "suicide",
+        "violence"
+      ]
+    },
+    {
       "slug": "heat:spain-2024",
       "name": "Heat (Spain, summer 2024)",
       "description": null,
@@ -7655,6 +8411,33 @@
         "europe",
         "heat",
         "weather"
+      ]
+    },
+    {
+      "slug": "who-suicide:belgium-2022",
+      "name": "Suicide — Belgium (2022)",
+      "description": null,
+      "category": "suicide",
+      "group": "Violence & Conflict",
+      "micromorts": 139.0,
+      "exposure": "per_year",
+      "exposureDetail": "Population-average suicide rate per 100k per year",
+      "population": null,
+      "region": "Belgium",
+      "year": 2022,
+      "originalValue": "13.9/100,000/year",
+      "originalUnit": "suicides per 100k per year",
+      "confidence": "high",
+      "notes": null,
+      "source": {
+        "name": "WHO Global Health Estimates — Suicide mortality by country",
+        "url": "https://www.who.int/data/gho/data/themes/mental-health/suicide-rates",
+        "publisher": "World Health Organization"
+      },
+      "tags": [
+        "country",
+        "suicide",
+        "violence"
       ]
     },
     {
@@ -7786,6 +8569,33 @@
       },
       "tags": [
         "firearms"
+      ]
+    },
+    {
+      "slug": "who-suicide:estonia-2022",
+      "name": "Suicide — Estonia (2022)",
+      "description": null,
+      "category": "suicide",
+      "group": "Violence & Conflict",
+      "micromorts": 144.0,
+      "exposure": "per_year",
+      "exposureDetail": "Population-average suicide rate per 100k per year",
+      "population": null,
+      "region": "Estonia",
+      "year": 2022,
+      "originalValue": "14.4/100,000/year",
+      "originalUnit": "suicides per 100k per year",
+      "confidence": "high",
+      "notes": null,
+      "source": {
+        "name": "WHO Global Health Estimates — Suicide mortality by country",
+        "url": "https://www.who.int/data/gho/data/themes/mental-health/suicide-rates",
+        "publisher": "World Health Organization"
+      },
+      "tags": [
+        "country",
+        "suicide",
+        "violence"
       ]
     },
     {
@@ -8108,6 +8918,33 @@
       ]
     },
     {
+      "slug": "who-suicide:hungary-2022",
+      "name": "Suicide — Hungary (2022)",
+      "description": null,
+      "category": "suicide",
+      "group": "Violence & Conflict",
+      "micromorts": 170.0,
+      "exposure": "per_year",
+      "exposureDetail": "Population-average suicide rate per 100k per year",
+      "population": null,
+      "region": "Hungary",
+      "year": 2022,
+      "originalValue": "17.0/100,000/year",
+      "originalUnit": "suicides per 100k per year",
+      "confidence": "high",
+      "notes": null,
+      "source": {
+        "name": "WHO Global Health Estimates — Suicide mortality by country",
+        "url": "https://www.who.int/data/gho/data/themes/mental-health/suicide-rates",
+        "publisher": "World Health Organization"
+      },
+      "tags": [
+        "country",
+        "suicide",
+        "violence"
+      ]
+    },
+    {
       "slug": "resp:police-suicide",
       "name": "Police officer suicide (US, per full-time-equivalent year)",
       "description": null,
@@ -8135,6 +8972,33 @@
       ]
     },
     {
+      "slug": "who-suicide:latvia-2022",
+      "name": "Suicide — Latvia (2022)",
+      "description": null,
+      "category": "suicide",
+      "group": "Violence & Conflict",
+      "micromorts": 173.0,
+      "exposure": "per_year",
+      "exposureDetail": "Population-average suicide rate per 100k per year",
+      "population": null,
+      "region": "Latvia",
+      "year": 2022,
+      "originalValue": "17.3/100,000/year",
+      "originalUnit": "suicides per 100k per year",
+      "confidence": "high",
+      "notes": null,
+      "source": {
+        "name": "WHO Global Health Estimates — Suicide mortality by country",
+        "url": "https://www.who.int/data/gho/data/themes/mental-health/suicide-rates",
+        "publisher": "World Health Organization"
+      },
+      "tags": [
+        "country",
+        "suicide",
+        "violence"
+      ]
+    },
+    {
       "slug": "road-global:china-2022",
       "name": "Road traffic death — China (2022)",
       "description": null,
@@ -8158,6 +9022,33 @@
       "tags": [
         "country",
         "road"
+      ]
+    },
+    {
+      "slug": "who-suicide:zimbabwe-2022",
+      "name": "Suicide — Zimbabwe (2022)",
+      "description": null,
+      "category": "suicide",
+      "group": "Violence & Conflict",
+      "micromorts": 176.0,
+      "exposure": "per_year",
+      "exposureDetail": "Population-average suicide rate per 100k per year",
+      "population": null,
+      "region": "Zimbabwe",
+      "year": 2022,
+      "originalValue": "17.6/100,000/year",
+      "originalUnit": "suicides per 100k per year",
+      "confidence": "high",
+      "notes": null,
+      "source": {
+        "name": "WHO Global Health Estimates — Suicide mortality by country",
+        "url": "https://www.who.int/data/gho/data/themes/mental-health/suicide-rates",
+        "publisher": "World Health Organization"
+      },
+      "tags": [
+        "country",
+        "suicide",
+        "violence"
       ]
     },
     {
@@ -8213,6 +9104,33 @@
         "europe",
         "heat",
         "weather"
+      ]
+    },
+    {
+      "slug": "who-suicide:ukraine-2022",
+      "name": "Suicide — Ukraine (2022)",
+      "description": null,
+      "category": "suicide",
+      "group": "Violence & Conflict",
+      "micromorts": 197.0,
+      "exposure": "per_year",
+      "exposureDetail": "Population-average suicide rate per 100k per year",
+      "population": null,
+      "region": "Ukraine",
+      "year": 2022,
+      "originalValue": "19.7/100,000/year",
+      "originalUnit": "suicides per 100k per year",
+      "confidence": "high",
+      "notes": null,
+      "source": {
+        "name": "WHO Global Health Estimates — Suicide mortality by country",
+        "url": "https://www.who.int/data/gho/data/themes/mental-health/suicide-rates",
+        "publisher": "World Health Organization"
+      },
+      "tags": [
+        "country",
+        "suicide",
+        "violence"
       ]
     },
     {
@@ -8290,6 +9208,60 @@
       "tags": [
         "cosmetic",
         "surgery"
+      ]
+    },
+    {
+      "slug": "who-suicide:belarus-2022",
+      "name": "Suicide — Belarus (2022)",
+      "description": null,
+      "category": "suicide",
+      "group": "Violence & Conflict",
+      "micromorts": 210.0,
+      "exposure": "per_year",
+      "exposureDetail": "Population-average suicide rate per 100k per year",
+      "population": null,
+      "region": "Belarus",
+      "year": 2022,
+      "originalValue": "21.0/100,000/year",
+      "originalUnit": "suicides per 100k per year",
+      "confidence": "high",
+      "notes": null,
+      "source": {
+        "name": "WHO Global Health Estimates — Suicide mortality by country",
+        "url": "https://www.who.int/data/gho/data/themes/mental-health/suicide-rates",
+        "publisher": "World Health Organization"
+      },
+      "tags": [
+        "country",
+        "suicide",
+        "violence"
+      ]
+    },
+    {
+      "slug": "who-suicide:eswatini-2022",
+      "name": "Suicide — Eswatini (2022)",
+      "description": null,
+      "category": "suicide",
+      "group": "Violence & Conflict",
+      "micromorts": 212.0,
+      "exposure": "per_year",
+      "exposureDetail": "Population-average suicide rate per 100k per year",
+      "population": null,
+      "region": "Eswatini",
+      "year": 2022,
+      "originalValue": "21.2/100,000/year",
+      "originalUnit": "suicides per 100k per year",
+      "confidence": "high",
+      "notes": null,
+      "source": {
+        "name": "WHO Global Health Estimates — Suicide mortality by country",
+        "url": "https://www.who.int/data/gho/data/themes/mental-health/suicide-rates",
+        "publisher": "World Health Organization"
+      },
+      "tags": [
+        "country",
+        "suicide",
+        "violence"
       ]
     },
     {
@@ -8476,6 +9448,33 @@
       ]
     },
     {
+      "slug": "who-suicide:south-africa-2022",
+      "name": "Suicide — South Africa (2022)",
+      "description": null,
+      "category": "suicide",
+      "group": "Violence & Conflict",
+      "micromorts": 235.0,
+      "exposure": "per_year",
+      "exposureDetail": "Population-average suicide rate per 100k per year",
+      "population": null,
+      "region": "South Africa",
+      "year": 2022,
+      "originalValue": "23.5/100,000/year",
+      "originalUnit": "suicides per 100k per year",
+      "confidence": "high",
+      "notes": null,
+      "source": {
+        "name": "WHO Global Health Estimates — Suicide mortality by country",
+        "url": "https://www.who.int/data/gho/data/themes/mental-health/suicide-rates",
+        "publisher": "World Health Organization"
+      },
+      "tags": [
+        "country",
+        "suicide",
+        "violence"
+      ]
+    },
+    {
       "slug": "preg:maternal-us-2020",
       "name": "Maternal death (US, 2020, per pregnancy)",
       "description": null,
@@ -8605,6 +9604,33 @@
       "tags": [
         "country",
         "homicide",
+        "violence"
+      ]
+    },
+    {
+      "slug": "who-suicide:suriname-2022",
+      "name": "Suicide — Suriname (2022)",
+      "description": null,
+      "category": "suicide",
+      "group": "Violence & Conflict",
+      "micromorts": 254.0,
+      "exposure": "per_year",
+      "exposureDetail": "Population-average suicide rate per 100k per year",
+      "population": null,
+      "region": "Suriname",
+      "year": 2022,
+      "originalValue": "25.4/100,000/year",
+      "originalUnit": "suicides per 100k per year",
+      "confidence": "high",
+      "notes": null,
+      "source": {
+        "name": "WHO Global Health Estimates — Suicide mortality by country",
+        "url": "https://www.who.int/data/gho/data/themes/mental-health/suicide-rates",
+        "publisher": "World Health Organization"
+      },
+      "tags": [
+        "country",
+        "suicide",
         "violence"
       ]
     },
@@ -8766,6 +9792,60 @@
       },
       "tags": [
         "neuro"
+      ]
+    },
+    {
+      "slug": "who-suicide:micronesia-2022",
+      "name": "Suicide — Micronesia (FSM) (2022)",
+      "description": null,
+      "category": "suicide",
+      "group": "Violence & Conflict",
+      "micromorts": 282.0,
+      "exposure": "per_year",
+      "exposureDetail": "Population-average suicide rate per 100k per year",
+      "population": null,
+      "region": "Micronesia (FSM)",
+      "year": 2022,
+      "originalValue": "28.2/100,000/year",
+      "originalUnit": "suicides per 100k per year",
+      "confidence": "high",
+      "notes": null,
+      "source": {
+        "name": "WHO Global Health Estimates — Suicide mortality by country",
+        "url": "https://www.who.int/data/gho/data/themes/mental-health/suicide-rates",
+        "publisher": "World Health Organization"
+      },
+      "tags": [
+        "country",
+        "suicide",
+        "violence"
+      ]
+    },
+    {
+      "slug": "who-suicide:kiribati-2022",
+      "name": "Suicide — Kiribati (2022)",
+      "description": null,
+      "category": "suicide",
+      "group": "Violence & Conflict",
+      "micromorts": 283.0,
+      "exposure": "per_year",
+      "exposureDetail": "Population-average suicide rate per 100k per year",
+      "population": null,
+      "region": "Kiribati",
+      "year": 2022,
+      "originalValue": "28.3/100,000/year",
+      "originalUnit": "suicides per 100k per year",
+      "confidence": "high",
+      "notes": null,
+      "source": {
+        "name": "WHO Global Health Estimates — Suicide mortality by country",
+        "url": "https://www.who.int/data/gho/data/themes/mental-health/suicide-rates",
+        "publisher": "World Health Organization"
+      },
+      "tags": [
+        "country",
+        "suicide",
+        "violence"
       ]
     },
     {
