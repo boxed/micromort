@@ -614,11 +614,16 @@ categoryGroups =
 applyFilters : Model -> List Risk -> List Risk
 applyFilters m risks =
     let
-        q =
-            String.toLower (String.trim m.query)
+        clauses =
+            -- "suicide turkey, guyana suicide" → [["suicide","turkey"], ["guyana","suicide"]]
+            m.query
+                |> String.toLower
+                |> String.split ","
+                |> List.map (String.words >> List.filter (not << String.isEmpty))
+                |> List.filter (not << List.isEmpty)
 
         matchesQuery r =
-            if q == "" then
+            if List.isEmpty clauses then
                 True
 
             else
@@ -637,8 +642,11 @@ applyFilters m risks =
                                 , String.join " " r.tags
                                 ]
                             )
+
+                    clauseMatches tokens =
+                        List.all (\t -> String.contains t hay) tokens
                 in
-                String.contains q hay
+                List.any clauseMatches clauses
 
         matchesCategory r =
             Set.isEmpty m.categoryFilter || Set.member r.category m.categoryFilter
