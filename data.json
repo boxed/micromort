@@ -1,7 +1,35 @@
 {
   "version": 1,
-  "count": 680,
+  "count": 722,
   "risks": [
+    {
+      "slug": "unodc:firearm-homicide-south-korea-2021",
+      "name": "Firearm homicide — South Korea (2021)",
+      "description": null,
+      "category": "violence",
+      "group": "Violence & Conflict",
+      "micromorts": 0.0,
+      "exposure": "per_year",
+      "exposureDetail": "Intentional firearm homicides per 100k population per year",
+      "population": null,
+      "region": "South Korea",
+      "year": 2021,
+      "originalValue": "0.0/100,000/year",
+      "originalUnit": "firearm homicides per 100k per year",
+      "confidence": "high",
+      "notes": null,
+      "source": {
+        "name": "UNODC — firearm-related homicide rates by country",
+        "url": "https://en.wikipedia.org/wiki/List_of_countries_by_firearm-related_death_rate",
+        "publisher": "United Nations Office on Drugs and Crime"
+      },
+      "tags": [
+        "country",
+        "firearms",
+        "homicide",
+        "violence"
+      ]
+    },
     {
       "slug": "wiki:train-mile",
       "name": "Train travel",
@@ -365,6 +393,31 @@
       ]
     },
     {
+      "slug": "pol:japan-2018",
+      "name": "Police killing (Japan, per resident per year)",
+      "description": null,
+      "category": "police",
+      "group": "Violence & Conflict",
+      "micromorts": 0.02,
+      "exposure": "per_year",
+      "exposureDetail": "~0.2 per 10M residents — among the lowest recorded.",
+      "population": null,
+      "region": "JP",
+      "year": 2018,
+      "originalValue": "0.2 per 10M/year",
+      "originalUnit": "per_year",
+      "confidence": "medium",
+      "notes": null,
+      "source": {
+        "name": "Killings by law enforcement officers — international rates",
+        "url": "https://en.wikipedia.org/wiki/List_of_countries_with_annual_rates_and_counts_for_killings_by_law_enforcement_officers",
+        "publisher": "Various national sources (compiled)"
+      },
+      "tags": [
+        "police"
+      ]
+    },
+    {
       "slug": "wiki:cycling-uk-mile",
       "name": "Bicycle travel (UK)",
       "description": null,
@@ -438,6 +491,34 @@
       "tags": [
         "aviation",
         "commercial"
+      ]
+    },
+    {
+      "slug": "unodc:firearm-homicide-japan-2019",
+      "name": "Firearm homicide — Japan (2019)",
+      "description": null,
+      "category": "violence",
+      "group": "Violence & Conflict",
+      "micromorts": 0.03,
+      "exposure": "per_year",
+      "exposureDetail": "Intentional firearm homicides per 100k population per year",
+      "population": null,
+      "region": "Japan",
+      "year": 2019,
+      "originalValue": "0.003/100,000/year",
+      "originalUnit": "firearm homicides per 100k per year",
+      "confidence": "high",
+      "notes": null,
+      "source": {
+        "name": "UNODC — firearm-related homicide rates by country",
+        "url": "https://en.wikipedia.org/wiki/List_of_countries_by_firearm-related_death_rate",
+        "publisher": "United Nations Office on Drugs and Crime"
+      },
+      "tags": [
+        "country",
+        "firearms",
+        "homicide",
+        "violence"
       ]
     },
     {
@@ -827,6 +908,31 @@
       ]
     },
     {
+      "slug": "pol:sweden-2019",
+      "name": "Police killing (Sweden, per resident per year)",
+      "description": null,
+      "category": "police",
+      "group": "Violence & Conflict",
+      "micromorts": 0.1,
+      "exposure": "per_year",
+      "exposureDetail": "~1 per 10M residents.",
+      "population": null,
+      "region": "SE",
+      "year": 2019,
+      "originalValue": "1.0 per 10M/year",
+      "originalUnit": "per_year",
+      "confidence": "medium",
+      "notes": null,
+      "source": {
+        "name": "Killings by law enforcement officers — international rates",
+        "url": "https://en.wikipedia.org/wiki/List_of_countries_with_annual_rates_and_counts_for_killings_by_law_enforcement_officers",
+        "publisher": "Various national sources (compiled)"
+      },
+      "tags": [
+        "police"
+      ]
+    },
+    {
       "slug": "wiki:motorcycle-uk-mile",
       "name": "Motorcycle travel (UK)",
       "description": null,
@@ -983,6 +1089,56 @@
       ]
     },
     {
+      "slug": "pol:finland-2018",
+      "name": "Police killing (Finland, per resident per year)",
+      "description": null,
+      "category": "police",
+      "group": "Violence & Conflict",
+      "micromorts": 0.18,
+      "exposure": "per_year",
+      "exposureDetail": "~2 per 10M residents.",
+      "population": null,
+      "region": "FI",
+      "year": 2018,
+      "originalValue": "1.8 per 10M/year",
+      "originalUnit": "per_year",
+      "confidence": "medium",
+      "notes": null,
+      "source": {
+        "name": "Killings by law enforcement officers — international rates",
+        "url": "https://en.wikipedia.org/wiki/List_of_countries_with_annual_rates_and_counts_for_killings_by_law_enforcement_officers",
+        "publisher": "Various national sources (compiled)"
+      },
+      "tags": [
+        "police"
+      ]
+    },
+    {
+      "slug": "pol:norway-2016",
+      "name": "Police killing (Norway, per resident per year)",
+      "description": null,
+      "category": "police",
+      "group": "Violence & Conflict",
+      "micromorts": 0.19,
+      "exposure": "per_year",
+      "exposureDetail": "~2 per 10M residents.",
+      "population": null,
+      "region": "NO",
+      "year": 2016,
+      "originalValue": "1.9 per 10M/year",
+      "originalUnit": "per_year",
+      "confidence": "medium",
+      "notes": null,
+      "source": {
+        "name": "Killings by law enforcement officers — international rates",
+        "url": "https://en.wikipedia.org/wiki/List_of_countries_with_annual_rates_and_counts_for_killings_by_law_enforcement_officers",
+        "publisher": "Various national sources (compiled)"
+      },
+      "tags": [
+        "police"
+      ]
+    },
+    {
       "slug": "medm:lasik",
       "name": "LASIK eye surgery (per procedure)",
       "description": null,
@@ -1059,6 +1215,31 @@
       "tags": [
         "drugs",
         "tobacco"
+      ]
+    },
+    {
+      "slug": "pol:new-zealand-2018",
+      "name": "Police killing (New Zealand, per resident per year)",
+      "description": null,
+      "category": "police",
+      "group": "Violence & Conflict",
+      "micromorts": 0.21,
+      "exposure": "per_year",
+      "exposureDetail": "~2 per 10M residents.",
+      "population": null,
+      "region": "NZ",
+      "year": 2018,
+      "originalValue": "2.1 per 10M/year",
+      "originalUnit": "per_year",
+      "confidence": "medium",
+      "notes": null,
+      "source": {
+        "name": "Killings by law enforcement officers — international rates",
+        "url": "https://en.wikipedia.org/wiki/List_of_countries_with_annual_rates_and_counts_for_killings_by_law_enforcement_officers",
+        "publisher": "Various national sources (compiled)"
+      },
+      "tags": [
+        "police"
       ]
     },
     {
@@ -1425,6 +1606,31 @@
       ]
     },
     {
+      "slug": "pol:belgium-2021",
+      "name": "Police killing (Belgium, per resident per year)",
+      "description": null,
+      "category": "police",
+      "group": "Violence & Conflict",
+      "micromorts": 0.43,
+      "exposure": "per_year",
+      "exposureDetail": "~4 per 10M residents.",
+      "population": null,
+      "region": "BE",
+      "year": 2021,
+      "originalValue": "4.3 per 10M/year",
+      "originalUnit": "per_year",
+      "confidence": "medium",
+      "notes": null,
+      "source": {
+        "name": "Killings by law enforcement officers — international rates",
+        "url": "https://en.wikipedia.org/wiki/List_of_countries_with_annual_rates_and_counts_for_killings_by_law_enforcement_officers",
+        "publisher": "Various national sources (compiled)"
+      },
+      "tags": [
+        "police"
+      ]
+    },
+    {
       "slug": "bls:fishing-hour-2023",
       "name": "Fishing & hunting workers (per work hour, 2023)",
       "description": null,
@@ -1501,6 +1707,34 @@
         "developing",
         "ferry",
         "water"
+      ]
+    },
+    {
+      "slug": "unodc:firearm-homicide-uk-2021",
+      "name": "Firearm homicide — United Kingdom (2021)",
+      "description": null,
+      "category": "violence",
+      "group": "Violence & Conflict",
+      "micromorts": 0.47,
+      "exposure": "per_year",
+      "exposureDetail": "Intentional firearm homicides per 100k population per year",
+      "population": null,
+      "region": "United Kingdom",
+      "year": 2021,
+      "originalValue": "0.047/100,000/year",
+      "originalUnit": "firearm homicides per 100k per year",
+      "confidence": "high",
+      "notes": null,
+      "source": {
+        "name": "UNODC — firearm-related homicide rates by country",
+        "url": "https://en.wikipedia.org/wiki/List_of_countries_by_firearm-related_death_rate",
+        "publisher": "United Nations Office on Drugs and Crime"
+      },
+      "tags": [
+        "country",
+        "firearms",
+        "homicide",
+        "violence"
       ]
     },
     {
@@ -1660,6 +1894,31 @@
       ]
     },
     {
+      "slug": "pol:france-2021",
+      "name": "Police killing (France, per resident per year)",
+      "description": null,
+      "category": "police",
+      "group": "Violence & Conflict",
+      "micromorts": 0.55,
+      "exposure": "per_year",
+      "exposureDetail": "~6 per 10M residents.",
+      "population": null,
+      "region": "FR",
+      "year": 2021,
+      "originalValue": "5.5 per 10M/year",
+      "originalUnit": "per_year",
+      "confidence": "medium",
+      "notes": null,
+      "source": {
+        "name": "Killings by law enforcement officers — international rates",
+        "url": "https://en.wikipedia.org/wiki/List_of_countries_with_annual_rates_and_counts_for_killings_by_law_enforcement_officers",
+        "publisher": "Various national sources (compiled)"
+      },
+      "tags": [
+        "police"
+      ]
+    },
+    {
       "slug": "nsaa:ski-resort-2023-24",
       "name": "Ski / snowboard at US resort (per visit, 2023/24)",
       "description": null,
@@ -1709,6 +1968,59 @@
       "tags": [
         "baseline",
         "non-natural"
+      ]
+    },
+    {
+      "slug": "pol:australia-2020",
+      "name": "Police killing (Australia, per resident per year)",
+      "description": null,
+      "category": "police",
+      "group": "Violence & Conflict",
+      "micromorts": 0.65,
+      "exposure": "per_year",
+      "exposureDetail": "~7 per 10M residents.",
+      "population": null,
+      "region": "AU",
+      "year": 2020,
+      "originalValue": "6.5 per 10M/year",
+      "originalUnit": "per_year",
+      "confidence": "medium",
+      "notes": null,
+      "source": {
+        "name": "Killings by law enforcement officers — international rates",
+        "url": "https://en.wikipedia.org/wiki/List_of_countries_with_annual_rates_and_counts_for_killings_by_law_enforcement_officers",
+        "publisher": "Various national sources (compiled)"
+      },
+      "tags": [
+        "police"
+      ]
+    },
+    {
+      "slug": "unodc:firearm-homicide-germany-2020",
+      "name": "Firearm homicide — Germany (2020)",
+      "description": null,
+      "category": "violence",
+      "group": "Violence & Conflict",
+      "micromorts": 0.65,
+      "exposure": "per_year",
+      "exposureDetail": "Intentional firearm homicides per 100k population per year",
+      "population": null,
+      "region": "Germany",
+      "year": 2020,
+      "originalValue": "0.065/100,000/year",
+      "originalUnit": "firearm homicides per 100k per year",
+      "confidence": "high",
+      "notes": null,
+      "source": {
+        "name": "UNODC — firearm-related homicide rates by country",
+        "url": "https://en.wikipedia.org/wiki/List_of_countries_by_firearm-related_death_rate",
+        "publisher": "United Nations Office on Drugs and Crime"
+      },
+      "tags": [
+        "country",
+        "firearms",
+        "homicide",
+        "violence"
       ]
     },
     {
@@ -1919,6 +2231,31 @@
       ]
     },
     {
+      "slug": "pol:netherlands-2016-2024",
+      "name": "Police killing (Netherlands, per resident per year)",
+      "description": null,
+      "category": "police",
+      "group": "Violence & Conflict",
+      "micromorts": 0.78,
+      "exposure": "per_year",
+      "exposureDetail": "~8 per 10M residents (2016–2024 average).",
+      "population": null,
+      "region": "NL",
+      "year": 2020,
+      "originalValue": "7.8 per 10M/year",
+      "originalUnit": "per_year",
+      "confidence": "medium",
+      "notes": null,
+      "source": {
+        "name": "Killings by law enforcement officers — international rates",
+        "url": "https://en.wikipedia.org/wiki/List_of_countries_with_annual_rates_and_counts_for_killings_by_law_enforcement_officers",
+        "publisher": "Various national sources (compiled)"
+      },
+      "tags": [
+        "police"
+      ]
+    },
+    {
       "slug": "wiki:nonnatural-eaw-day",
       "name": "Non-natural cause (England & Wales)",
       "description": null,
@@ -1968,6 +2305,34 @@
       "tags": [
         "animal",
         "natural"
+      ]
+    },
+    {
+      "slug": "unodc:firearm-homicide-finland-2019",
+      "name": "Firearm homicide — Finland (2019)",
+      "description": null,
+      "category": "violence",
+      "group": "Violence & Conflict",
+      "micromorts": 0.9099999999999999,
+      "exposure": "per_year",
+      "exposureDetail": "Intentional firearm homicides per 100k population per year",
+      "population": null,
+      "region": "Finland",
+      "year": 2019,
+      "originalValue": "0.091/100,000/year",
+      "originalUnit": "firearm homicides per 100k per year",
+      "confidence": "high",
+      "notes": null,
+      "source": {
+        "name": "UNODC — firearm-related homicide rates by country",
+        "url": "https://en.wikipedia.org/wiki/List_of_countries_by_firearm-related_death_rate",
+        "publisher": "United Nations Office on Drugs and Crime"
+      },
+      "tags": [
+        "country",
+        "firearms",
+        "homicide",
+        "violence"
       ]
     },
     {
@@ -2282,6 +2647,90 @@
       ]
     },
     {
+      "slug": "unodc:firearm-homicide-france-2017",
+      "name": "Firearm homicide — France (2017)",
+      "description": null,
+      "category": "violence",
+      "group": "Violence & Conflict",
+      "micromorts": 1.0,
+      "exposure": "per_year",
+      "exposureDetail": "Intentional firearm homicides per 100k population per year",
+      "population": null,
+      "region": "France",
+      "year": 2017,
+      "originalValue": "0.1/100,000/year",
+      "originalUnit": "firearm homicides per 100k per year",
+      "confidence": "high",
+      "notes": null,
+      "source": {
+        "name": "UNODC — firearm-related homicide rates by country",
+        "url": "https://en.wikipedia.org/wiki/List_of_countries_by_firearm-related_death_rate",
+        "publisher": "United Nations Office on Drugs and Crime"
+      },
+      "tags": [
+        "country",
+        "firearms",
+        "homicide",
+        "violence"
+      ]
+    },
+    {
+      "slug": "unodc:firearm-homicide-australia-2022",
+      "name": "Firearm homicide — Australia (2022)",
+      "description": null,
+      "category": "violence",
+      "group": "Violence & Conflict",
+      "micromorts": 1.03,
+      "exposure": "per_year",
+      "exposureDetail": "Intentional firearm homicides per 100k population per year",
+      "population": null,
+      "region": "Australia",
+      "year": 2022,
+      "originalValue": "0.103/100,000/year",
+      "originalUnit": "firearm homicides per 100k per year",
+      "confidence": "high",
+      "notes": null,
+      "source": {
+        "name": "UNODC — firearm-related homicide rates by country",
+        "url": "https://en.wikipedia.org/wiki/List_of_countries_by_firearm-related_death_rate",
+        "publisher": "United Nations Office on Drugs and Crime"
+      },
+      "tags": [
+        "country",
+        "firearms",
+        "homicide",
+        "violence"
+      ]
+    },
+    {
+      "slug": "unodc:firearm-homicide-spain-2022",
+      "name": "Firearm homicide — Spain (2022)",
+      "description": null,
+      "category": "violence",
+      "group": "Violence & Conflict",
+      "micromorts": 1.05,
+      "exposure": "per_year",
+      "exposureDetail": "Intentional firearm homicides per 100k population per year",
+      "population": null,
+      "region": "Spain",
+      "year": 2022,
+      "originalValue": "0.105/100,000/year",
+      "originalUnit": "firearm homicides per 100k per year",
+      "confidence": "high",
+      "notes": null,
+      "source": {
+        "name": "UNODC — firearm-related homicide rates by country",
+        "url": "https://en.wikipedia.org/wiki/List_of_countries_by_firearm-related_death_rate",
+        "publisher": "United Nations Office on Drugs and Crime"
+      },
+      "tags": [
+        "country",
+        "firearms",
+        "homicide",
+        "violence"
+      ]
+    },
+    {
       "slug": "animg:hippo-attack-africa",
       "name": "Hippopotamus attack (Africa per resident-year)",
       "description": null,
@@ -2469,6 +2918,34 @@
       ]
     },
     {
+      "slug": "unodc:firearm-homicide-switzerland-2022",
+      "name": "Firearm homicide — Switzerland (2022)",
+      "description": null,
+      "category": "violence",
+      "group": "Violence & Conflict",
+      "micromorts": 1.37,
+      "exposure": "per_year",
+      "exposureDetail": "Intentional firearm homicides per 100k population per year",
+      "population": null,
+      "region": "Switzerland",
+      "year": 2022,
+      "originalValue": "0.137/100,000/year",
+      "originalUnit": "firearm homicides per 100k per year",
+      "confidence": "high",
+      "notes": null,
+      "source": {
+        "name": "UNODC — firearm-related homicide rates by country",
+        "url": "https://en.wikipedia.org/wiki/List_of_countries_by_firearm-related_death_rate",
+        "publisher": "United Nations Office on Drugs and Crime"
+      },
+      "tags": [
+        "country",
+        "firearms",
+        "homicide",
+        "violence"
+      ]
+    },
+    {
       "slug": "exec:china-modern-per-resident",
       "name": "Judicial execution (China, per resident per year)",
       "description": null,
@@ -2492,6 +2969,34 @@
       "tags": [
         "execution",
         "judicial"
+      ]
+    },
+    {
+      "slug": "unodc:firearm-homicide-austria-2022",
+      "name": "Firearm homicide — Austria (2022)",
+      "description": null,
+      "category": "violence",
+      "group": "Violence & Conflict",
+      "micromorts": 1.45,
+      "exposure": "per_year",
+      "exposureDetail": "Intentional firearm homicides per 100k population per year",
+      "population": null,
+      "region": "Austria",
+      "year": 2022,
+      "originalValue": "0.145/100,000/year",
+      "originalUnit": "firearm homicides per 100k per year",
+      "confidence": "high",
+      "notes": null,
+      "source": {
+        "name": "UNODC — firearm-related homicide rates by country",
+        "url": "https://en.wikipedia.org/wiki/List_of_countries_by_firearm-related_death_rate",
+        "publisher": "United Nations Office on Drugs and Crime"
+      },
+      "tags": [
+        "country",
+        "firearms",
+        "homicide",
+        "violence"
       ]
     },
     {
@@ -2679,6 +3184,31 @@
       ]
     },
     {
+      "slug": "pol:canada-2022",
+      "name": "Police killing (Canada, per resident per year)",
+      "description": null,
+      "category": "police",
+      "group": "Violence & Conflict",
+      "micromorts": 1.86,
+      "exposure": "per_year",
+      "exposureDetail": "~19 per 10M residents.",
+      "population": null,
+      "region": "CA",
+      "year": 2022,
+      "originalValue": "18.6 per 10M/year",
+      "originalUnit": "per_year",
+      "confidence": "medium",
+      "notes": null,
+      "source": {
+        "name": "Killings by law enforcement officers — international rates",
+        "url": "https://en.wikipedia.org/wiki/List_of_countries_with_annual_rates_and_counts_for_killings_by_law_enforcement_officers",
+        "publisher": "Various national sources (compiled)"
+      },
+      "tags": [
+        "police"
+      ]
+    },
+    {
       "slug": "wiki:wine-cirrhosis-halfliter",
       "name": "Wine (cirrhosis)",
       "description": null,
@@ -2781,6 +3311,62 @@
         "endurance",
         "running",
         "sport"
+      ]
+    },
+    {
+      "slug": "unodc:firearm-homicide-italy-2022",
+      "name": "Firearm homicide — Italy (2022)",
+      "description": null,
+      "category": "violence",
+      "group": "Violence & Conflict",
+      "micromorts": 2.02,
+      "exposure": "per_year",
+      "exposureDetail": "Intentional firearm homicides per 100k population per year",
+      "population": null,
+      "region": "Italy",
+      "year": 2022,
+      "originalValue": "0.202/100,000/year",
+      "originalUnit": "firearm homicides per 100k per year",
+      "confidence": "high",
+      "notes": null,
+      "source": {
+        "name": "UNODC — firearm-related homicide rates by country",
+        "url": "https://en.wikipedia.org/wiki/List_of_countries_by_firearm-related_death_rate",
+        "publisher": "United Nations Office on Drugs and Crime"
+      },
+      "tags": [
+        "country",
+        "firearms",
+        "homicide",
+        "violence"
+      ]
+    },
+    {
+      "slug": "unodc:firearm-homicide-netherlands-2022",
+      "name": "Firearm homicide — Netherlands (2022)",
+      "description": null,
+      "category": "violence",
+      "group": "Violence & Conflict",
+      "micromorts": 2.16,
+      "exposure": "per_year",
+      "exposureDetail": "Intentional firearm homicides per 100k population per year",
+      "population": null,
+      "region": "Netherlands",
+      "year": 2022,
+      "originalValue": "0.216/100,000/year",
+      "originalUnit": "firearm homicides per 100k per year",
+      "confidence": "high",
+      "notes": null,
+      "source": {
+        "name": "UNODC — firearm-related homicide rates by country",
+        "url": "https://en.wikipedia.org/wiki/List_of_countries_by_firearm-related_death_rate",
+        "publisher": "United Nations Office on Drugs and Crime"
+      },
+      "tags": [
+        "country",
+        "firearms",
+        "homicide",
+        "violence"
       ]
     },
     {
@@ -3098,6 +3684,31 @@
         "basketball",
         "school",
         "sport"
+      ]
+    },
+    {
+      "slug": "pol:colombia-2017",
+      "name": "Police killing (Colombia, per resident per year)",
+      "description": null,
+      "category": "police",
+      "group": "Violence & Conflict",
+      "micromorts": 3.4,
+      "exposure": "per_year",
+      "exposureDetail": "~34 per 10M residents.",
+      "population": null,
+      "region": "CO",
+      "year": 2017,
+      "originalValue": "34.1 per 10M/year",
+      "originalUnit": "per_year",
+      "confidence": "medium",
+      "notes": null,
+      "source": {
+        "name": "Killings by law enforcement officers — international rates",
+        "url": "https://en.wikipedia.org/wiki/List_of_countries_with_annual_rates_and_counts_for_killings_by_law_enforcement_officers",
+        "publisher": "Various national sources (compiled)"
+      },
+      "tags": [
+        "police"
       ]
     },
     {
@@ -3866,6 +4477,34 @@
       ]
     },
     {
+      "slug": "unodc:firearm-homicide-sweden-2022",
+      "name": "Firearm homicide — Sweden (2022)",
+      "description": null,
+      "category": "violence",
+      "group": "Violence & Conflict",
+      "micromorts": 5.97,
+      "exposure": "per_year",
+      "exposureDetail": "Intentional firearm homicides per 100k population per year",
+      "population": null,
+      "region": "Sweden",
+      "year": 2022,
+      "originalValue": "0.597/100,000/year",
+      "originalUnit": "firearm homicides per 100k per year",
+      "confidence": "high",
+      "notes": null,
+      "source": {
+        "name": "UNODC — firearm-related homicide rates by country",
+        "url": "https://en.wikipedia.org/wiki/List_of_countries_by_firearm-related_death_rate",
+        "publisher": "United Nations Office on Drugs and Crime"
+      },
+      "tags": [
+        "country",
+        "firearms",
+        "homicide",
+        "violence"
+      ]
+    },
+    {
       "slug": "nps:nps-virgin-islands",
       "name": "Visiting Virgin Islands National Park",
       "description": null,
@@ -4239,6 +4878,31 @@
       ]
     },
     {
+      "slug": "pol:south-africa-2018",
+      "name": "Police killing (South Africa, per resident per year)",
+      "description": null,
+      "category": "police",
+      "group": "Violence & Conflict",
+      "micromorts": 7.7,
+      "exposure": "per_year",
+      "exposureDetail": "~77 per 10M residents (deaths as a result of police action).",
+      "population": null,
+      "region": "ZA",
+      "year": 2018,
+      "originalValue": "76.9 per 10M/year",
+      "originalUnit": "per_year",
+      "confidence": "medium",
+      "notes": null,
+      "source": {
+        "name": "Killings by law enforcement officers — international rates",
+        "url": "https://en.wikipedia.org/wiki/List_of_countries_with_annual_rates_and_counts_for_killings_by_law_enforcement_officers",
+        "publisher": "Various national sources (compiled)"
+      },
+      "tags": [
+        "police"
+      ]
+    },
+    {
       "slug": "skydiving-jump-usa",
       "name": "Skydiving (one jump)",
       "description": null,
@@ -4392,6 +5056,34 @@
       "tags": [
         "execution",
         "judicial"
+      ]
+    },
+    {
+      "slug": "unodc:firearm-homicide-canada-2022",
+      "name": "Firearm homicide — Canada (2022)",
+      "description": null,
+      "category": "violence",
+      "group": "Violence & Conflict",
+      "micromorts": 8.89,
+      "exposure": "per_year",
+      "exposureDetail": "Intentional firearm homicides per 100k population per year",
+      "population": null,
+      "region": "Canada",
+      "year": 2022,
+      "originalValue": "0.889/100,000/year",
+      "originalUnit": "firearm homicides per 100k per year",
+      "confidence": "high",
+      "notes": null,
+      "source": {
+        "name": "UNODC — firearm-related homicide rates by country",
+        "url": "https://en.wikipedia.org/wiki/List_of_countries_by_firearm-related_death_rate",
+        "publisher": "United Nations Office on Drugs and Crime"
+      },
+      "tags": [
+        "country",
+        "firearms",
+        "homicide",
+        "violence"
       ]
     },
     {
@@ -4659,6 +5351,34 @@
       ]
     },
     {
+      "slug": "unodc:firearm-homicide-philippines-2019",
+      "name": "Firearm homicide — Philippines (2019)",
+      "description": null,
+      "category": "violence",
+      "group": "Violence & Conflict",
+      "micromorts": 11.03,
+      "exposure": "per_year",
+      "exposureDetail": "Intentional firearm homicides per 100k population per year",
+      "population": null,
+      "region": "Philippines",
+      "year": 2019,
+      "originalValue": "1.103/100,000/year",
+      "originalUnit": "firearm homicides per 100k per year",
+      "confidence": "high",
+      "notes": null,
+      "source": {
+        "name": "UNODC — firearm-related homicide rates by country",
+        "url": "https://en.wikipedia.org/wiki/List_of_countries_by_firearm-related_death_rate",
+        "publisher": "United Nations Office on Drugs and Crime"
+      },
+      "tags": [
+        "country",
+        "firearms",
+        "homicide",
+        "violence"
+      ]
+    },
+    {
       "slug": "sport:hs-football-year",
       "name": "High-school American football (any fatality per player-year)",
       "description": null,
@@ -4786,6 +5506,34 @@
       "tags": [
         "drugs",
         "inhalant"
+      ]
+    },
+    {
+      "slug": "unodc:firearm-homicide-new-zealand-2019",
+      "name": "Firearm homicide — New Zealand (2019)",
+      "description": null,
+      "category": "violence",
+      "group": "Violence & Conflict",
+      "micromorts": 12.3,
+      "exposure": "per_year",
+      "exposureDetail": "Intentional firearm homicides per 100k population per year",
+      "population": null,
+      "region": "New Zealand",
+      "year": 2019,
+      "originalValue": "1.23/100,000/year",
+      "originalUnit": "firearm homicides per 100k per year",
+      "confidence": "high",
+      "notes": null,
+      "source": {
+        "name": "UNODC — firearm-related homicide rates by country",
+        "url": "https://en.wikipedia.org/wiki/List_of_countries_by_firearm-related_death_rate",
+        "publisher": "United Nations Office on Drugs and Crime"
+      },
+      "tags": [
+        "country",
+        "firearms",
+        "homicide",
+        "violence"
       ]
     },
     {
@@ -5551,6 +6299,34 @@
       ]
     },
     {
+      "slug": "unodc:firearm-homicide-argentina-2022",
+      "name": "Firearm homicide — Argentina (2022)",
+      "description": null,
+      "category": "violence",
+      "group": "Violence & Conflict",
+      "micromorts": 23.05,
+      "exposure": "per_year",
+      "exposureDetail": "Intentional firearm homicides per 100k population per year",
+      "population": null,
+      "region": "Argentina",
+      "year": 2022,
+      "originalValue": "2.305/100,000/year",
+      "originalUnit": "firearm homicides per 100k per year",
+      "confidence": "high",
+      "notes": null,
+      "source": {
+        "name": "UNODC — firearm-related homicide rates by country",
+        "url": "https://en.wikipedia.org/wiki/List_of_countries_by_firearm-related_death_rate",
+        "publisher": "United Nations Office on Drugs and Crime"
+      },
+      "tags": [
+        "country",
+        "firearms",
+        "homicide",
+        "violence"
+      ]
+    },
+    {
       "slug": "wiki:baseline-all-causes-eaw-day",
       "name": "All causes baseline (England & Wales)",
       "description": null,
@@ -5733,6 +6509,31 @@
         "demographic",
         "drowning",
         "water"
+      ]
+    },
+    {
+      "slug": "pol:brazil-2019",
+      "name": "Police killing (Brazil, per resident per year)",
+      "description": null,
+      "category": "police",
+      "group": "Violence & Conflict",
+      "micromorts": 27.6,
+      "exposure": "per_year",
+      "exposureDetail": "~276 per 10M residents.",
+      "population": null,
+      "region": "BR",
+      "year": 2019,
+      "originalValue": "276.2 per 10M/year",
+      "originalUnit": "per_year",
+      "confidence": "medium",
+      "notes": null,
+      "source": {
+        "name": "Killings by law enforcement officers — international rates",
+        "url": "https://en.wikipedia.org/wiki/List_of_countries_with_annual_rates_and_counts_for_killings_by_law_enforcement_officers",
+        "publisher": "Various national sources (compiled)"
+      },
+      "tags": [
+        "police"
       ]
     },
     {
@@ -5970,6 +6771,34 @@
       "tags": [
         "pediatric",
         "surgery"
+      ]
+    },
+    {
+      "slug": "unodc:firearm-homicide-guatemala-2021",
+      "name": "Firearm homicide — Guatemala (2021)",
+      "description": null,
+      "category": "violence",
+      "group": "Violence & Conflict",
+      "micromorts": 34.36,
+      "exposure": "per_year",
+      "exposureDetail": "Intentional firearm homicides per 100k population per year",
+      "population": null,
+      "region": "Guatemala",
+      "year": 2021,
+      "originalValue": "3.436/100,000/year",
+      "originalUnit": "firearm homicides per 100k per year",
+      "confidence": "high",
+      "notes": null,
+      "source": {
+        "name": "UNODC — firearm-related homicide rates by country",
+        "url": "https://en.wikipedia.org/wiki/List_of_countries_by_firearm-related_death_rate",
+        "publisher": "United Nations Office on Drugs and Crime"
+      },
+      "tags": [
+        "country",
+        "firearms",
+        "homicide",
+        "violence"
       ]
     },
     {
@@ -6266,6 +7095,34 @@
       ]
     },
     {
+      "slug": "unodc:firearm-homicide-us-2020",
+      "name": "Firearm homicide — United States (2020)",
+      "description": null,
+      "category": "violence",
+      "group": "Violence & Conflict",
+      "micromorts": 40.540000000000006,
+      "exposure": "per_year",
+      "exposureDetail": "Intentional firearm homicides per 100k population per year",
+      "population": null,
+      "region": "United States",
+      "year": 2020,
+      "originalValue": "4.054/100,000/year",
+      "originalUnit": "firearm homicides per 100k per year",
+      "confidence": "high",
+      "notes": null,
+      "source": {
+        "name": "UNODC — firearm-related homicide rates by country",
+        "url": "https://en.wikipedia.org/wiki/List_of_countries_by_firearm-related_death_rate",
+        "publisher": "United Nations Office on Drugs and Crime"
+      },
+      "tags": [
+        "country",
+        "firearms",
+        "homicide",
+        "violence"
+      ]
+    },
+    {
       "slug": "who-suicide:iran-2022",
       "name": "Suicide — Iran (2022)",
       "description": null,
@@ -6398,6 +7255,34 @@
         "rugby",
         "school",
         "sport"
+      ]
+    },
+    {
+      "slug": "unodc:firearm-homicide-el-salvador-2022",
+      "name": "Firearm homicide — El Salvador (2022)",
+      "description": null,
+      "category": "violence",
+      "group": "Violence & Conflict",
+      "micromorts": 47.82,
+      "exposure": "per_year",
+      "exposureDetail": "Intentional firearm homicides per 100k population per year",
+      "population": null,
+      "region": "El Salvador",
+      "year": 2022,
+      "originalValue": "4.782/100,000/year",
+      "originalUnit": "firearm homicides per 100k per year",
+      "confidence": "high",
+      "notes": null,
+      "source": {
+        "name": "UNODC — firearm-related homicide rates by country",
+        "url": "https://en.wikipedia.org/wiki/List_of_countries_by_firearm-related_death_rate",
+        "publisher": "United Nations Office on Drugs and Crime"
+      },
+      "tags": [
+        "country",
+        "firearms",
+        "homicide",
+        "violence"
       ]
     },
     {
@@ -6584,6 +7469,31 @@
         "country",
         "suicide",
         "violence"
+      ]
+    },
+    {
+      "slug": "pol:philippines-2016-2021",
+      "name": "Police killing (Philippines, per resident per year)",
+      "description": null,
+      "category": "police",
+      "group": "Violence & Conflict",
+      "micromorts": 55.7,
+      "exposure": "per_year",
+      "exposureDetail": "Elevated by the 2016–2021 anti-drug campaign; ~557 per 10M residents.",
+      "population": null,
+      "region": "PH",
+      "year": 2019,
+      "originalValue": "556.5 per 10M/year",
+      "originalUnit": "per_year",
+      "confidence": "medium",
+      "notes": null,
+      "source": {
+        "name": "Killings by law enforcement officers — international rates",
+        "url": "https://en.wikipedia.org/wiki/List_of_countries_with_annual_rates_and_counts_for_killings_by_law_enforcement_officers",
+        "publisher": "Various national sources (compiled)"
+      },
+      "tags": [
+        "police"
       ]
     },
     {
@@ -7698,6 +8608,34 @@
       ]
     },
     {
+      "slug": "unodc:firearm-homicide-panama-2021",
+      "name": "Firearm homicide — Panama (2021)",
+      "description": null,
+      "category": "violence",
+      "group": "Violence & Conflict",
+      "micromorts": 102.27000000000001,
+      "exposure": "per_year",
+      "exposureDetail": "Intentional firearm homicides per 100k population per year",
+      "population": null,
+      "region": "Panama",
+      "year": 2021,
+      "originalValue": "10.227/100,000/year",
+      "originalUnit": "firearm homicides per 100k per year",
+      "confidence": "high",
+      "notes": null,
+      "source": {
+        "name": "UNODC — firearm-related homicide rates by country",
+        "url": "https://en.wikipedia.org/wiki/List_of_countries_by_firearm-related_death_rate",
+        "publisher": "United Nations Office on Drugs and Crime"
+      },
+      "tags": [
+        "country",
+        "firearms",
+        "homicide",
+        "violence"
+      ]
+    },
+    {
       "slug": "who-suicide:canada-2022",
       "name": "Suicide — Canada (2022)",
       "description": null,
@@ -8759,6 +9697,34 @@
       ]
     },
     {
+      "slug": "unodc:firearm-homicide-brazil-2020",
+      "name": "Firearm homicide — Brazil (2020)",
+      "description": null,
+      "category": "violence",
+      "group": "Violence & Conflict",
+      "micromorts": 159.45,
+      "exposure": "per_year",
+      "exposureDetail": "Intentional firearm homicides per 100k population per year",
+      "population": null,
+      "region": "Brazil",
+      "year": 2020,
+      "originalValue": "15.945/100,000/year",
+      "originalUnit": "firearm homicides per 100k per year",
+      "confidence": "high",
+      "notes": null,
+      "source": {
+        "name": "UNODC — firearm-related homicide rates by country",
+        "url": "https://en.wikipedia.org/wiki/List_of_countries_by_firearm-related_death_rate",
+        "publisher": "United Nations Office on Drugs and Crime"
+      },
+      "tags": [
+        "country",
+        "firearms",
+        "homicide",
+        "violence"
+      ]
+    },
+    {
       "slug": "combat:mma-fight",
       "name": "MMA sanctioned bout (per fighter-fight)",
       "description": null,
@@ -8972,6 +9938,31 @@
       ]
     },
     {
+      "slug": "pol:el-salvador-2017",
+      "name": "Police killing (El Salvador, per resident per year)",
+      "description": null,
+      "category": "police",
+      "group": "Violence & Conflict",
+      "micromorts": 170.4,
+      "exposure": "per_year",
+      "exposureDetail": "~1,704 per 10M residents.",
+      "population": null,
+      "region": "SV",
+      "year": 2017,
+      "originalValue": "1,703.8 per 10M/year",
+      "originalUnit": "per_year",
+      "confidence": "medium",
+      "notes": null,
+      "source": {
+        "name": "Killings by law enforcement officers — international rates",
+        "url": "https://en.wikipedia.org/wiki/List_of_countries_with_annual_rates_and_counts_for_killings_by_law_enforcement_officers",
+        "publisher": "Various national sources (compiled)"
+      },
+      "tags": [
+        "police"
+      ]
+    },
+    {
       "slug": "who-suicide:latvia-2022",
       "name": "Suicide — Latvia (2022)",
       "description": null,
@@ -9022,6 +10013,34 @@
       "tags": [
         "country",
         "road"
+      ]
+    },
+    {
+      "slug": "unodc:firearm-homicide-mexico-2022",
+      "name": "Firearm homicide — Mexico (2022)",
+      "description": null,
+      "category": "violence",
+      "group": "Violence & Conflict",
+      "micromorts": 174.97,
+      "exposure": "per_year",
+      "exposureDetail": "Intentional firearm homicides per 100k population per year",
+      "population": null,
+      "region": "Mexico",
+      "year": 2022,
+      "originalValue": "17.497/100,000/year",
+      "originalUnit": "firearm homicides per 100k per year",
+      "confidence": "high",
+      "notes": null,
+      "source": {
+        "name": "UNODC — firearm-related homicide rates by country",
+        "url": "https://en.wikipedia.org/wiki/List_of_countries_by_firearm-related_death_rate",
+        "publisher": "United Nations Office on Drugs and Crime"
+      },
+      "tags": [
+        "country",
+        "firearms",
+        "homicide",
+        "violence"
       ]
     },
     {
@@ -9076,6 +10095,59 @@
         "firefighter",
         "occupation",
         "suicide"
+      ]
+    },
+    {
+      "slug": "unodc:firearm-homicide-colombia-2022",
+      "name": "Firearm homicide — Colombia (2022)",
+      "description": null,
+      "category": "violence",
+      "group": "Violence & Conflict",
+      "micromorts": 181.26999999999998,
+      "exposure": "per_year",
+      "exposureDetail": "Intentional firearm homicides per 100k population per year",
+      "population": null,
+      "region": "Colombia",
+      "year": 2022,
+      "originalValue": "18.127/100,000/year",
+      "originalUnit": "firearm homicides per 100k per year",
+      "confidence": "high",
+      "notes": null,
+      "source": {
+        "name": "UNODC — firearm-related homicide rates by country",
+        "url": "https://en.wikipedia.org/wiki/List_of_countries_by_firearm-related_death_rate",
+        "publisher": "United Nations Office on Drugs and Crime"
+      },
+      "tags": [
+        "country",
+        "firearms",
+        "homicide",
+        "violence"
+      ]
+    },
+    {
+      "slug": "pol:venezuela-2019",
+      "name": "Police killing (Venezuela, per resident per year)",
+      "description": null,
+      "category": "police",
+      "group": "Violence & Conflict",
+      "micromorts": 183.0,
+      "exposure": "per_year",
+      "exposureDetail": "~1,830 per 10M residents — among the highest recorded nationally.",
+      "population": null,
+      "region": "VE",
+      "year": 2019,
+      "originalValue": "1,829.9 per 10M/year",
+      "originalUnit": "per_year",
+      "confidence": "medium",
+      "notes": null,
+      "source": {
+        "name": "Killings by law enforcement officers — international rates",
+        "url": "https://en.wikipedia.org/wiki/List_of_countries_with_annual_rates_and_counts_for_killings_by_law_enforcement_officers",
+        "publisher": "Various national sources (compiled)"
+      },
+      "tags": [
+        "police"
       ]
     },
     {
@@ -9876,6 +10948,34 @@
       ]
     },
     {
+      "slug": "unodc:firearm-homicide-honduras-2021",
+      "name": "Firearm homicide — Honduras (2021)",
+      "description": null,
+      "category": "violence",
+      "group": "Violence & Conflict",
+      "micromorts": 287.21,
+      "exposure": "per_year",
+      "exposureDetail": "Intentional firearm homicides per 100k population per year",
+      "population": null,
+      "region": "Honduras",
+      "year": 2021,
+      "originalValue": "28.721/100,000/year",
+      "originalUnit": "firearm homicides per 100k per year",
+      "confidence": "high",
+      "notes": null,
+      "source": {
+        "name": "UNODC — firearm-related homicide rates by country",
+        "url": "https://en.wikipedia.org/wiki/List_of_countries_by_firearm-related_death_rate",
+        "publisher": "United Nations Office on Drugs and Crime"
+      },
+      "tags": [
+        "country",
+        "firearms",
+        "homicide",
+        "violence"
+      ]
+    },
+    {
       "slug": "wiki:nonnatural-eaw-year",
       "name": "Non-natural cause (England & Wales)",
       "description": null,
@@ -10507,6 +11607,34 @@
         "age",
         "age-1",
         "baseline"
+      ]
+    },
+    {
+      "slug": "unodc:firearm-homicide-jamaica-2022",
+      "name": "Firearm homicide — Jamaica (2022)",
+      "description": null,
+      "category": "violence",
+      "group": "Violence & Conflict",
+      "micromorts": 447.06000000000006,
+      "exposure": "per_year",
+      "exposureDetail": "Intentional firearm homicides per 100k population per year",
+      "population": null,
+      "region": "Jamaica",
+      "year": 2022,
+      "originalValue": "44.706/100,000/year",
+      "originalUnit": "firearm homicides per 100k per year",
+      "confidence": "high",
+      "notes": null,
+      "source": {
+        "name": "UNODC — firearm-related homicide rates by country",
+        "url": "https://en.wikipedia.org/wiki/List_of_countries_by_firearm-related_death_rate",
+        "publisher": "United Nations Office on Drugs and Crime"
+      },
+      "tags": [
+        "country",
+        "firearms",
+        "homicide",
+        "violence"
       ]
     },
     {

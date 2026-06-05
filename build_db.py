@@ -20,6 +20,7 @@ from scrape import (
     combat_sports,
     drugs_specific,
     eu_heat,
+    firearm_homicide_country,
     sports_extra,
     sports_more,
     martial_arts,
@@ -165,6 +166,7 @@ SCRAPERS = [
     ("police", police.ingest),
     ("honor_killings", honor_killings.ingest),
     ("drowning", drowning.ingest),
+    ("firearm_homicide_country", firearm_homicide_country.ingest),
 ]
 
 
