@@ -259,6 +259,17 @@ button.clear {
 }
 button.clear:hover { background: var(--border); }
 
+button.share {
+  padding: 0.4rem 0.7rem;
+  background: transparent;
+  border: 1px solid var(--border);
+  color: var(--fg);
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 0.78rem;
+}
+button.share:hover { background: var(--border); }
+
 .scale-toggle .seg {
   display: flex;
   border: 1px solid var(--border);
@@ -372,6 +383,21 @@ button.clear:hover { background: var(--border); }
 .dot:hover { opacity: 1; }
 .dot.selected { stroke: var(--fg); stroke-width: 2; }
 
+/* Name tags under selected dots: translucent so they don't hide the data
+   underneath, and click-through so they never block other dots. */
+.dot-label { pointer-events: none; }
+.dot-label-bg {
+  fill: var(--panel);
+  opacity: 0.7;
+  stroke: var(--border);
+  stroke-width: 0.5;
+}
+.dot-label-text {
+  fill: var(--fg);
+  font-size: 10px;
+  font-family: ui-monospace, monospace;
+}
+
 .dot.cat-disease         { fill: var(--cat-disease); }
 .dot.cat-cancer          { fill: var(--cat-cancer); }
 .dot.cat-cardiovascular  { fill: var(--cat-cardiovascular); }
@@ -464,6 +490,54 @@ button.clear:hover { background: var(--border); }
 }
 .detail .muted { color: var(--muted); }
 .detail .small { font-size: 0.85rem; }
+
+.comparison-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+.comparison-head h2 { margin: 0; }
+.comparison-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  margin-top: 0.5rem;
+}
+.comparison-row {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.25rem 0;
+  border-bottom: 1px solid var(--border);
+}
+.comparison-row .badge { flex: 0 0 auto; }
+.comparison-row .cmp-name {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 0.85rem;
+}
+.comparison-row .cmp-val {
+  flex: 0 0 auto;
+  font-variant-numeric: tabular-nums;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+.comparison-row .cmp-remove {
+  flex: 0 0 auto;
+  background: transparent;
+  border: 0;
+  color: var(--muted);
+  cursor: pointer;
+  font-size: 1rem;
+  line-height: 1;
+  padding: 0 0.2rem;
+}
+.comparison-row .cmp-remove:hover { color: var(--fg); }
+
 .tags { display: flex; gap: 0.3rem; flex-wrap: wrap; margin: 0.4rem 0; }
 .tag {
   background: var(--border);

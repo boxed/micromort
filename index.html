@@ -10,6 +10,11 @@
     <script src="elm.js"></script>
     <script>
       var app = Elm.Main.init({ flags: window.innerWidth });
+      app.ports.copyLink.subscribe(function () {
+        if (navigator.clipboard) {
+          navigator.clipboard.writeText(window.location.href);
+        }
+      });
     </script>
   </body>
 </html>

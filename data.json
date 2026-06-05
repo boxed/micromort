@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "count": 722,
+  "count": 728,
   "risks": [
     {
       "slug": "unodc:firearm-homicide-south-korea-2021",
@@ -3999,6 +3999,34 @@
       ]
     },
     {
+      "slug": "lod:police-officer-uk-2020",
+      "name": "Police officer murdered on duty — United Kingdom (2020)",
+      "description": null,
+      "category": "occupation",
+      "group": "Work",
+      "micromorts": 4.0,
+      "exposure": "per_year",
+      "exposureDetail": "~0.5 officers killed by a criminal act per year ÷ ~140,000 officers (England & Wales); forces are largely unarmed.",
+      "population": "United Kingdom sworn officers",
+      "region": "GB",
+      "year": 2020,
+      "originalValue": "0.4/100,000 officers/year",
+      "originalUnit": "line-of-duty homicides per 100k officers per year",
+      "confidence": "medium",
+      "notes": null,
+      "source": {
+        "name": "Police line-of-duty homicide rates — national police statistics (compiled)",
+        "url": "https://en.wikipedia.org/wiki/List_of_countries_with_annual_rates_and_counts_for_killings_by_law_enforcement_officers",
+        "publisher": "Various (SAPS, StatCan, ONS, FBI LEOKA, national memorials)"
+      },
+      "tags": [
+        "country",
+        "homicide",
+        "occupation",
+        "police"
+      ]
+    },
+    {
       "slug": "hazards:bicyclist-us",
       "name": "Bicyclist death (avg US resident, 2023)",
       "description": null,
@@ -4636,6 +4664,34 @@
         "drowning",
         "pediatric",
         "water"
+      ]
+    },
+    {
+      "slug": "lod:police-officer-australia-2020",
+      "name": "Police officer murdered on duty — Australia (2020)",
+      "description": null,
+      "category": "occupation",
+      "group": "Work",
+      "micromorts": 6.0,
+      "exposure": "per_year",
+      "exposureDetail": "5 officers killed by armed offenders since 2010 (~0.4/yr) ÷ ~58,500 sworn officers.",
+      "population": "Australia sworn officers",
+      "region": "AU",
+      "year": 2020,
+      "originalValue": "0.6/100,000 officers/year",
+      "originalUnit": "line-of-duty homicides per 100k officers per year",
+      "confidence": "medium",
+      "notes": null,
+      "source": {
+        "name": "Police line-of-duty homicide rates — national police statistics (compiled)",
+        "url": "https://en.wikipedia.org/wiki/List_of_countries_with_annual_rates_and_counts_for_killings_by_law_enforcement_officers",
+        "publisher": "Various (SAPS, StatCan, ONS, FBI LEOKA, national memorials)"
+      },
+      "tags": [
+        "country",
+        "homicide",
+        "occupation",
+        "police"
       ]
     },
     {
@@ -6433,6 +6489,62 @@
       ]
     },
     {
+      "slug": "lod:police-officer-france-2018",
+      "name": "Police officer murdered on duty — France (2018)",
+      "description": null,
+      "category": "occupation",
+      "group": "Work",
+      "micromorts": 25.0,
+      "exposure": "per_year",
+      "exposureDetail": "~6 officers killed per year (highly variable; terrorism spikes some years) ÷ ~250,000 police nationale + gendarmes.",
+      "population": "France sworn officers",
+      "region": "FR",
+      "year": 2018,
+      "originalValue": "2.5/100,000 officers/year",
+      "originalUnit": "line-of-duty homicides per 100k officers per year",
+      "confidence": "low",
+      "notes": null,
+      "source": {
+        "name": "Police line-of-duty homicide rates — national police statistics (compiled)",
+        "url": "https://en.wikipedia.org/wiki/List_of_countries_with_annual_rates_and_counts_for_killings_by_law_enforcement_officers",
+        "publisher": "Various (SAPS, StatCan, ONS, FBI LEOKA, national memorials)"
+      },
+      "tags": [
+        "country",
+        "homicide",
+        "occupation",
+        "police"
+      ]
+    },
+    {
+      "slug": "lod:police-officer-canada-2020",
+      "name": "Police officer murdered on duty — Canada (2020)",
+      "description": null,
+      "category": "occupation",
+      "group": "Work",
+      "micromorts": 26.0,
+      "exposure": "per_year",
+      "exposureDetail": "~1.8 officers murdered per year (past-decade avg) ÷ ~70,000 sworn officers.",
+      "population": "Canada sworn officers",
+      "region": "CA",
+      "year": 2020,
+      "originalValue": "2.6/100,000 officers/year",
+      "originalUnit": "line-of-duty homicides per 100k officers per year",
+      "confidence": "medium",
+      "notes": null,
+      "source": {
+        "name": "Police line-of-duty homicide rates — national police statistics (compiled)",
+        "url": "https://en.wikipedia.org/wiki/List_of_countries_with_annual_rates_and_counts_for_killings_by_law_enforcement_officers",
+        "publisher": "Various (SAPS, StatCan, ONS, FBI LEOKA, national memorials)"
+      },
+      "tags": [
+        "country",
+        "homicide",
+        "occupation",
+        "police"
+      ]
+    },
+    {
       "slug": "surg:liposuction-low",
       "name": "Liposuction (low-end estimate)",
       "description": null,
@@ -8182,6 +8294,34 @@
         "country",
         "suicide",
         "violence"
+      ]
+    },
+    {
+      "slug": "lod:police-officer-us-2022",
+      "name": "Police officer murdered on duty — United States (2022)",
+      "description": null,
+      "category": "occupation",
+      "group": "Work",
+      "micromorts": 79.0,
+      "exposure": "per_year",
+      "exposureDetail": "~55 officers feloniously killed per year (FBI LEOKA long-run avg) ÷ ~700,000 full-time sworn officers. Excludes accidents/illness (see the US all-on-duty rate of ~14).",
+      "population": "United States sworn officers",
+      "region": "US",
+      "year": 2022,
+      "originalValue": "7.9/100,000 officers/year",
+      "originalUnit": "line-of-duty homicides per 100k officers per year",
+      "confidence": "medium",
+      "notes": null,
+      "source": {
+        "name": "Police line-of-duty homicide rates — national police statistics (compiled)",
+        "url": "https://en.wikipedia.org/wiki/List_of_countries_with_annual_rates_and_counts_for_killings_by_law_enforcement_officers",
+        "publisher": "Various (SAPS, StatCan, ONS, FBI LEOKA, national memorials)"
+      },
+      "tags": [
+        "country",
+        "homicide",
+        "occupation",
+        "police"
       ]
     },
     {
@@ -10147,6 +10287,34 @@
         "publisher": "Various national sources (compiled)"
       },
       "tags": [
+        "police"
+      ]
+    },
+    {
+      "slug": "lod:police-officer-south-africa-2022",
+      "name": "Police officer murdered on duty — South Africa (2022)",
+      "description": null,
+      "category": "occupation",
+      "group": "Work",
+      "micromorts": 189.0,
+      "exposure": "per_year",
+      "exposureDetail": "34 SAPS members murdered on duty (2022/23) ÷ ~179,600 officers; off-duty murders (often for service weapons) push the total much higher.",
+      "population": "South Africa sworn officers",
+      "region": "ZA",
+      "year": 2022,
+      "originalValue": "18.9/100,000 officers/year",
+      "originalUnit": "line-of-duty homicides per 100k officers per year",
+      "confidence": "medium",
+      "notes": null,
+      "source": {
+        "name": "Police line-of-duty homicide rates — national police statistics (compiled)",
+        "url": "https://en.wikipedia.org/wiki/List_of_countries_with_annual_rates_and_counts_for_killings_by_law_enforcement_officers",
+        "publisher": "Various (SAPS, StatCan, ONS, FBI LEOKA, national memorials)"
+      },
+      "tags": [
+        "country",
+        "homicide",
+        "occupation",
         "police"
       ]
     },
