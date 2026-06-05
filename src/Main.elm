@@ -2,6 +2,7 @@ port module Main exposing (main)
 
 import Browser
 import Browser.Events
+import Char
 import Browser.Navigation as Nav
 import Dict exposing (Dict)
 import Html exposing (Html, a, button, div, footer, h1, h2, header, input, label, main_, p, span, text)
@@ -750,6 +751,33 @@ categoryGroups =
 
 
 
+{-| Collapse the many spellings of the United States into a single token "usa"
+so that searching "USA", "US", "U.S.", or "United States" all match each other.
+Bare "us" is only rewritten when it stands alone as a word, so substrings like
+the "us" in "Australia" are left untouched. Operates on lowercased text.
+-}
+canonicalizeUsa : String -> String
+canonicalizeUsa s =
+    s
+        |> String.replace "united states of america" " usa "
+        |> String.replace "united states" " usa "
+        |> String.words
+        |> List.map
+            (\w ->
+                -- strip punctuation so "(US)", "US.", "U.S.", "U.S.A." all match
+                case String.filter Char.isAlphaNum w of
+                    "us" ->
+                        "usa"
+
+                    "usa" ->
+                        "usa"
+
+                    _ ->
+                        w
+            )
+        |> String.join " "
+
+
 applyFilters : Model -> List Risk -> List Risk
 applyFilters m risks =
     let
@@ -758,7 +786,7 @@ applyFilters m risks =
             m.query
                 |> String.toLower
                 |> String.split ","
-                |> List.map (String.words >> List.filter (not << String.isEmpty))
+                |> List.map (canonicalizeUsa >> String.words >> List.filter (not << String.isEmpty))
                 |> List.filter (not << List.isEmpty)
 
         matchesQuery r =
@@ -768,22 +796,41 @@ applyFilters m risks =
             else
                 let
                     hay =
-                        String.toLower
-                            (String.join " "
-                                [ r.name
-                                , r.category
-                                , r.exposure
-                                , Maybe.withDefault "" r.exposureDetail
-                                , Maybe.withDefault "" r.population
-                                , Maybe.withDefault "" r.region
-                                , Maybe.withDefault "" r.notes
-                                , Maybe.withDefault "" r.source.name
-                                , String.join " " r.tags
-                                ]
+                        canonicalizeUsa
+                            (String.toLower
+                                (String.join " "
+                                    [ r.name
+                                    , r.category
+                                    , r.exposure
+                                    , Maybe.withDefault "" r.exposureDetail
+                                    , Maybe.withDefault "" r.population
+                                    , Maybe.withDefault "" r.region
+                                    , Maybe.withDefault "" r.notes
+                                    , Maybe.withDefault "" r.source.name
+                                    , String.join " " r.tags
+                                    ]
+                                )
                             )
 
+                    -- bare words of the haystack (punctuation stripped), so the
+                    -- "usa" token can match whole-word instead of as a substring
+                    hayWords =
+                        hay
+                            |> String.words
+                            |> List.map (String.filter Char.isAlphaNum)
+                            |> Set.fromList
+
+                    tokenMatches t =
+                        if t == "usa" then
+                            -- whole-word: "us"/"usa"/"united states" match the
+                            -- USA, but not the "us" inside e.g. "Australia"
+                            Set.member "usa" hayWords
+
+                        else
+                            String.contains t hay
+
                     clauseMatches tokens =
-                        List.all (\t -> String.contains t hay) tokens
+                        List.all tokenMatches tokens
                 in
                 List.any clauseMatches clauses
 

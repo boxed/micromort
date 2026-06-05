@@ -6886,6 +6886,39 @@ var $elm$core$List$all = F2(
 			A2($elm$core$Basics$composeL, $elm$core$Basics$not, isOkay),
 			list);
 	});
+var $elm$core$String$filter = _String_filter;
+var $elm$core$String$replace = F3(
+	function (before, after, string) {
+		return A2(
+			$elm$core$String$join,
+			after,
+			A2($elm$core$String$split, before, string));
+	});
+var $elm$core$String$words = _String_words;
+var $author$project$Main$canonicalizeUsa = function (s) {
+	return A2(
+		$elm$core$String$join,
+		' ',
+		A2(
+			$elm$core$List$map,
+			function (w) {
+				var _v0 = A2($elm$core$String$filter, $elm$core$Char$isAlphaNum, w);
+				switch (_v0) {
+					case 'us':
+						return 'usa';
+					case 'usa':
+						return 'usa';
+					default:
+						return w;
+				}
+			},
+			$elm$core$String$words(
+				A3(
+					$elm$core$String$replace,
+					'united states',
+					' usa ',
+					A3($elm$core$String$replace, 'united states of america', ' usa ', s)))));
+};
 var $elm$core$List$isEmpty = function (xs) {
 	if (!xs.b) {
 		return true;
@@ -6894,7 +6927,6 @@ var $elm$core$List$isEmpty = function (xs) {
 	}
 };
 var $elm$core$String$toLower = _String_toLower;
-var $elm$core$String$words = _String_words;
 var $author$project$Main$applyFilters = F2(
 	function (m, risks) {
 		var matchesExposure = function (r) {
@@ -6910,9 +6942,12 @@ var $author$project$Main$applyFilters = F2(
 				$elm$core$List$map,
 				A2(
 					$elm$core$Basics$composeR,
-					$elm$core$String$words,
-					$elm$core$List$filter(
-						A2($elm$core$Basics$composeL, $elm$core$Basics$not, $elm$core$String$isEmpty))),
+					$author$project$Main$canonicalizeUsa,
+					A2(
+						$elm$core$Basics$composeR,
+						$elm$core$String$words,
+						$elm$core$List$filter(
+							A2($elm$core$Basics$composeL, $elm$core$Basics$not, $elm$core$String$isEmpty)))),
 				A2(
 					$elm$core$String$split,
 					',',
@@ -6921,29 +6956,33 @@ var $author$project$Main$applyFilters = F2(
 			if ($elm$core$List$isEmpty(clauses)) {
 				return true;
 			} else {
-				var hay = $elm$core$String$toLower(
+				var hay = $author$project$Main$canonicalizeUsa(
+					$elm$core$String$toLower(
+						A2(
+							$elm$core$String$join,
+							' ',
+							_List_fromArray(
+								[
+									r.q,
+									r.l,
+									r.E,
+									A2($elm$core$Maybe$withDefault, '', r._),
+									A2($elm$core$Maybe$withDefault, '', r.af),
+									A2($elm$core$Maybe$withDefault, '', r.ah),
+									A2($elm$core$Maybe$withDefault, '', r.ad),
+									A2($elm$core$Maybe$withDefault, '', r.aj.q),
+									A2($elm$core$String$join, ' ', r.am)
+								]))));
+				var hayWords = $elm$core$Set$fromList(
 					A2(
-						$elm$core$String$join,
-						' ',
-						_List_fromArray(
-							[
-								r.q,
-								r.l,
-								r.E,
-								A2($elm$core$Maybe$withDefault, '', r._),
-								A2($elm$core$Maybe$withDefault, '', r.af),
-								A2($elm$core$Maybe$withDefault, '', r.ah),
-								A2($elm$core$Maybe$withDefault, '', r.ad),
-								A2($elm$core$Maybe$withDefault, '', r.aj.q),
-								A2($elm$core$String$join, ' ', r.am)
-							])));
+						$elm$core$List$map,
+						$elm$core$String$filter($elm$core$Char$isAlphaNum),
+						$elm$core$String$words(hay)));
+				var tokenMatches = function (t) {
+					return (t === 'usa') ? A2($elm$core$Set$member, 'usa', hayWords) : A2($elm$core$String$contains, t, hay);
+				};
 				var clauseMatches = function (tokens) {
-					return A2(
-						$elm$core$List$all,
-						function (t) {
-							return A2($elm$core$String$contains, t, hay);
-						},
-						tokens);
+					return A2($elm$core$List$all, tokenMatches, tokens);
 				};
 				return A2($elm$core$List$any, clauseMatches, clauses);
 			}
@@ -7548,13 +7587,6 @@ var $elm$svg$Svg$Attributes$class = _VirtualDom_attribute('class');
 var $elm$core$String$fromFloat = _String_fromNumber;
 var $author$project$Main$padBottom = 40;
 var $author$project$Main$padTop = 30;
-var $elm$core$String$replace = F3(
-	function (before, after, string) {
-		return A2(
-			$elm$core$String$join,
-			after,
-			A2($elm$core$String$split, before, string));
-	});
 var $author$project$Main$catClass = function (cat) {
 	return 'cat-' + A3($elm$core$String$replace, ' ', '-', cat);
 };
