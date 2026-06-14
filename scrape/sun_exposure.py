@@ -102,6 +102,54 @@ ROWS = [
         "but kill an estimated ~2,000 Americans annually, mostly from advanced squamous-cell.",
         ("cancer", "skin", "uv", "sun"),
     ),
+    # --- Modifiable dose-response: what actually moves your melanoma risk ---
+    # Relative risks are for melanoma *incidence* (the best-studied endpoint),
+    # applied to the 0.3% baseline lifetime death risk as an approximation.
+    (
+        "melanoma-death-tanning-any",
+        "Melanoma death — any indoor-tanning use (lifetime, US)",
+        from_probability(0.003 * 1.20),
+        "lifetime", "Lifetime melanoma death risk, ever-user of tanning beds (RR 1.20)",
+        "US, both sexes", "+20% vs baseline (RR 1.20)", "relative risk applied to baseline",
+        "medium",
+        "Boniol 2012 (BMJ) meta-analysis: ever using a sunbed raises melanoma risk ~20%. "
+        "Adds ~600 µmt over a lifetime vs the 3,000 µmt baseline.",
+        ("cancer", "lifetime", "skin", "uv", "sun", "tanning"),
+    ),
+    (
+        "melanoma-death-tanning-young",
+        "Melanoma death — indoor tanning started before age 35 (lifetime, US)",
+        from_probability(0.003 * 1.59),
+        "lifetime", "Lifetime melanoma death risk, first sunbed use before 35 (RR 1.59)",
+        "US, both sexes", "+59% vs baseline (RR 1.59)", "relative risk applied to baseline",
+        "medium",
+        "Boniol 2012: starting indoor tanning before 35 raises melanoma risk ~59%. "
+        "Adds ~1,800 µmt over a lifetime — this is the single biggest avoidable lever.",
+        ("cancer", "lifetime", "skin", "uv", "sun", "tanning"),
+    ),
+    (
+        "melanoma-death-sunburns",
+        "Melanoma death — 5+ blistering sunburns in youth (lifetime, US)",
+        from_probability(0.003 * 1.80),
+        "lifetime", "Lifetime melanoma death risk, history of 5+ blistering sunburns ages 15–20 (HR 1.80)",
+        "US, both sexes", "+80% vs baseline (HR 1.80)", "relative risk applied to baseline",
+        "medium",
+        "Wu 2014 (Nurses' Health Study II): five or more blistering sunburns between 15–20 "
+        "raises melanoma risk ~80% — roughly a doubling. Adds ~2,400 µmt over a lifetime.",
+        ("cancer", "lifetime", "skin", "uv", "sun"),
+    ),
+    (
+        "melanoma-death-heavy-tanning",
+        "Melanoma death — heavy lifetime sunbed use (lifetime, US)",
+        from_probability(0.003 * 2.0),
+        "lifetime", "Lifetime melanoma death risk, frequent/early heavy tanning-bed use (RR ~2)",
+        "US, both sexes", "~2× baseline", "relative risk applied to baseline",
+        "low",
+        "High-frequency users and those who tan young see risk roughly double or more. "
+        "This is about what it takes to double your melanoma death risk: ~+3,000 µmt lifetime, "
+        "comparable to eating 50 g/day of processed meat.",
+        ("cancer", "lifetime", "skin", "uv", "sun", "tanning"),
+    ),
     # --- Sun/UV-attributable share of melanoma death ---
     (
         "melanoma-death-uv-attributable",

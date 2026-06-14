@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "count": 736,
+  "count": 740,
   "risks": [
     {
       "slug": "unodc:firearm-homicide-south-korea-2021",
@@ -14018,6 +14018,36 @@
       ]
     },
     {
+      "slug": "sun:melanoma-death-tanning-any-us-2024",
+      "name": "Melanoma death — any indoor-tanning use (lifetime, US)",
+      "description": "Boniol 2012 (BMJ) meta-analysis: ever using a sunbed raises melanoma risk ~20%. Adds ~600 µmt over a lifetime vs the 3,000 µmt baseline.",
+      "category": "cancer",
+      "group": "Health & Medicine",
+      "micromorts": 3600.0,
+      "exposure": "lifetime",
+      "exposureDetail": "Lifetime melanoma death risk, ever-user of tanning beds (RR 1.20)",
+      "population": "US, both sexes",
+      "region": "US",
+      "year": 2024,
+      "originalValue": "+20% vs baseline (RR 1.20)",
+      "originalUnit": "relative risk applied to baseline",
+      "confidence": "medium",
+      "notes": null,
+      "source": {
+        "name": "SEER / ACS / IARC — melanoma & UV exposure",
+        "url": "https://seer.cancer.gov/statfacts/html/melan.html",
+        "publisher": "NCI SEER, American Cancer Society, WHO IARC"
+      },
+      "tags": [
+        "cancer",
+        "lifetime",
+        "skin",
+        "sun",
+        "tanning",
+        "uv"
+      ]
+    },
+    {
       "slug": "med:live-kidney-donor-hypertensive",
       "name": "Live kidney donor (hypertensive)",
       "description": null,
@@ -14583,6 +14613,36 @@
       ]
     },
     {
+      "slug": "sun:melanoma-death-tanning-young-us-2024",
+      "name": "Melanoma death — indoor tanning started before age 35 (lifetime, US)",
+      "description": "Boniol 2012: starting indoor tanning before 35 raises melanoma risk ~59%. Adds ~1,800 µmt over a lifetime — this is the single biggest avoidable lever.",
+      "category": "cancer",
+      "group": "Health & Medicine",
+      "micromorts": 4770.0,
+      "exposure": "lifetime",
+      "exposureDetail": "Lifetime melanoma death risk, first sunbed use before 35 (RR 1.59)",
+      "population": "US, both sexes",
+      "region": "US",
+      "year": 2024,
+      "originalValue": "+59% vs baseline (RR 1.59)",
+      "originalUnit": "relative risk applied to baseline",
+      "confidence": "medium",
+      "notes": null,
+      "source": {
+        "name": "SEER / ACS / IARC — melanoma & UV exposure",
+        "url": "https://seer.cancer.gov/statfacts/html/melan.html",
+        "publisher": "NCI SEER, American Cancer Society, WHO IARC"
+      },
+      "tags": [
+        "cancer",
+        "lifetime",
+        "skin",
+        "sun",
+        "tanning",
+        "uv"
+      ]
+    },
+    {
       "slug": "hist-life:us-1900-age-005",
       "name": "All-cause mortality at age 5 (US, 1900)",
       "description": null,
@@ -14854,6 +14914,35 @@
       ]
     },
     {
+      "slug": "sun:melanoma-death-sunburns-us-2024",
+      "name": "Melanoma death — 5+ blistering sunburns in youth (lifetime, US)",
+      "description": "Wu 2014 (Nurses' Health Study II): five or more blistering sunburns between 15–20 raises melanoma risk ~80% — roughly a doubling. Adds ~2,400 µmt over a lifetime.",
+      "category": "cancer",
+      "group": "Health & Medicine",
+      "micromorts": 5400.0,
+      "exposure": "lifetime",
+      "exposureDetail": "Lifetime melanoma death risk, history of 5+ blistering sunburns ages 15–20 (HR 1.80)",
+      "population": "US, both sexes",
+      "region": "US",
+      "year": 2024,
+      "originalValue": "+80% vs baseline (HR 1.80)",
+      "originalUnit": "relative risk applied to baseline",
+      "confidence": "medium",
+      "notes": null,
+      "source": {
+        "name": "SEER / ACS / IARC — melanoma & UV exposure",
+        "url": "https://seer.cancer.gov/statfacts/html/melan.html",
+        "publisher": "NCI SEER, American Cancer Society, WHO IARC"
+      },
+      "tags": [
+        "cancer",
+        "lifetime",
+        "skin",
+        "sun",
+        "uv"
+      ]
+    },
+    {
       "slug": "space:lunar-1-year",
       "name": "Lunar surface — 1 year (radiation)",
       "description": null,
@@ -15035,6 +15124,36 @@
       "tags": [
         "blood",
         "cancer"
+      ]
+    },
+    {
+      "slug": "sun:melanoma-death-heavy-tanning-us-2024",
+      "name": "Melanoma death — heavy lifetime sunbed use (lifetime, US)",
+      "description": "High-frequency users and those who tan young see risk roughly double or more. This is about what it takes to double your melanoma death risk: ~+3,000 µmt lifetime, comparable to eating 50 g/day of processed meat.",
+      "category": "cancer",
+      "group": "Health & Medicine",
+      "micromorts": 6000.0,
+      "exposure": "lifetime",
+      "exposureDetail": "Lifetime melanoma death risk, frequent/early heavy tanning-bed use (RR ~2)",
+      "population": "US, both sexes",
+      "region": "US",
+      "year": 2024,
+      "originalValue": "~2× baseline",
+      "originalUnit": "relative risk applied to baseline",
+      "confidence": "low",
+      "notes": null,
+      "source": {
+        "name": "SEER / ACS / IARC — melanoma & UV exposure",
+        "url": "https://seer.cancer.gov/statfacts/html/melan.html",
+        "publisher": "NCI SEER, American Cancer Society, WHO IARC"
+      },
+      "tags": [
+        "cancer",
+        "lifetime",
+        "skin",
+        "sun",
+        "tanning",
+        "uv"
       ]
     },
     {
