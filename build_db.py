@@ -22,6 +22,7 @@ from scrape import (
     eu_heat,
     firearm_homicide_country,
     police_line_of_duty_global,
+    sun_exposure,
     sports_extra,
     sports_more,
     martial_arts,
@@ -169,6 +170,7 @@ SCRAPERS = [
     ("drowning", drowning.ingest),
     ("firearm_homicide_country", firearm_homicide_country.ingest),
     ("police_line_of_duty_global", police_line_of_duty_global.ingest),
+    ("sun_exposure", sun_exposure.ingest),
 ]
 
 

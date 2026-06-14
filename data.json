@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "count": 728,
+  "count": 736,
   "risks": [
     {
       "slug": "unodc:firearm-homicide-south-korea-2021",
@@ -4695,6 +4695,34 @@
       ]
     },
     {
+      "slug": "sun:nmsc-death-annual-us-2024",
+      "name": "Non-melanoma skin cancer death (annual, US)",
+      "description": "Basal- and squamous-cell cancers are the most common cancers overall (~5M cases/yr) but kill an estimated ~2,000 Americans annually, mostly from advanced squamous-cell.",
+      "category": "cancer",
+      "group": "Health & Medicine",
+      "micromorts": 6.0,
+      "exposure": "per_year",
+      "exposureDetail": "Estimated US basal/squamous-cell skin-cancer mortality",
+      "population": "US, all ages",
+      "region": "US",
+      "year": 2024,
+      "originalValue": "~2,000 deaths/year",
+      "originalUnit": "deaths per year over US population",
+      "confidence": "low",
+      "notes": null,
+      "source": {
+        "name": "SEER / ACS / IARC — melanoma & UV exposure",
+        "url": "https://seer.cancer.gov/statfacts/html/melan.html",
+        "publisher": "NCI SEER, American Cancer Society, WHO IARC"
+      },
+      "tags": [
+        "cancer",
+        "skin",
+        "sun",
+        "uv"
+      ]
+    },
+    {
       "slug": "ga:ga-fixed-wing-2023",
       "name": "General aviation fixed-wing (per flight hour, 2023)",
       "description": null,
@@ -5750,6 +5778,35 @@
       ]
     },
     {
+      "slug": "sun:melanoma-death-annual-female-us-2024",
+      "name": "Melanoma death (annual, US women)",
+      "description": null,
+      "category": "cancer",
+      "group": "Health & Medicine",
+      "micromorts": 14.0,
+      "exposure": "per_year",
+      "exposureDetail": "Age-adjusted US melanoma mortality, women",
+      "population": "US women, age-adjusted",
+      "region": "US",
+      "year": 2024,
+      "originalValue": "1.4/100,000",
+      "originalUnit": "age-adjusted deaths per 100k per year",
+      "confidence": "high",
+      "notes": null,
+      "source": {
+        "name": "SEER / ACS / IARC — melanoma & UV exposure",
+        "url": "https://seer.cancer.gov/statfacts/html/melan.html",
+        "publisher": "NCI SEER, American Cancer Society, WHO IARC"
+      },
+      "tags": [
+        "cancer",
+        "demographic",
+        "skin",
+        "sun",
+        "uv"
+      ]
+    },
+    {
       "slug": "wiki:homicide-ca-year",
       "name": "Homicide (Canada)",
       "description": null,
@@ -6250,6 +6307,34 @@
       ]
     },
     {
+      "slug": "sun:melanoma-death-annual-us-2024",
+      "name": "Melanoma death (annual, US)",
+      "description": "~8,000 US melanoma deaths per year on ~100,000 new diagnoses.",
+      "category": "cancer",
+      "group": "Health & Medicine",
+      "micromorts": 20.0,
+      "exposure": "per_year",
+      "exposureDetail": "Age-adjusted US melanoma mortality",
+      "population": "US, age-adjusted (2000 std)",
+      "region": "US",
+      "year": 2024,
+      "originalValue": "2.0/100,000",
+      "originalUnit": "age-adjusted deaths per 100k per year",
+      "confidence": "high",
+      "notes": null,
+      "source": {
+        "name": "SEER / ACS / IARC — melanoma & UV exposure",
+        "url": "https://seer.cancer.gov/statfacts/html/melan.html",
+        "publisher": "NCI SEER, American Cancer Society, WHO IARC"
+      },
+      "tags": [
+        "cancer",
+        "skin",
+        "sun",
+        "uv"
+      ]
+    },
+    {
       "slug": "wiki:baseline-all-causes-us-day",
       "name": "All causes baseline (US)",
       "description": null,
@@ -6646,6 +6731,35 @@
       },
       "tags": [
         "police"
+      ]
+    },
+    {
+      "slug": "sun:melanoma-death-annual-male-us-2024",
+      "name": "Melanoma death (annual, US men)",
+      "description": null,
+      "category": "cancer",
+      "group": "Health & Medicine",
+      "micromorts": 28.0,
+      "exposure": "per_year",
+      "exposureDetail": "Age-adjusted US melanoma mortality, men",
+      "population": "US men, age-adjusted",
+      "region": "US",
+      "year": 2024,
+      "originalValue": "2.8/100,000",
+      "originalUnit": "age-adjusted deaths per 100k per year",
+      "confidence": "high",
+      "notes": null,
+      "source": {
+        "name": "SEER / ACS / IARC — melanoma & UV exposure",
+        "url": "https://seer.cancer.gov/statfacts/html/melan.html",
+        "publisher": "NCI SEER, American Cancer Society, WHO IARC"
+      },
+      "tags": [
+        "cancer",
+        "demographic",
+        "skin",
+        "sun",
+        "uv"
       ]
     },
     {
@@ -13256,6 +13370,36 @@
       ]
     },
     {
+      "slug": "sun:melanoma-death-lifetime-female-us-2024",
+      "name": "Melanoma death (lifetime, US women)",
+      "description": null,
+      "category": "cancer",
+      "group": "Health & Medicine",
+      "micromorts": 2000.0,
+      "exposure": "lifetime",
+      "exposureDetail": "Cumulative US lifetime probability of dying from melanoma",
+      "population": null,
+      "region": "US",
+      "year": 2024,
+      "originalValue": "0.2% lifetime mortality risk",
+      "originalUnit": "lifetime mortality probability",
+      "confidence": "high",
+      "notes": null,
+      "source": {
+        "name": "SEER / ACS / IARC — melanoma & UV exposure",
+        "url": "https://seer.cancer.gov/statfacts/html/melan.html",
+        "publisher": "NCI SEER, American Cancer Society, WHO IARC"
+      },
+      "tags": [
+        "cancer",
+        "demographic",
+        "lifetime",
+        "skin",
+        "sun",
+        "uv"
+      ]
+    },
+    {
       "slug": "cdc-life:age-035-us-2022",
       "name": "All-cause mortality at age 35 (US, 2022)",
       "description": null,
@@ -13474,6 +13618,35 @@
       ]
     },
     {
+      "slug": "sun:melanoma-death-uv-attributable-us-2024",
+      "name": "Melanoma death from UV/sun (lifetime, US)",
+      "description": "CDC attributes ~90% of melanomas to UV. This is the avoidable portion of lifetime melanoma mortality — i.e. sun protection / avoiding tanning beds targets this slice.",
+      "category": "cancer",
+      "group": "Health & Medicine",
+      "micromorts": 2700.0,
+      "exposure": "lifetime",
+      "exposureDetail": "Lifetime melanoma death risk attributable to UV exposure (~90% share)",
+      "population": "US, both sexes",
+      "region": "US",
+      "year": 2024,
+      "originalValue": "~0.27% lifetime",
+      "originalUnit": "UV-attributable fraction of lifetime melanoma death",
+      "confidence": "medium",
+      "notes": null,
+      "source": {
+        "name": "SEER / ACS / IARC — melanoma & UV exposure",
+        "url": "https://seer.cancer.gov/statfacts/html/melan.html",
+        "publisher": "NCI SEER, American Cancer Society, WHO IARC"
+      },
+      "tags": [
+        "cancer",
+        "lifetime",
+        "skin",
+        "sun",
+        "uv"
+      ]
+    },
+    {
       "slug": "wiki:matterhorn-ascent",
       "name": "Matterhorn summit attempt",
       "description": null,
@@ -13628,6 +13801,35 @@
       "tags": [
         "cancer",
         "neuro"
+      ]
+    },
+    {
+      "slug": "sun:melanoma-death-lifetime-us-2024",
+      "name": "Melanoma death (lifetime, US)",
+      "description": "Roughly 1 in 330. About 90% of melanomas are attributed to UV exposure (sun + tanning).",
+      "category": "cancer",
+      "group": "Health & Medicine",
+      "micromorts": 3000.0,
+      "exposure": "lifetime",
+      "exposureDetail": "Cumulative US lifetime probability of dying from melanoma",
+      "population": "US, both sexes",
+      "region": "US",
+      "year": 2024,
+      "originalValue": "0.3% lifetime mortality risk",
+      "originalUnit": "lifetime mortality probability",
+      "confidence": "high",
+      "notes": null,
+      "source": {
+        "name": "SEER / ACS / IARC — melanoma & UV exposure",
+        "url": "https://seer.cancer.gov/statfacts/html/melan.html",
+        "publisher": "NCI SEER, American Cancer Society, WHO IARC"
+      },
+      "tags": [
+        "cancer",
+        "lifetime",
+        "skin",
+        "sun",
+        "uv"
       ]
     },
     {
@@ -14130,6 +14332,36 @@
       "tags": [
         "cancer",
         "gi"
+      ]
+    },
+    {
+      "slug": "sun:melanoma-death-lifetime-male-us-2024",
+      "name": "Melanoma death (lifetime, US men)",
+      "description": "Men have higher melanoma mortality than women, largely from later detection.",
+      "category": "cancer",
+      "group": "Health & Medicine",
+      "micromorts": 4000.0,
+      "exposure": "lifetime",
+      "exposureDetail": "Cumulative US lifetime probability of dying from melanoma",
+      "population": null,
+      "region": "US",
+      "year": 2024,
+      "originalValue": "0.4% lifetime mortality risk",
+      "originalUnit": "lifetime mortality probability",
+      "confidence": "high",
+      "notes": null,
+      "source": {
+        "name": "SEER / ACS / IARC — melanoma & UV exposure",
+        "url": "https://seer.cancer.gov/statfacts/html/melan.html",
+        "publisher": "NCI SEER, American Cancer Society, WHO IARC"
+      },
+      "tags": [
+        "cancer",
+        "demographic",
+        "lifetime",
+        "skin",
+        "sun",
+        "uv"
       ]
     },
     {
