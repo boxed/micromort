@@ -1,11 +1,12 @@
-"""Highly lethal viral hemorrhagic fevers and historical infectious diseases.
+"""Highly lethal viral hemorrhagic fevers.
 
 Sources:
 - WHO Ebola disease fact sheet (~50% average CFR; 25-90% across outbreaks).
 - WHO Marburg virus disease fact sheet (~88% peak CFR).
 - Lytras et al. 2025 (JoGH) — global outbreak case fatality summary.
-- WHO measles fact sheet (CFR 0.1% high-income; 5-15% in vulnerable populations).
-- CDC — Polio paralytic case-fatality.
+
+(Measles, polio and smallpox previously lived here; they now sit in the
+`vaccine-preventable` category — see scrape/vaccine_preventable.py.)
 """
 from __future__ import annotations
 
@@ -31,21 +32,6 @@ SOURCES = {
         url="https://jogh.org/2025/jogh-15-04151/",
         publisher="Journal of Global Health",
     ),
-    "who_measles": dict(
-        name="WHO — Measles fact sheet",
-        url="https://www.who.int/news-room/fact-sheets/detail/measles",
-        publisher="World Health Organization",
-    ),
-    "cdc_polio": dict(
-        name="CDC Pink Book — Poliomyelitis",
-        url="https://www.cdc.gov/pinkbook/hcp/table-of-contents/chapter-18-poliomyelitis.html",
-        publisher="US CDC",
-    ),
-    "wiki_smallpox": dict(
-        name="Wikipedia — Smallpox",
-        url="https://en.wikipedia.org/wiki/Smallpox",
-        publisher="Wikipedia",
-    ),
 }
 
 ROWS = [
@@ -66,22 +52,9 @@ ROWS = [
      "Ebola virus disease (1996-2023 meta-analysis case-fatality)",
      0.63, ("infection", "vhf"),
      "JoGH 2025 meta-analysis: 63% CFR across outbreaks."),
-    ("who_measles", "measles-untreated",
-     "Measles (case, low-income/unvaccinated setting)",
-     0.10, ("infection", "vaccine-preventable"),
-     "5-15% CFR in vulnerable populations without care."),
-    ("who_measles", "measles-modern-hic",
-     "Measles (case, high-income setting)",
-     0.001, ("infection", "vaccine-preventable"),
-     "≈0.1% CFR with modern supportive care."),
-    ("cdc_polio", "polio-paralytic",
-     "Poliomyelitis (paralytic case)",
-     0.05, ("infection", "vaccine-preventable"),
-     "Bulbar paralytic polio case-fatality 2-10%; midpoint shown."),
-    ("wiki_smallpox", "smallpox-variola-major",
-     "Smallpox (Variola major, per case, pre-eradication)",
-     0.30, ("infection", "historical", "eradicated"),
-     "Average CFR ~30% before eradication (1980)."),
+    # Measles, polio and smallpox moved to scrape/vaccine_preventable.py so
+    # they sit in the `vaccine-preventable` category alongside the vaccines
+    # that prevent them.
 ]
 
 

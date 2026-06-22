@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "count": 743,
+  "count": 749,
   "risks": [
     {
       "slug": "unodc:firearm-homicide-south-korea-2021",
@@ -551,7 +551,7 @@
       "name": "Anaphylaxis (any vaccine, per dose)",
       "description": null,
       "category": "vaccine",
-      "group": "Other",
+      "group": "Health & Medicine",
       "micromorts": 0.03333333333333333,
       "exposure": "per_event",
       "exposureDetail": "Anaphylaxis ~1.3/million doses across vaccines (CDC); fatal in <1% when epinephrine is available.",
@@ -886,7 +886,7 @@
       "name": "Influenza vaccine (inactivated)",
       "description": null,
       "category": "vaccine",
-      "group": "Other",
+      "group": "Health & Medicine",
       "micromorts": 0.09999999999999999,
       "exposure": "per_event",
       "exposureDetail": "Anaphylaxis-related mortality is exceedingly rare.",
@@ -937,7 +937,7 @@
       "name": "mRNA COVID-19 (Pfizer/Moderna, per dose)",
       "description": null,
       "category": "vaccine",
-      "group": "Other",
+      "group": "Health & Medicine",
       "micromorts": 0.1,
       "exposure": "per_event",
       "exposureDetail": "Anaphylaxis ~2–5/million doses (rarely fatal); myocarditis deaths exceptionally rare.",
@@ -1401,7 +1401,7 @@
       "name": "Smallpox vaccine (revaccination)",
       "description": null,
       "category": "vaccine",
-      "group": "Other",
+      "group": "Health & Medicine",
       "micromorts": 0.25,
       "exposure": "per_event",
       "exposureDetail": "~1 death per 4 million in revaccinated; prior immunity lowers risk.",
@@ -1896,7 +1896,7 @@
       "name": "Janssen/J&J COVID-19 (per dose)",
       "description": null,
       "category": "vaccine",
-      "group": "Other",
+      "group": "Health & Medicine",
       "micromorts": 0.5,
       "exposure": "per_event",
       "exposureDetail": "TTS ~3/million doses with ~15% case fatality → ~0.5 deaths/million (US VAERS/CDC).",
@@ -2598,7 +2598,7 @@
       "name": "Smallpox vaccine (primary dose)",
       "description": null,
       "category": "vaccine",
-      "group": "Other",
+      "group": "Health & Medicine",
       "micromorts": 1.0,
       "exposure": "per_event",
       "exposureDetail": "~1 death per million primary recipients (encephalitis, progressive vaccinia).",
@@ -2624,7 +2624,7 @@
       "name": "MMR vaccine",
       "description": null,
       "category": "vaccine",
-      "group": "Other",
+      "group": "Health & Medicine",
       "micromorts": 1.0,
       "exposure": "per_event",
       "exposureDetail": "Severe allergic reaction mortality, conservative upper bound.",
@@ -3504,7 +3504,7 @@
       "name": "Yellow fever vaccine (any dose)",
       "description": null,
       "category": "vaccine",
-      "group": "Other",
+      "group": "Health & Medicine",
       "micromorts": 2.5,
       "exposure": "per_event",
       "exposureDetail": "Viscerotropic disease ~0.4/100k doses with ~60% case fatality → ~1 death per 400k.",
@@ -3578,37 +3578,11 @@
       ]
     },
     {
-      "slug": "wiki:astrazeneca-covid-dose",
-      "name": "AstraZeneca COVID-19 vaccination",
-      "description": null,
-      "category": "medical",
-      "group": "Health & Medicine",
-      "micromorts": 2.9,
-      "exposure": "per_event",
-      "exposureDetail": "Per dose, thromboembolic risk",
-      "population": null,
-      "region": null,
-      "year": 2021,
-      "originalValue": null,
-      "originalUnit": "per_event",
-      "confidence": "medium",
-      "notes": null,
-      "source": {
-        "name": "Wikipedia — Micromort (live)",
-        "url": "https://en.wikipedia.org/wiki/Micromort",
-        "publisher": "Wikipedia"
-      },
-      "tags": [
-        "covid",
-        "vaccine"
-      ]
-    },
-    {
       "slug": "vax:astrazeneca-vax",
       "name": "AstraZeneca COVID-19 (per dose)",
       "description": null,
       "category": "vaccine",
-      "group": "Other",
+      "group": "Health & Medicine",
       "micromorts": 2.9,
       "exposure": "per_event",
       "exposureDetail": "Thrombosis with thrombocytopenia (TTS/VITT); ~2.9 deaths/million doses (Wikipedia table).",
@@ -4937,7 +4911,7 @@
       "name": "Yellow fever vaccine (age 60+)",
       "description": null,
       "category": "vaccine",
-      "group": "Other",
+      "group": "Health & Medicine",
       "micromorts": 7.142857142857142,
       "exposure": "per_event",
       "exposureDetail": "Viscerotropic disease incidence rises ~3× in first-time recipients aged ≥60.",
@@ -6198,31 +6172,6 @@
       ]
     },
     {
-      "slug": "wiki:covid-inf-age10",
-      "name": "COVID-19 infection, age 10",
-      "description": null,
-      "category": "infectious",
-      "group": "Health & Medicine",
-      "micromorts": 20.0,
-      "exposure": "per_event",
-      "exposureDetail": "Per infection, Dec 2020",
-      "population": null,
-      "region": null,
-      "year": 2020,
-      "originalValue": null,
-      "originalUnit": "per_event",
-      "confidence": "medium",
-      "notes": null,
-      "source": {
-        "name": "Wikipedia — Micromort (live)",
-        "url": "https://en.wikipedia.org/wiki/Micromort",
-        "publisher": "Wikipedia"
-      },
-      "tags": [
-        "covid"
-      ]
-    },
-    {
       "slug": "rad:mammogram",
       "name": "Mammogram",
       "description": null,
@@ -6247,6 +6196,32 @@
         "imaging",
         "radiation",
         "screening"
+      ]
+    },
+    {
+      "slug": "vpd:covid-age10",
+      "name": "COVID-19 infection, age 10",
+      "description": null,
+      "category": "vaccine-preventable",
+      "group": "Health & Medicine",
+      "micromorts": 20.0,
+      "exposure": "per_event",
+      "exposureDetail": "Per infection, age 10, pre-vaccine.",
+      "population": null,
+      "region": null,
+      "year": null,
+      "originalValue": "Dec 2020 estimate",
+      "originalUnit": "deaths per infection/case",
+      "confidence": "medium",
+      "notes": null,
+      "source": {
+        "name": "COVID-19 infection-fatality rate (age-stratified meta-analyses)",
+        "url": "https://www.nature.com/articles/s41586-020-2918-0",
+        "publisher": "Levin et al. 2020 / O'Driscoll et al. 2021 / Wikipedia micromort table"
+      },
+      "tags": [
+        "covid",
+        "vaccine-preventable"
       ]
     },
     {
@@ -7667,6 +7642,31 @@
       ]
     },
     {
+      "slug": "vpd:rubella",
+      "name": "Rubella (per case)",
+      "description": null,
+      "category": "vaccine-preventable",
+      "group": "Health & Medicine",
+      "micromorts": 50.0,
+      "exposure": "per_event",
+      "exposureDetail": "Rubella itself rarely kills; the real danger is congenital rubella syndrome when a pregnant woman is infected, which is not captured by this per-case figure.",
+      "population": null,
+      "region": null,
+      "year": null,
+      "originalValue": "very low direct CFR",
+      "originalUnit": "deaths per infection/case",
+      "confidence": "medium",
+      "notes": null,
+      "source": {
+        "name": "CDC Pink Book — Vaccine-preventable diseases",
+        "url": "https://www.cdc.gov/pinkbook/hcp/table-of-contents/index.html",
+        "publisher": "US CDC"
+      },
+      "tags": [
+        "vaccine-preventable"
+      ]
+    },
+    {
       "slug": "sport:bull-riding-year",
       "name": "Bull riding (per professional, per year)",
       "description": null,
@@ -8756,31 +8756,6 @@
       ]
     },
     {
-      "slug": "wiki:covid-inf-age25",
-      "name": "COVID-19 infection, age 25",
-      "description": null,
-      "category": "infectious",
-      "group": "Health & Medicine",
-      "micromorts": 100.0,
-      "exposure": "per_event",
-      "exposureDetail": null,
-      "population": null,
-      "region": null,
-      "year": 2020,
-      "originalValue": null,
-      "originalUnit": "per_event",
-      "confidence": "medium",
-      "notes": null,
-      "source": {
-        "name": "Wikipedia — Micromort (live)",
-        "url": "https://en.wikipedia.org/wiki/Micromort",
-        "publisher": "Wikipedia"
-      },
-      "tags": [
-        "covid"
-      ]
-    },
-    {
       "slug": "who-maternal:high-income-countries-2023",
       "name": "Childbirth — High-income countries (2023)",
       "description": null,
@@ -8882,6 +8857,57 @@
       "tags": [
         "imaging",
         "radiation"
+      ]
+    },
+    {
+      "slug": "vpd:covid-age25",
+      "name": "COVID-19 infection, age 25",
+      "description": null,
+      "category": "vaccine-preventable",
+      "group": "Health & Medicine",
+      "micromorts": 100.0,
+      "exposure": "per_event",
+      "exposureDetail": "Per infection, age 25, pre-vaccine.",
+      "population": null,
+      "region": null,
+      "year": null,
+      "originalValue": "Dec 2020 estimate",
+      "originalUnit": "deaths per infection/case",
+      "confidence": "medium",
+      "notes": null,
+      "source": {
+        "name": "COVID-19 infection-fatality rate (age-stratified meta-analyses)",
+        "url": "https://www.nature.com/articles/s41586-020-2918-0",
+        "publisher": "Levin et al. 2020 / O'Driscoll et al. 2021 / Wikipedia micromort table"
+      },
+      "tags": [
+        "covid",
+        "vaccine-preventable"
+      ]
+    },
+    {
+      "slug": "vpd:mumps",
+      "name": "Mumps (per case)",
+      "description": null,
+      "category": "vaccine-preventable",
+      "group": "Health & Medicine",
+      "micromorts": 100.0,
+      "exposure": "per_event",
+      "exposureDetail": "Death is rare, almost always via mumps encephalitis.",
+      "population": null,
+      "region": null,
+      "year": null,
+      "originalValue": "~1 in 10,000 cases",
+      "originalUnit": "deaths per infection/case",
+      "confidence": "medium",
+      "notes": null,
+      "source": {
+        "name": "CDC Pink Book — Vaccine-preventable diseases",
+        "url": "https://www.cdc.gov/pinkbook/hcp/table-of-contents/index.html",
+        "publisher": "US CDC"
+      },
+      "tags": [
+        "vaccine-preventable"
       ]
     },
     {
@@ -12950,10 +12976,10 @@
       ]
     },
     {
-      "slug": "vhf:measles-modern-hic",
-      "name": "Measles (case, high-income setting)",
+      "slug": "vpd:measles-hic",
+      "name": "Measles (per case, high-income setting)",
       "description": null,
-      "category": "infectious",
+      "category": "vaccine-preventable",
       "group": "Health & Medicine",
       "micromorts": 1000.0,
       "exposure": "per_event",
@@ -12961,8 +12987,8 @@
       "population": null,
       "region": null,
       "year": null,
-      "originalValue": "0.1% case-fatality",
-      "originalUnit": "case-fatality probability",
+      "originalValue": "~0.1% case-fatality",
+      "originalUnit": "deaths per infection/case",
       "confidence": "medium",
       "notes": null,
       "source": {
@@ -12971,7 +12997,31 @@
         "publisher": "World Health Organization"
       },
       "tags": [
-        "infection",
+        "vaccine-preventable"
+      ]
+    },
+    {
+      "slug": "vpd:influenza",
+      "name": "Influenza (seasonal, per symptomatic case)",
+      "description": null,
+      "category": "vaccine-preventable",
+      "group": "Health & Medicine",
+      "micromorts": 1000.0,
+      "exposure": "per_event",
+      "exposureDetail": "Seasonal-average ≈0.1%; strongly age-dependent — far higher in the elderly, far lower in children.",
+      "population": null,
+      "region": null,
+      "year": null,
+      "originalValue": "~0.1% case-fatality",
+      "originalUnit": "deaths per infection/case",
+      "confidence": "medium",
+      "notes": null,
+      "source": {
+        "name": "CDC — Disease burden of influenza",
+        "url": "https://www.cdc.gov/flu/about/burden/index.html",
+        "publisher": "US CDC"
+      },
+      "tags": [
         "vaccine-preventable"
       ]
     },
@@ -14258,31 +14308,6 @@
       ]
     },
     {
-      "slug": "wiki:covid-inf-age55",
-      "name": "COVID-19 infection, age 55",
-      "description": null,
-      "category": "infectious",
-      "group": "Health & Medicine",
-      "micromorts": 4000.0,
-      "exposure": "per_event",
-      "exposureDetail": null,
-      "population": null,
-      "region": null,
-      "year": 2020,
-      "originalValue": null,
-      "originalUnit": "per_event",
-      "confidence": "medium",
-      "notes": null,
-      "source": {
-        "name": "Wikipedia — Micromort (live)",
-        "url": "https://en.wikipedia.org/wiki/Micromort",
-        "publisher": "Wikipedia"
-      },
-      "tags": [
-        "covid"
-      ]
-    },
-    {
       "slug": "space:iss-6mo-solar-max",
       "name": "International Space Station — 6-month mission (solar max)",
       "description": null,
@@ -14307,6 +14332,32 @@
         "iss",
         "radiation",
         "space"
+      ]
+    },
+    {
+      "slug": "vpd:covid-age55",
+      "name": "COVID-19 infection, age 55",
+      "description": null,
+      "category": "vaccine-preventable",
+      "group": "Health & Medicine",
+      "micromorts": 4000.0,
+      "exposure": "per_event",
+      "exposureDetail": "Per infection, age 55, pre-vaccine.",
+      "population": null,
+      "region": null,
+      "year": null,
+      "originalValue": "Dec 2020 estimate",
+      "originalUnit": "deaths per infection/case",
+      "confidence": "medium",
+      "notes": null,
+      "source": {
+        "name": "COVID-19 infection-fatality rate (age-stratified meta-analyses)",
+        "url": "https://www.nature.com/articles/s41586-020-2918-0",
+        "publisher": "Levin et al. 2020 / O'Driscoll et al. 2021 / Wikipedia micromort table"
+      },
+      "tags": [
+        "covid",
+        "vaccine-preventable"
       ]
     },
     {
@@ -14801,6 +14852,32 @@
       "tags": [
         "emergency",
         "surgery"
+      ]
+    },
+    {
+      "slug": "vpd:covid-avg",
+      "name": "COVID-19 (per infection, all-ages avg, pre-vaccine)",
+      "description": null,
+      "category": "vaccine-preventable",
+      "group": "Health & Medicine",
+      "micromorts": 5000.0,
+      "exposure": "per_event",
+      "exposureDetail": "Population-average pre-vaccine infection-fatality ≈0.5–1%; compare ~0.1–2.9 µmt/dose for the vaccines.",
+      "population": null,
+      "region": null,
+      "year": null,
+      "originalValue": "~0.5% IFR",
+      "originalUnit": "deaths per infection/case",
+      "confidence": "medium",
+      "notes": null,
+      "source": {
+        "name": "COVID-19 infection-fatality rate (age-stratified meta-analyses)",
+        "url": "https://www.nature.com/articles/s41586-020-2918-0",
+        "publisher": "Levin et al. 2020 / O'Driscoll et al. 2021 / Wikipedia micromort table"
+      },
+      "tags": [
+        "covid",
+        "vaccine-preventable"
       ]
     },
     {
@@ -15910,6 +15987,31 @@
       ]
     },
     {
+      "slug": "vpd:pertussis-infant",
+      "name": "Pertussis / whooping cough (infant case)",
+      "description": null,
+      "category": "vaccine-preventable",
+      "group": "Health & Medicine",
+      "micromorts": 10000.0,
+      "exposure": "per_event",
+      "exposureDetail": "Case-fatality ~1% in unvaccinated infants under 1 year; negligible in healthy adults.",
+      "population": null,
+      "region": null,
+      "year": null,
+      "originalValue": "~1% of infant cases",
+      "originalUnit": "deaths per infection/case",
+      "confidence": "medium",
+      "notes": null,
+      "source": {
+        "name": "CDC Pink Book — Vaccine-preventable diseases",
+        "url": "https://www.cdc.gov/pinkbook/hcp/table-of-contents/index.html",
+        "publisher": "US CDC"
+      },
+      "tags": [
+        "vaccine-preventable"
+      ]
+    },
+    {
       "slug": "cancer-life:liver-us-2024",
       "name": "Liver cancer (lifetime)",
       "description": null,
@@ -16233,28 +16335,29 @@
       ]
     },
     {
-      "slug": "wiki:covid-inf-age65",
+      "slug": "vpd:covid-age65",
       "name": "COVID-19 infection, age 65",
       "description": null,
-      "category": "infectious",
+      "category": "vaccine-preventable",
       "group": "Health & Medicine",
       "micromorts": 14000.0,
       "exposure": "per_event",
-      "exposureDetail": null,
+      "exposureDetail": "Per infection, age 65, pre-vaccine.",
       "population": null,
       "region": null,
-      "year": 2020,
-      "originalValue": null,
-      "originalUnit": "per_event",
+      "year": null,
+      "originalValue": "Dec 2020 estimate",
+      "originalUnit": "deaths per infection/case",
       "confidence": "medium",
       "notes": null,
       "source": {
-        "name": "Wikipedia — Micromort (live)",
-        "url": "https://en.wikipedia.org/wiki/Micromort",
-        "publisher": "Wikipedia"
+        "name": "COVID-19 infection-fatality rate (age-stratified meta-analyses)",
+        "url": "https://www.nature.com/articles/s41586-020-2918-0",
+        "publisher": "Levin et al. 2020 / O'Driscoll et al. 2021 / Wikipedia micromort table"
       },
       "tags": [
-        "covid"
+        "covid",
+        "vaccine-preventable"
       ]
     },
     {
@@ -17291,28 +17394,29 @@
       ]
     },
     {
-      "slug": "wiki:covid-inf-age75",
+      "slug": "vpd:covid-age75",
       "name": "COVID-19 infection, age 75",
       "description": null,
-      "category": "infectious",
+      "category": "vaccine-preventable",
       "group": "Health & Medicine",
       "micromorts": 46000.0,
       "exposure": "per_event",
-      "exposureDetail": null,
+      "exposureDetail": "Per infection, age 75, pre-vaccine.",
       "population": null,
       "region": null,
-      "year": 2020,
-      "originalValue": null,
-      "originalUnit": "per_event",
+      "year": null,
+      "originalValue": "Dec 2020 estimate",
+      "originalUnit": "deaths per infection/case",
       "confidence": "medium",
       "notes": null,
       "source": {
-        "name": "Wikipedia — Micromort (live)",
-        "url": "https://en.wikipedia.org/wiki/Micromort",
-        "publisher": "Wikipedia"
+        "name": "COVID-19 infection-fatality rate (age-stratified meta-analyses)",
+        "url": "https://www.nature.com/articles/s41586-020-2918-0",
+        "publisher": "Levin et al. 2020 / O'Driscoll et al. 2021 / Wikipedia micromort table"
       },
       "tags": [
-        "covid"
+        "covid",
+        "vaccine-preventable"
       ]
     },
     {
@@ -17427,6 +17531,31 @@
       ]
     },
     {
+      "slug": "vpd:polio",
+      "name": "Poliomyelitis (paralytic case)",
+      "description": null,
+      "category": "vaccine-preventable",
+      "group": "Health & Medicine",
+      "micromorts": 50000.0,
+      "exposure": "per_event",
+      "exposureDetail": "Paralytic polio CFR 2–10% (higher for bulbar disease); midpoint shown.",
+      "population": null,
+      "region": null,
+      "year": null,
+      "originalValue": "2–10% case-fatality",
+      "originalUnit": "deaths per infection/case",
+      "confidence": "medium",
+      "notes": null,
+      "source": {
+        "name": "CDC Pink Book — Vaccine-preventable diseases",
+        "url": "https://www.cdc.gov/pinkbook/hcp/table-of-contents/index.html",
+        "publisher": "US CDC"
+      },
+      "tags": [
+        "vaccine-preventable"
+      ]
+    },
+    {
       "slug": "life:overweight-man-cvd",
       "name": "Overweight man (BMI 25-30, lifetime cardiovascular-disease excess)",
       "description": null,
@@ -17451,32 +17580,6 @@
         "cardiovascular",
         "lifestyle",
         "obesity"
-      ]
-    },
-    {
-      "slug": "vhf:polio-paralytic",
-      "name": "Poliomyelitis (paralytic case)",
-      "description": null,
-      "category": "infectious",
-      "group": "Health & Medicine",
-      "micromorts": 50000.0,
-      "exposure": "per_event",
-      "exposureDetail": "Bulbar paralytic polio case-fatality 2-10%; midpoint shown.",
-      "population": null,
-      "region": null,
-      "year": null,
-      "originalValue": "5.0% case-fatality",
-      "originalUnit": "case-fatality probability",
-      "confidence": "medium",
-      "notes": null,
-      "source": {
-        "name": "CDC Pink Book — Poliomyelitis",
-        "url": "https://www.cdc.gov/pinkbook/hcp/table-of-contents/chapter-18-poliomyelitis.html",
-        "publisher": "US CDC"
-      },
-      "tags": [
-        "infection",
-        "vaccine-preventable"
       ]
     },
     {
@@ -17784,6 +17887,31 @@
       ]
     },
     {
+      "slug": "vpd:diphtheria",
+      "name": "Diphtheria (per case)",
+      "description": null,
+      "category": "vaccine-preventable",
+      "group": "Health & Medicine",
+      "micromorts": 70000.0,
+      "exposure": "per_event",
+      "exposureDetail": "Respiratory diphtheria CFR 5–10%, higher in the very young and old.",
+      "population": null,
+      "region": null,
+      "year": null,
+      "originalValue": "5–10% case-fatality",
+      "originalUnit": "deaths per infection/case",
+      "confidence": "medium",
+      "notes": null,
+      "source": {
+        "name": "CDC Pink Book — Vaccine-preventable diseases",
+        "url": "https://www.cdc.gov/pinkbook/hcp/table-of-contents/index.html",
+        "publisher": "US CDC"
+      },
+      "tags": [
+        "vaccine-preventable"
+      ]
+    },
+    {
       "slug": "u5:sub-saharan-africa-2023",
       "name": "Under-5 mortality — Sub-Saharan Africa (region) (2023)",
       "description": null,
@@ -17809,6 +17937,32 @@
         "child",
         "country",
         "u5mr"
+      ]
+    },
+    {
+      "slug": "vpd:yellow-fever",
+      "name": "Yellow fever (per symptomatic case)",
+      "description": null,
+      "category": "vaccine-preventable",
+      "group": "Health & Medicine",
+      "micromorts": 75000.0,
+      "exposure": "per_event",
+      "exposureDetail": "~15% of symptomatic cases enter the toxic phase, ~half of those die (toxic-phase CFR 30–50%).",
+      "population": null,
+      "region": null,
+      "year": null,
+      "originalValue": "~7.5% of symptomatic cases",
+      "originalUnit": "deaths per infection/case",
+      "confidence": "medium",
+      "notes": null,
+      "source": {
+        "name": "WHO — Yellow fever fact sheet",
+        "url": "https://www.who.int/news-room/fact-sheets/detail/yellow-fever",
+        "publisher": "World Health Organization"
+      },
+      "tags": [
+        "travel",
+        "vaccine-preventable"
       ]
     },
     {
@@ -17947,19 +18101,19 @@
       ]
     },
     {
-      "slug": "vhf:measles-untreated",
-      "name": "Measles (case, low-income/unvaccinated setting)",
+      "slug": "vpd:measles-lic",
+      "name": "Measles (per case, low-income/unvaccinated setting)",
       "description": null,
-      "category": "infectious",
+      "category": "vaccine-preventable",
       "group": "Health & Medicine",
       "micromorts": 100000.0,
       "exposure": "per_event",
-      "exposureDetail": "5-15% CFR in vulnerable populations without care.",
+      "exposureDetail": "5–15% CFR in vulnerable populations without care.",
       "population": null,
       "region": null,
       "year": null,
-      "originalValue": "10.0% case-fatality",
-      "originalUnit": "case-fatality probability",
+      "originalValue": "~10% case-fatality",
+      "originalUnit": "deaths per infection/case",
       "confidence": "medium",
       "notes": null,
       "source": {
@@ -17968,7 +18122,6 @@
         "publisher": "World Health Organization"
       },
       "tags": [
-        "infection",
         "vaccine-preventable"
       ]
     },
@@ -18527,31 +18680,6 @@
       ]
     },
     {
-      "slug": "wiki:covid-inf-age85",
-      "name": "COVID-19 infection, age 85",
-      "description": null,
-      "category": "infectious",
-      "group": "Health & Medicine",
-      "micromorts": 150000.0,
-      "exposure": "per_event",
-      "exposureDetail": null,
-      "population": null,
-      "region": null,
-      "year": 2020,
-      "originalValue": null,
-      "originalUnit": "per_event",
-      "confidence": "medium",
-      "notes": null,
-      "source": {
-        "name": "Wikipedia — Micromort (live)",
-        "url": "https://en.wikipedia.org/wiki/Micromort",
-        "publisher": "Wikipedia"
-      },
-      "tags": [
-        "covid"
-      ]
-    },
-    {
       "slug": "hist-life:england-wales-1841-age-000",
       "name": "All-cause mortality at age 0 (England & Wales, 1841)",
       "description": null,
@@ -18578,6 +18706,32 @@
         "baseline",
         "england-wales-1841",
         "historical"
+      ]
+    },
+    {
+      "slug": "vpd:covid-age85",
+      "name": "COVID-19 infection, age 85",
+      "description": null,
+      "category": "vaccine-preventable",
+      "group": "Health & Medicine",
+      "micromorts": 150000.0,
+      "exposure": "per_event",
+      "exposureDetail": "Per infection, age 85, pre-vaccine.",
+      "population": null,
+      "region": null,
+      "year": null,
+      "originalValue": "Dec 2020 estimate",
+      "originalUnit": "deaths per infection/case",
+      "confidence": "medium",
+      "notes": null,
+      "source": {
+        "name": "COVID-19 infection-fatality rate (age-stratified meta-analyses)",
+        "url": "https://www.nature.com/articles/s41586-020-2918-0",
+        "publisher": "Levin et al. 2020 / O'Driscoll et al. 2021 / Wikipedia micromort table"
+      },
+      "tags": [
+        "covid",
+        "vaccine-preventable"
       ]
     },
     {
@@ -19148,6 +19302,33 @@
       ]
     },
     {
+      "slug": "vpd:smallpox",
+      "name": "Smallpox (Variola major, per case, pre-eradication)",
+      "description": null,
+      "category": "vaccine-preventable",
+      "group": "Health & Medicine",
+      "micromorts": 300000.0,
+      "exposure": "per_event",
+      "exposureDetail": "Average CFR ~30% before eradication (1980).",
+      "population": null,
+      "region": null,
+      "year": null,
+      "originalValue": "~30% case-fatality",
+      "originalUnit": "deaths per infection/case",
+      "confidence": "medium",
+      "notes": null,
+      "source": {
+        "name": "Wikipedia — Smallpox",
+        "url": "https://en.wikipedia.org/wiki/Smallpox",
+        "publisher": "Wikipedia"
+      },
+      "tags": [
+        "eradicated",
+        "historical",
+        "vaccine-preventable"
+      ]
+    },
+    {
       "slug": "food:fugu-unlicensed",
       "name": "Fugu (pufferfish) — amateur preparation",
       "description": null,
@@ -19172,33 +19353,6 @@
         "food",
         "high-risk",
         "seafood"
-      ]
-    },
-    {
-      "slug": "vhf:smallpox-variola-major",
-      "name": "Smallpox (Variola major, per case, pre-eradication)",
-      "description": null,
-      "category": "infectious",
-      "group": "Health & Medicine",
-      "micromorts": 300000.0,
-      "exposure": "per_event",
-      "exposureDetail": "Average CFR ~30% before eradication (1980).",
-      "population": null,
-      "region": null,
-      "year": null,
-      "originalValue": "30.0% case-fatality",
-      "originalUnit": "case-fatality probability",
-      "confidence": "medium",
-      "notes": null,
-      "source": {
-        "name": "Wikipedia — Smallpox",
-        "url": "https://en.wikipedia.org/wiki/Smallpox",
-        "publisher": "Wikipedia"
-      },
-      "tags": [
-        "eradicated",
-        "historical",
-        "infection"
       ]
     },
     {
@@ -19364,6 +19518,31 @@
       ]
     },
     {
+      "slug": "vpd:tetanus",
+      "name": "Tetanus (per case, no medical care)",
+      "description": null,
+      "category": "vaccine-preventable",
+      "group": "Health & Medicine",
+      "micromorts": 500000.0,
+      "exposure": "per_event",
+      "exposureDetail": "Generalised tetanus CFR ≈50% without modern care; ~10% with intensive care.",
+      "population": null,
+      "region": null,
+      "year": null,
+      "originalValue": "~50% case-fatality",
+      "originalUnit": "deaths per infection/case",
+      "confidence": "medium",
+      "notes": null,
+      "source": {
+        "name": "CDC Pink Book — Vaccine-preventable diseases",
+        "url": "https://www.cdc.gov/pinkbook/hcp/table-of-contents/index.html",
+        "publisher": "US CDC"
+      },
+      "tags": [
+        "vaccine-preventable"
+      ]
+    },
+    {
       "slug": "drug:heavy-smoker-lifetime",
       "name": "Heavy smoker (20/day × 50 years) — lifetime",
       "description": null,
@@ -19388,32 +19567,6 @@
         "drugs",
         "lifetime",
         "tobacco"
-      ]
-    },
-    {
-      "slug": "inf:tetanus-untreated",
-      "name": "Tetanus (per case, no medical care)",
-      "description": null,
-      "category": "infectious",
-      "group": "Health & Medicine",
-      "micromorts": 500000.0,
-      "exposure": "per_event",
-      "exposureDetail": "Generalised tetanus case-fatality ≈ 50% without modern care.",
-      "population": null,
-      "region": null,
-      "year": null,
-      "originalValue": "50.0% case-fatality",
-      "originalUnit": "case-fatality probability",
-      "confidence": "medium",
-      "notes": null,
-      "source": {
-        "name": "CDC Pink Book — Tetanus",
-        "url": "https://www.cdc.gov/pinkbook/hcp/table-of-contents/chapter-21-tetanus.html",
-        "publisher": "US CDC"
-      },
-      "tags": [
-        "infection",
-        "tetanus"
       ]
     },
     {

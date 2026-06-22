@@ -21,6 +21,7 @@
   --cat-surgery:        #c592d6;
   --cat-medical:        #2ac3de;
   --cat-vaccine:        #56d4b8;
+  --cat-vaccine-preventable: #3a8f9c;
   --cat-radiation:      #b85ec9;
 
   /* Lifestyle — warm yellows & oranges */
@@ -409,6 +410,7 @@ button.share:hover { background: var(--border); }
 .dot.cat-surgery         { fill: var(--cat-surgery); }
 .dot.cat-medical         { fill: var(--cat-medical); }
 .dot.cat-vaccine         { fill: var(--cat-vaccine); }
+.dot.cat-vaccine-preventable { fill: var(--cat-vaccine-preventable); }
 .dot.cat-radiation       { fill: var(--cat-radiation); }
 
 .dot.cat-lifestyle       { fill: var(--cat-lifestyle); }
@@ -568,6 +570,7 @@ button.share:hover { background: var(--border); }
 .badge.cat-surgery         { background: var(--cat-surgery); color: #0f1115; }
 .badge.cat-medical         { background: var(--cat-medical); color: #0f1115; }
 .badge.cat-vaccine         { background: var(--cat-vaccine); color: #0f1115; }
+.badge.cat-vaccine-preventable { background: var(--cat-vaccine-preventable); color: #fff; }
 .badge.cat-radiation       { background: var(--cat-radiation); color: #fff; }
 
 .badge.cat-lifestyle       { background: var(--cat-lifestyle); color: #0f1115; }

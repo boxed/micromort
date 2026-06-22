@@ -5,7 +5,6 @@ Sources:
   bacteraemia and C. difficile infections (2022-2023 report).
 - StatPearls — MRSA case-fatality summaries.
 - WHO Rabies Fact Sheet — 99%+ case fatality once symptoms appear.
-- WHO/CDC — Tetanus case fatality.
 """
 from __future__ import annotations
 
@@ -26,16 +25,12 @@ SOURCES = {
         url="https://www.who.int/news-room/fact-sheets/detail/rabies",
         publisher="World Health Organization",
     ),
-    "cdc_tetanus": dict(
-        name="CDC Pink Book — Tetanus",
-        url="https://www.cdc.gov/pinkbook/hcp/table-of-contents/chapter-21-tetanus.html",
-        publisher="US CDC",
-    ),
     "statpearls": dict(
         name="StatPearls — MRSA epidemiology",
         url="https://www.ncbi.nlm.nih.gov/books/NBK482221/",
         publisher="StatPearls",
     ),
+    # cdc_tetanus source moved with the tetanus row to vaccine_preventable.py.
 }
 
 ROWS = [
@@ -70,11 +65,7 @@ ROWS = [
      0.18, "per_event",
      ("infection", "rabies", "animal"),
      "~15-20% of untreated bites by a confirmed-rabid dog result in rabies death."),
-    ("cdc_tetanus", "tetanus-untreated",
-     "Tetanus (per case, no medical care)",
-     0.50, "per_event",
-     ("infection", "tetanus"),
-     "Generalised tetanus case-fatality ≈ 50% without modern care."),
+    # Tetanus moved to scrape/vaccine_preventable.py (vaccine-preventable category).
 ]
 
 
