@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "count": 740,
+  "count": 743,
   "risks": [
     {
       "slug": "unodc:firearm-homicide-south-korea-2021",
@@ -547,6 +547,31 @@
       ]
     },
     {
+      "slug": "vax:vaccine-anaphylaxis",
+      "name": "Anaphylaxis (any vaccine, per dose)",
+      "description": null,
+      "category": "vaccine",
+      "group": "Other",
+      "micromorts": 0.03333333333333333,
+      "exposure": "per_event",
+      "exposureDetail": "Anaphylaxis ~1.3/million doses across vaccines (CDC); fatal in <1% when epinephrine is available.",
+      "population": null,
+      "region": null,
+      "year": null,
+      "originalValue": "1/30,000,000",
+      "originalUnit": "deaths per dose",
+      "confidence": "medium",
+      "notes": null,
+      "source": {
+        "name": "CDC ACIP / Yellow Book — Vaccine adverse-event background rates",
+        "url": "https://www.cdc.gov/yellow-book/hcp/preparing-international-travelers/vaccination-and-immunoprophylaxis-general-principles.html",
+        "publisher": "US CDC"
+      },
+      "tags": [
+        "vaccine"
+      ]
+    },
+    {
       "slug": "venom:other-arthropod",
       "name": "Other venomous arthropods (US)",
       "description": null,
@@ -860,8 +885,8 @@
       "slug": "vax:flu-vaccine",
       "name": "Influenza vaccine (inactivated)",
       "description": null,
-      "category": "medical",
-      "group": "Health & Medicine",
+      "category": "vaccine",
+      "group": "Other",
       "micromorts": 0.09999999999999999,
       "exposure": "per_event",
       "exposureDetail": "Anaphylaxis-related mortality is exceedingly rare.",
@@ -905,6 +930,32 @@
       "tags": [
         "aviation",
         "commercial"
+      ]
+    },
+    {
+      "slug": "vax:mrna-covid-vax",
+      "name": "mRNA COVID-19 (Pfizer/Moderna, per dose)",
+      "description": null,
+      "category": "vaccine",
+      "group": "Other",
+      "micromorts": 0.1,
+      "exposure": "per_event",
+      "exposureDetail": "Anaphylaxis ~2–5/million doses (rarely fatal); myocarditis deaths exceptionally rare.",
+      "population": null,
+      "region": null,
+      "year": null,
+      "originalValue": "0.1/1,000,000",
+      "originalUnit": "deaths per dose",
+      "confidence": "medium",
+      "notes": null,
+      "source": {
+        "name": "CDC ACIP / Yellow Book — Vaccine adverse-event background rates",
+        "url": "https://www.cdc.gov/yellow-book/hcp/preparing-international-travelers/vaccination-and-immunoprophylaxis-general-principles.html",
+        "publisher": "US CDC"
+      },
+      "tags": [
+        "covid",
+        "vaccine"
       ]
     },
     {
@@ -1349,11 +1400,11 @@
       "slug": "vax:smallpox-revacc",
       "name": "Smallpox vaccine (revaccination)",
       "description": null,
-      "category": "medical",
-      "group": "Health & Medicine",
+      "category": "vaccine",
+      "group": "Other",
       "micromorts": 0.25,
       "exposure": "per_event",
-      "exposureDetail": "~1 death per 4 million in revaccinated.",
+      "exposureDetail": "~1 death per 4 million in revaccinated; prior immunity lowers risk.",
       "population": null,
       "region": null,
       "year": null,
@@ -1838,6 +1889,32 @@
       "tags": [
         "air-quality",
         "historical"
+      ]
+    },
+    {
+      "slug": "vax:janssen-vax",
+      "name": "Janssen/J&J COVID-19 (per dose)",
+      "description": null,
+      "category": "vaccine",
+      "group": "Other",
+      "micromorts": 0.5,
+      "exposure": "per_event",
+      "exposureDetail": "TTS ~3/million doses with ~15% case fatality → ~0.5 deaths/million (US VAERS/CDC).",
+      "population": null,
+      "region": null,
+      "year": null,
+      "originalValue": "0.5/1,000,000",
+      "originalUnit": "deaths per dose",
+      "confidence": "medium",
+      "notes": null,
+      "source": {
+        "name": "CDC ACIP / Yellow Book — Vaccine adverse-event background rates",
+        "url": "https://www.cdc.gov/yellow-book/hcp/preparing-international-travelers/vaccination-and-immunoprophylaxis-general-principles.html",
+        "publisher": "US CDC"
+      },
+      "tags": [
+        "covid",
+        "vaccine"
       ]
     },
     {
@@ -2520,11 +2597,11 @@
       "slug": "vax:smallpox-first",
       "name": "Smallpox vaccine (primary dose)",
       "description": null,
-      "category": "medical",
-      "group": "Health & Medicine",
+      "category": "vaccine",
+      "group": "Other",
       "micromorts": 1.0,
       "exposure": "per_event",
-      "exposureDetail": "~1 death per million primary recipients.",
+      "exposureDetail": "~1 death per million primary recipients (encephalitis, progressive vaccinia).",
       "population": null,
       "region": null,
       "year": null,
@@ -2546,8 +2623,8 @@
       "slug": "vax:mmr",
       "name": "MMR vaccine",
       "description": null,
-      "category": "medical",
-      "group": "Health & Medicine",
+      "category": "vaccine",
+      "group": "Other",
       "micromorts": 1.0,
       "exposure": "per_event",
       "exposureDetail": "Severe allergic reaction mortality, conservative upper bound.",
@@ -3423,6 +3500,32 @@
       ]
     },
     {
+      "slug": "vax:yellow-fever",
+      "name": "Yellow fever vaccine (any dose)",
+      "description": null,
+      "category": "vaccine",
+      "group": "Other",
+      "micromorts": 2.5,
+      "exposure": "per_event",
+      "exposureDetail": "Viscerotropic disease ~0.4/100k doses with ~60% case fatality → ~1 death per 400k.",
+      "population": null,
+      "region": null,
+      "year": null,
+      "originalValue": "1/400,000",
+      "originalUnit": "deaths per dose",
+      "confidence": "medium",
+      "notes": null,
+      "source": {
+        "name": "CDC ACIP / Yellow Book — Vaccine adverse-event background rates",
+        "url": "https://www.cdc.gov/yellow-book/hcp/preparing-international-travelers/vaccination-and-immunoprophylaxis-general-principles.html",
+        "publisher": "US CDC"
+      },
+      "tags": [
+        "travel",
+        "vaccine"
+      ]
+    },
+    {
       "slug": "drug:alcohol-std-drink",
       "name": "Standard alcoholic drink (single)",
       "description": null,
@@ -3504,11 +3607,11 @@
       "slug": "vax:astrazeneca-vax",
       "name": "AstraZeneca COVID-19 (per dose)",
       "description": null,
-      "category": "medical",
-      "group": "Health & Medicine",
+      "category": "vaccine",
+      "group": "Other",
       "micromorts": 2.9,
       "exposure": "per_event",
-      "exposureDetail": "Thrombotic events; matches Wikipedia table entry.",
+      "exposureDetail": "Thrombosis with thrombocytopenia (TTS/VITT); ~2.9 deaths/million doses (Wikipedia table).",
       "population": null,
       "region": null,
       "year": null,
@@ -3865,32 +3968,6 @@
       "tags": [
         "aviation",
         "radiation"
-      ]
-    },
-    {
-      "slug": "vax:yellow-fever",
-      "name": "Yellow fever vaccine (any dose)",
-      "description": null,
-      "category": "medical",
-      "group": "Health & Medicine",
-      "micromorts": 4.0,
-      "exposure": "per_event",
-      "exposureDetail": "Yellow fever vaccine-associated viscerotropic / neurologic disease, ~1/250k.",
-      "population": null,
-      "region": null,
-      "year": null,
-      "originalValue": "1/250,000",
-      "originalUnit": "deaths per dose",
-      "confidence": "medium",
-      "notes": null,
-      "source": {
-        "name": "CDC ACIP / Yellow Book — Vaccine adverse-event background rates",
-        "url": "https://www.cdc.gov/yellow-book/hcp/preparing-international-travelers/vaccination-and-immunoprophylaxis-general-principles.html",
-        "publisher": "US CDC"
-      },
-      "tags": [
-        "travel",
-        "vaccine"
       ]
     },
     {
@@ -4856,6 +4933,32 @@
       ]
     },
     {
+      "slug": "vax:yellow-fever-60",
+      "name": "Yellow fever vaccine (age 60+)",
+      "description": null,
+      "category": "vaccine",
+      "group": "Other",
+      "micromorts": 7.142857142857142,
+      "exposure": "per_event",
+      "exposureDetail": "Viscerotropic disease incidence rises ~3× in first-time recipients aged ≥60.",
+      "population": null,
+      "region": null,
+      "year": null,
+      "originalValue": "1/140,000",
+      "originalUnit": "deaths per dose",
+      "confidence": "medium",
+      "notes": null,
+      "source": {
+        "name": "CDC ACIP / Yellow Book — Vaccine adverse-event background rates",
+        "url": "https://www.cdc.gov/yellow-book/hcp/preparing-international-travelers/vaccination-and-immunoprophylaxis-general-principles.html",
+        "publisher": "US CDC"
+      },
+      "tags": [
+        "travel",
+        "vaccine"
+      ]
+    },
+    {
       "slug": "heat:us-cdc-2024",
       "name": "Heat (US, CDC death-certificate count 2024)",
       "description": null,
@@ -5273,32 +5376,6 @@
         "country",
         "homicide",
         "violence"
-      ]
-    },
-    {
-      "slug": "vax:yellow-fever-60",
-      "name": "Yellow fever vaccine (age 60+)",
-      "description": null,
-      "category": "medical",
-      "group": "Health & Medicine",
-      "micromorts": 10.0,
-      "exposure": "per_event",
-      "exposureDetail": "Risk elevated in adults ≥60 (estimated ~1/100k).",
-      "population": null,
-      "region": null,
-      "year": null,
-      "originalValue": "1/100,000",
-      "originalUnit": "deaths per dose",
-      "confidence": "medium",
-      "notes": null,
-      "source": {
-        "name": "CDC ACIP / Yellow Book — Vaccine adverse-event background rates",
-        "url": "https://www.cdc.gov/yellow-book/hcp/preparing-international-travelers/vaccination-and-immunoprophylaxis-general-principles.html",
-        "publisher": "US CDC"
-      },
-      "tags": [
-        "travel",
-        "vaccine"
       ]
     },
     {

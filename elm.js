@@ -5404,7 +5404,7 @@ var $author$project$Main$categoryGroups = _List_fromArray(
 		_Utils_Tuple2(
 		'Health',
 		_List_fromArray(
-			['disease', 'cancer', 'cardiovascular', 'infectious', 'pandemic', 'childbirth', 'pediatric', 'surgery', 'medical', 'radiation'])),
+			['disease', 'cancer', 'cardiovascular', 'infectious', 'pandemic', 'childbirth', 'pediatric', 'surgery', 'medical', 'vaccine', 'radiation'])),
 		_Utils_Tuple2(
 		'Lifestyle',
 		_List_fromArray(

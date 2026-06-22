@@ -722,7 +722,7 @@ categoryGroups =
       )
     , ( "Health"
       , [ "disease", "cancer", "cardiovascular", "infectious", "pandemic"
-        , "childbirth", "pediatric", "surgery", "medical", "radiation"
+        , "childbirth", "pediatric", "surgery", "medical", "vaccine", "radiation"
         ]
       )
     , ( "Lifestyle"
