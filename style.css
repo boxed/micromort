@@ -98,40 +98,44 @@ html, body {
   color: var(--fg);
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
   font-size: 14px;
-  overflow-x: hidden;
+  /* clip, not hidden: hidden on both html and body turns body into a scroll
+     container, which silently disables position: sticky on the detail panel. */
+  overflow-x: clip;
 }
 
 .app {
-  max-width: 1280px;
+  max-width: 1340px;
   margin: 0 auto;
-  padding: 1.5rem 1.25rem 4rem;
+  padding: 1.1rem 1.25rem 4rem;
 }
 
 @media (max-width: 800px) {
   .app {
-    padding: 0.75rem 0 3rem;
+    padding: 1.1rem 0 3rem;
   }
   .topbar, .footer { padding: 0 0.75rem; }
 }
 
+.topbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.25rem 1rem;
+  margin-bottom: 0.8rem;
+}
 .topbar h1 {
-  font-size: 1.5rem;
-  margin: 0 0 0.25rem;
+  font-size: 1.25rem;
+  letter-spacing: -0.01em;
+  margin: 0;
 }
 .subtitle {
   color: var(--muted);
-  margin: 0 0 1.5rem;
-  max-width: 60ch;
+  margin: 0;
+  font-size: 0.9rem;
 }
 
 @media (max-width: 800px) {
-  .topbar h1 {
-    font-size: 1.2rem;
-  }
-  .subtitle {
-    margin: 0 0 1rem;
-    font-size: 0.9rem;
-  }
+  .topbar { margin-bottom: 0.6rem; }
 }
 
 .layout {
@@ -140,35 +144,22 @@ html, body {
   gap: 0.9rem;
 }
 
+/* Toolbar: search, exposure chips and actions share one wrapping row. */
 .toolbar {
   background: var(--panel);
   border: 1px solid var(--border);
   border-radius: 10px;
-  padding: 0.6rem 0.75rem;
-  display: flex;
-  flex-direction: column;
-  gap: 0.6rem;
-}
-.toolbar-row {
+  padding: 0.5rem 0.6rem;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 0.75rem;
+  gap: 0.5rem 0.9rem;
 }
-.toolbar-row-top .search {
-  flex: 1 1 18rem;
-  min-width: 12rem;
-}
-.toolbar-row-mid .clear {
+.toolbar-actions {
   margin-left: auto;
-}
-.toolbar-row-filters {
-  border-top: 1px solid var(--border);
-  padding-top: 0.55rem;
-}
-.toolbar-row-filters .inline-filter {
-  width: 100%;
-  align-items: baseline;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
 }
 .toolbar .count {
   color: var(--muted);
@@ -199,7 +190,7 @@ html, body {
   align-items: center;
   gap: 0.3rem;
   font-size: 0.78rem;
-  padding: 0.15rem 0.55rem;
+  padding: 0.2rem 0.6rem;
   border: 1px solid var(--border);
   border-radius: 999px;
   cursor: pointer;
@@ -212,55 +203,46 @@ html, body {
   pointer-events: none;
 }
 .chip:hover { color: var(--fg); }
-.chip.on {
-  background: rgba(127, 127, 127, 0.16);
-  color: var(--fg);
-  border-color: rgba(127, 127, 127, 0.4);
-}
 
-@media (max-width: 800px) {
-  .toolbar {
-    padding: 0.5rem 0.6rem;
-    gap: 0.45rem;
-    border-left: 0;
-    border-right: 0;
-    border-radius: 0;
-  }
-  .toolbar-row { gap: 0.45rem 0.6rem; }
-  .toolbar-row-mid .clear { margin-left: auto; }
-  .toolbar-row-filters { padding-top: 0.45rem; }
+/* One "selected" look for chips and the segmented control. */
+.chip.on,
+.seg-btn.active {
+  background: color-mix(in srgb, var(--accent) 22%, transparent);
+  color: var(--fg);
+  font-weight: 500;
 }
+.chip.on { border-color: color-mix(in srgb, var(--accent) 60%, transparent); }
 
 .search {
   width: 100%;
-  padding: 0.5rem 0.6rem;
+  flex: 1 1 14rem;
+  max-width: 20rem;
+  margin: 0;
+  padding: 0.4rem 0.6rem;
   border: 1px solid var(--border);
   border-radius: 6px;
   background: var(--bg);
   color: var(--fg);
   font: inherit;
-  margin-bottom: 0.75rem;
 }
 
 @media (max-width: 800px) {
+  .toolbar {
+    border-left: 0;
+    border-right: 0;
+    border-radius: 0;
+  }
   .search {
     /* 16px prevents iOS Safari from zooming on focus */
     font-size: 16px;
-    padding: 0.6rem 0.7rem;
+    max-width: none;
+    flex-basis: 100%;
   }
+  .toolbar-actions { margin-left: 0; width: 100%; }
+  .toolbar-actions .share { margin-left: auto; }
 }
 
-button.clear {
-  padding: 0.4rem 0.7rem;
-  background: transparent;
-  border: 1px solid var(--border);
-  color: var(--fg);
-  border-radius: 6px;
-  cursor: pointer;
-  font-size: 0.78rem;
-}
-button.clear:hover { background: var(--border); }
-
+button.clear,
 button.share {
   padding: 0.4rem 0.7rem;
   background: transparent;
@@ -270,8 +252,14 @@ button.share {
   cursor: pointer;
   font-size: 0.78rem;
 }
+button.clear:hover,
 button.share:hover { background: var(--border); }
 
+.scale-toggle {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
 .scale-toggle .seg {
   display: flex;
   border: 1px solid var(--border);
@@ -280,28 +268,17 @@ button.share:hover { background: var(--border); }
 }
 .seg-btn {
   flex: 1;
-  padding: 0.35rem 0.5rem;
+  padding: 0.3rem 0.65rem;
   background: transparent;
   color: var(--muted);
   border: 0;
   cursor: pointer;
   font: inherit;
+  font-size: 0.78rem;
   border-right: 1px solid var(--border);
 }
 .seg-btn:last-child { border-right: 0; }
 .seg-btn:hover { background: rgba(127,127,127,0.08); color: var(--fg); }
-.seg-btn.active {
-  background: var(--accent);
-  color: #0f1115;
-  font-weight: 600;
-}
-
-.count {
-  font-size: 0.8rem;
-  color: var(--muted);
-  margin-top: 0.6rem;
-  text-align: center;
-}
 
 .content {
   display: flex;
@@ -309,43 +286,47 @@ button.share:hover { background: var(--border); }
   gap: 1rem;
 }
 
+/* Wide screens: chart and a sticky detail panel side by side, so the panel
+   stays in view however far the chart scrolls. */
+@media (min-width: 1000px) {
+  .content {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 22.5rem;
+    align-items: start;
+    gap: 0.9rem;
+  }
+}
+
 .chart-wrap {
   background: var(--panel);
   border: 1px solid var(--border);
   border-radius: 10px;
-  padding: 0.5rem;
+  padding: 0.4rem 0.5rem;
 }
 .chart { width: 100%; height: auto; display: block; }
-.axis-line, .axis-tick { stroke: var(--border); stroke-width: 1; }
-.axis-label, .axis-title { fill: var(--muted); font-size: 11px; font-family: ui-monospace, monospace; }
-.row-label { fill: var(--muted); font-size: 11px; }
+.axis-line { stroke: var(--border); stroke-width: 1; }
+.grid-line { stroke: var(--border); stroke-width: 1; opacity: 0.6; }
+.axis-label, .axis-title, .ref-label {
+  fill: var(--muted);
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+}
+.axis-title { opacity: 0.85; }
+.ref-line { stroke: var(--muted); stroke-width: 1; stroke-dasharray: 2 3; }
+.empty-note { fill: var(--muted); font-size: 13px; }
+.row-label { fill: var(--muted); font-size: 12px; }
 
 .group-header { cursor: pointer; }
-.group-header-bg {
-  fill: rgba(127, 127, 127, 0.08);
-}
-.group-header-bg.collapsed {
-  fill: transparent;
-}
-.group-header:hover .group-header-bg {
-  fill: rgba(127, 127, 127, 0.16);
-}
-.group-header.collapsed:hover .group-header-bg.collapsed {
-  fill: rgba(127, 127, 127, 0.08);
-}
+.group-header-bg { fill: transparent; }
+.group-header:not(.collapsed) .group-header-bg { fill: rgba(127, 127, 127, 0.07); }
+.group-header:hover .group-header-bg { fill: rgba(127, 127, 127, 0.12); }
+.group-sep { stroke: var(--border); stroke-width: 1; opacity: 0.7; }
 .group-header-label {
   fill: var(--fg);
-  font-size: 11px;
+  font-size: 12.5px;
   font-weight: 600;
   letter-spacing: 0.04em;
   cursor: pointer;
-}
-.group-header-label.collapsed-label {
-  font-size: 11px;
-  letter-spacing: 0.02em;
-}
-.group-header-label.collapsed-label:hover {
-  fill: var(--cat-misc);
 }
 .group-header-label .chevron {
   font-size: 16px;
@@ -353,52 +334,47 @@ button.share:hover { background: var(--border); }
 }
 
 @media (max-width: 800px) {
-  /* Keep the chart at its native size and scroll horizontally so axis labels
-     and dots stay legible instead of shrinking to ~4px on a phone.
-     touch-action lets vertical page scrolling pass through when the user's
-     finger happens to land on the chart. */
+  /* Chart text and dots are sized in SVG units; on mobile the viewBox
+     matches the viewport pixel width (see chartWidthFor in Main.elm)
+     so SVG units ≈ screen pixels and we can size things normally. */
   .chart-wrap {
-    padding: 0.5rem 0;
     border-left: 0;
     border-right: 0;
     border-radius: 0;
   }
-  /* Chart text and dots are sized in SVG units; on mobile the viewBox
-     matches the viewport pixel width (see chartWidthFor in Main.elm)
-     so SVG units ≈ screen pixels and we can size things normally. */
-  .dot {
-    r: 7;
-    stroke-width: 1.5;
-  }
-  .dot:hover, .dot.selected {
-    r: 10;
-  }
+  .row-label { font-size: 11px; }
 }
 
+/* Dot radius and position come from Main.elm (placeDots), not CSS. */
 .dot {
   cursor: pointer;
   stroke: var(--panel);
-  stroke-width: 1;
-  opacity: 0.85;
-  transition: r 120ms ease, opacity 120ms ease;
+  stroke-width: 1.5;
+  transition: r 120ms ease;
 }
-.dot:hover { opacity: 1; }
 .dot.selected { stroke: var(--fg); stroke-width: 2; }
+/* Category swatch beside a row label: the same mark, but inert. */
+.dot.swatch { pointer-events: none; stroke: none; }
 
-/* Name tags under selected dots: translucent so they don't hide the data
-   underneath, and click-through so they never block other dots. */
+/* Name tags for selected dots: click-through so they never block a dot. */
 .dot-label { pointer-events: none; }
 .dot-label-bg {
   fill: var(--panel);
-  opacity: 0.7;
+  opacity: 0.92;
   stroke: var(--border);
   stroke-width: 0.5;
 }
 .dot-label-text {
   fill: var(--fg);
-  font-size: 10px;
-  font-family: ui-monospace, monospace;
+  font-size: 10.5px;
 }
+
+/* Tooltip beside the hovered dot, inverted so it reads over the swarm. */
+.hover-tip { pointer-events: none; }
+.hover-tip rect { fill: var(--fg); }
+.hover-tip text { fill: var(--bg); font-size: 12px; }
+.hover-tip .tip-name { font-weight: 600; }
+.hover-tip .tip-value { opacity: 0.8; }
 
 .dot.cat-disease         { fill: var(--cat-disease); }
 .dot.cat-cancer          { fill: var(--cat-cancer); }
@@ -473,6 +449,16 @@ button.share:hover { background: var(--border); }
   text-align: center;
 }
 
+@media (min-width: 1000px) {
+  .detail {
+    position: sticky;
+    top: 0.9rem;
+    height: auto;
+    min-height: 15rem;
+    max-height: calc(100vh - 1.8rem);
+  }
+}
+
 @media (max-width: 800px) {
   .detail {
     height: auto;
@@ -482,18 +468,56 @@ button.share:hover { background: var(--border); }
     border-right: 0;
     border-radius: 0;
   }
-  .detail h2 { font-size: 1rem; }
-  .detail .headline .big { font-size: 1.3rem; }
 }
-.detail h2 { margin: 0 0 0.3rem; font-size: 1.1rem; }
-.detail .headline { margin: 0 0 0.4rem; font-size: 1rem; }
+
+.detail .eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0 0 0.55rem;
+  font-size: 0.8rem;
+}
+.detail h2 { margin: 0 0 0.5rem; font-size: 1.15rem; line-height: 1.25; }
+.detail .headline { margin: 0 0 0.7rem; font-size: 1rem; }
 .detail .headline .big {
-  font-size: 1.5rem;
+  font-size: 2.3rem;
   font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.02em;
   font-variant-numeric: tabular-nums;
 }
+.detail .headline .unit { font-size: 1.05rem; font-weight: 600; }
 .detail .muted { color: var(--muted); }
 .detail .small { font-size: 0.85rem; }
+
+/* "Is that a lot?": odds and the equivalent stretch of ordinary life. */
+.equiv {
+  display: grid;
+  gap: 0.35rem;
+  padding: 0.6rem 0.7rem;
+  margin: 0 0 0.9rem;
+  border-radius: 8px;
+  background: rgba(127, 127, 127, 0.1);
+  font-size: 0.9rem;
+}
+.equiv-row { display: flex; gap: 0.6rem; align-items: baseline; }
+.equiv-row .k,
+.facts dt {
+  flex: 0 0 4.4rem;
+  color: var(--muted);
+  font-size: 0.68rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+.facts {
+  display: grid;
+  grid-template-columns: 4.4rem 1fr;
+  gap: 0.4rem 0.6rem;
+  margin: 0 0 0.8rem;
+  font-size: 0.85rem;
+  align-items: baseline;
+}
+.facts dd { margin: 0; }
 
 .comparison-head {
   display: flex;
@@ -501,7 +525,6 @@ button.share:hover { background: var(--border); }
   justify-content: space-between;
   gap: 0.5rem;
 }
-.comparison-head h2 { margin: 0; }
 .comparison-list {
   display: flex;
   flex-direction: column;
@@ -511,24 +534,28 @@ button.share:hover { background: var(--border); }
 .comparison-row {
   display: flex;
   align-items: center;
-  gap: 0.5rem;
-  padding: 0.25rem 0;
+  gap: 0.55rem;
+  padding: 0.35rem 0;
   border-bottom: 1px solid var(--border);
 }
 .comparison-row .badge { flex: 0 0 auto; }
 .comparison-row .cmp-name {
   flex: 1 1 auto;
   min-width: 0;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
   font-size: 0.85rem;
+  line-height: 1.25;
 }
 .comparison-row .cmp-val {
   flex: 0 0 auto;
   font-variant-numeric: tabular-nums;
   font-size: 0.85rem;
+}
+.comparison-row .cmp-mult {
+  flex: 0 0 3.6rem;
+  text-align: right;
   color: var(--muted);
+  font-size: 0.8rem;
+  font-variant-numeric: tabular-nums;
 }
 .comparison-row .cmp-remove {
   flex: 0 0 auto;
@@ -541,6 +568,12 @@ button.share:hover { background: var(--border); }
   padding: 0 0.2rem;
 }
 .comparison-row .cmp-remove:hover { color: var(--fg); }
+.caution {
+  margin: 0.4rem 0;
+  padding: 0.35rem 0.55rem;
+  border-left: 2px solid #e0af68;
+  background: rgba(224, 175, 104, 0.12);
+}
 
 .tags { display: flex; gap: 0.3rem; flex-wrap: wrap; margin: 0.4rem 0; }
 .tag {
@@ -559,6 +592,13 @@ button.share:hover { background: var(--border); }
   color: #fff;
   background: var(--muted);
   text-transform: lowercase;
+}
+/* Text-less badge used as a color key in the comparison list. */
+.badge.swatch-dot {
+  width: 0.65rem;
+  height: 0.65rem;
+  padding: 0;
+  border-radius: 50%;
 }
 .badge.cat-disease         { background: var(--cat-disease); color: #0f1115; }
 .badge.cat-cancer          { background: var(--cat-cancer); color: #fff; }

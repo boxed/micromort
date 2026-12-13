@@ -16,3 +16,6 @@ elm-stuff/
 .DS_Store
 .idea/
 .vscode/
+
+# Scratch space (design prototypes, screenshots)
+tmp/

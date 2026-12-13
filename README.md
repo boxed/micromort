@@ -26,7 +26,7 @@ python3 -m venv .venv
 .venv/bin/pip install -e ".[dev]"
 ```
 
-Frontend needs Elm 0.19.1: `brew install elm`.
+Frontend needs Elm 0.19.2: `brew install elm`.
 
 ## Build
 

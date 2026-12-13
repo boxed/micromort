@@ -13,6 +13,7 @@ import Json.Decode as D exposing (Decoder)
 import Process
 import Set exposing (Set)
 import Svg exposing (Svg, circle, g, line, rect, svg, text_, tspan)
+import Svg.Keyed
 import Svg.Attributes as SA
 import Svg.Events as SE
 import Task
@@ -149,11 +150,11 @@ parseUrl url =
     , categories = getSet "cat"
     , exposures = getSet "exp"
     , scale =
-        if Dict.get "scale" pairs == Just "log" then
-            Log
+        if Dict.get "scale" pairs == Just "linear" then
+            Linear
 
         else
-            Linear
+            Log
     , selected = getSet "sel"
     }
 
@@ -196,8 +197,8 @@ buildUrl m =
 
                   else
                     Just (UB.string "exp" (joined m.exposureFilter))
-                , if m.scale == Log then
-                    Just (UB.string "scale" "log")
+                , if m.scale == Linear then
+                    Just (UB.string "scale" "linear")
 
                   else
                     Nothing
@@ -590,22 +591,39 @@ viewLoaded model risks =
 
         filtered =
             applyFilters model risks
+
+        filtersActive =
+            not (String.isEmpty model.query)
+                || not (Set.isEmpty model.categoryFilter)
+                || not (Set.isEmpty model.exposureFilter)
+
+        total =
+            List.length risks
     in
     div [ class "layout" ]
         [ div [ class "toolbar" ]
-            [ div [ class "toolbar-row toolbar-row-top" ]
-                [ input
-                    [ type_ "search"
-                    , placeholder "search name / tag / source…"
-                    , value model.query
-                    , onInput QueryChanged
-                    , class "search"
-                    ]
-                    []
+            [ input
+                [ type_ "search"
+                , placeholder ("Search " ++ formatInt total ++ " risks…")
+                , value model.query
+                , onInput QueryChanged
+                , class "search"
                 ]
-            , div [ class "toolbar-row toolbar-row-mid" ]
-                [ scaleToggle model.scale
-                , button [ class "clear", onClick ClearFilters ] [ text "Clear filters" ]
+                []
+            , inlineFilter "Exposure" model.exposureFilter ToggleExposure allExposures
+            , if filtersActive then
+                span [ class "count" ]
+                    [ text (formatInt (List.length filtered) ++ " of " ++ formatInt total ++ " shown") ]
+
+              else
+                text ""
+            , div [ class "toolbar-actions" ]
+                [ if filtersActive then
+                    button [ class "clear", onClick ClearFilters ] [ text "Clear filters" ]
+
+                  else
+                    text ""
+                , scaleToggle model.scale
                 , button [ class "share", onClick CopyLink ]
                     [ text
                         (if model.linkCopied then
@@ -616,12 +634,9 @@ viewLoaded model risks =
                         )
                     ]
                 ]
-            , div [ class "toolbar-row toolbar-row-filters" ]
-                [ inlineFilter "Exposure" model.exposureFilter ToggleExposure allExposures
-                ]
             ]
         , div [ class "content" ]
-            [ chart model filtered
+            [ chart model risks filtered
             , detailPanel model risks
             ]
         ]
@@ -865,30 +880,37 @@ chartWidthFor w =
 padLeftFor : Int -> Float
 padLeftFor w =
     if w > 0 && w < 800 then
-        100
+        116
 
     else
-        120
+        146
 
 
 padRight : Float
 padRight =
-    20
+    24
 
 
 padTop : Float
 padTop =
-    30
+    34
 
 
 padBottom : Float
 padBottom =
-    40
+    50
 
 
-rowHeight : Float
-rowHeight =
-    30
+{-| Minimum row height. Rows grow when their dots need more lanes.
+-}
+rowMin : Float
+rowMin =
+    26
+
+
+labelHeight : Float
+labelHeight =
+    14
 
 
 type alias Axis =
@@ -898,7 +920,17 @@ type alias Axis =
     , ticks : List Float
     , chartWidth : Float
     , padLeft : Float
+    , gutter : Float
+    , dotR : Float
+    , maxLanes : Int
+    , labelEvery : Int
+    , compact : Bool
     }
+
+
+laneGap : Axis -> Float
+laneGap axis =
+    axis.dotR * 1.8
 
 
 buildAxis : Scale -> Int -> List Risk -> Axis
@@ -907,49 +939,85 @@ buildAxis scale windowWidth risks =
         values =
             List.map .micromorts risks
 
+        positives =
+            List.filter (\v -> v > 0) values
+
         rawMax =
-            List.maximum values |> Maybe.withDefault 1
+            List.maximum positives |> Maybe.withDefault 1
 
         rawMin =
-            List.minimum values |> Maybe.withDefault 0
+            List.minimum positives |> Maybe.withDefault 1
 
-        safeMax =
-            if rawMax <= 0 then
-                1
-
-            else
-                rawMax
+        hasZero =
+            List.any (\v -> v <= 0) values
 
         cw =
             chartWidthFor windowWidth
 
         pl =
             padLeftFor windowWidth
+
+        mobile =
+            windowWidth > 0 && windowWidth < 800
+
+        dotR =
+            if mobile then
+                4.5
+
+            else
+                4
+
+        maxLanes =
+            if mobile then
+                5
+
+            else
+                7
     in
     case scale of
         Linear ->
             let
                 upper =
-                    niceCeiling safeMax
-
-                ticks =
-                    linearTicks 0 upper 6
+                    niceCeiling rawMax
             in
-            { scale = scale, maxVal = upper, minVal = 0, ticks = ticks, chartWidth = cw, padLeft = pl }
+            { scale = scale
+            , maxVal = upper
+            , minVal = 0
+            , ticks = linearTicks 0 upper 6
+            , chartWidth = cw
+            , padLeft = pl
+            , gutter = 0
+            , dotR = dotR
+            , maxLanes = maxLanes
+            , labelEvery = 1
+            , compact = mobile
+            }
 
         Log ->
             let
                 maxExp =
-                    toFloat (ceiling (logBase 10 (max 1.0e-9 safeMax)))
+                    toFloat (ceiling (logBase 10 rawMax))
 
                 minExp =
-                    toFloat (floor (logBase 10 (max 1.0e-9 rawMin)))
+                    toFloat (floor (logBase 10 rawMin))
 
                 lo =
-                    min (minExp) (maxExp - 1)
+                    min minExp (maxExp - 1)
 
                 hi =
                     max maxExp (lo + 1)
+
+                -- Zero can't sit on a log axis; it gets a small gutter of its
+                -- own instead of stretching the domain down to 10^-9.
+                gutter =
+                    if hasZero then
+                        38
+
+                    else
+                        0
+
+                perTick =
+                    (cw - pl - padRight - gutter) / (hi - lo)
             in
             { scale = scale
             , maxVal = 10 ^ hi
@@ -957,6 +1025,16 @@ buildAxis scale windowWidth risks =
             , ticks = List.map (\e -> 10 ^ toFloat e) (List.range (round lo) (round hi))
             , chartWidth = cw
             , padLeft = pl
+            , gutter = gutter
+            , dotR = dotR
+            , maxLanes = maxLanes
+            , labelEvery =
+                if perTick < 34 then
+                    2
+
+                else
+                    1
+            , compact = mobile
             }
 
 
@@ -1044,45 +1122,43 @@ xForMicromorts : Axis -> Float -> Float
 xForMicromorts axis mm =
     let
         usable =
-            axis.chartWidth - axis.padLeft - padRight
+            axis.chartWidth - axis.padLeft - padRight - axis.gutter
+
+        x0 =
+            axis.padLeft + axis.gutter
     in
     case axis.scale of
         Linear ->
             let
-                clamped =
-                    clamp 0 axis.maxVal mm
-
                 f =
                     if axis.maxVal == 0 then
                         0
 
                     else
-                        clamped / axis.maxVal
+                        clamp 0 axis.maxVal mm / axis.maxVal
             in
-            axis.padLeft + f * usable
+            x0 + f * usable
 
         Log ->
-            let
-                e =
-                    logBase 10 (max 1.0e-12 mm)
+            if mm <= 0 then
+                axis.padLeft + 8
 
-                lo =
-                    logBase 10 axis.minVal
+            else
+                let
+                    lo =
+                        logBase 10 axis.minVal
 
-                hi =
-                    logBase 10 axis.maxVal
+                    hi =
+                        logBase 10 axis.maxVal
 
-                clamped =
-                    clamp lo hi e
+                    f =
+                        if hi == lo then
+                            0
 
-                f =
-                    if hi == lo then
-                        0
-
-                    else
-                        (clamped - lo) / (hi - lo)
-            in
-            axis.padLeft + f * usable
+                        else
+                            (clamp lo hi (logBase 10 mm) - lo) / (hi - lo)
+                in
+                x0 + f * usable
 
 
 {-| One row in the chart — either a clickable group-header band or a
@@ -1093,27 +1169,250 @@ type ChartRow
     | CategoryRow String (List Risk)
 
 
-chart : Model -> List Risk -> Svg Msg
-chart model risks =
+{-| A dot with its x position and the lane it was pushed into. Lane 0 is the
+row's center line; ±1, ±2… stack above and below it.
+-}
+type alias Placed =
+    { risk : Risk
+    , cx : Float
+    , lane : Int
+    }
+
+
+type alias DotLabel =
+    { cx : Float
+    , label : String
+    , width : Float
+    , above : Bool
+    }
+
+
+type alias RowLayout =
+    { row : ChartRow
+    , placed : List Placed
+    , labels : List DotLabel
+    , top : Float
+    , center : Float
+    , height : Float
+    , half : Float
+    }
+
+
+laneOffset : Int -> Int
+laneOffset i =
+    if i == 0 then
+        0
+
+    else if modBy 2 i == 1 then
+        negate ((i + 1) // 2)
+
+    else
+        i // 2
+
+
+{-| Beeswarm: walk the dots left to right and drop each into the first lane
+where it doesn't collide with that lane's previous dot. When every lane is
+taken the dot goes where there is the most room, so only the very densest
+clusters overlap.
+-}
+placeDots : Axis -> List Risk -> List Placed
+placeDots axis rs =
     let
-        rows =
-            buildChartRows model risks
+        minDist =
+            axis.dotR * 2 - 0.5
 
-        nRows =
-            max 1 (List.length rows)
+        lanes =
+            List.range 0 (axis.maxLanes - 1)
 
-        chartHeight =
-            padTop + padBottom + rowHeight * toFloat nRows
+        lastIn lastX i =
+            Dict.get i lastX |> Maybe.withDefault (-1000)
 
+        step ( cx, r ) ( lastX, acc ) =
+            let
+                free =
+                    lanes
+                        |> List.filter (\i -> lastIn lastX i + minDist <= cx)
+                        |> List.head
+
+                lane =
+                    case free of
+                        Just i ->
+                            i
+
+                        Nothing ->
+                            lanes
+                                |> List.sortBy (lastIn lastX)
+                                |> List.head
+                                |> Maybe.withDefault 0
+            in
+            ( Dict.insert lane cx lastX
+            , { risk = r, cx = cx, lane = laneOffset lane } :: acc
+            )
+    in
+    rs
+        |> List.map (\r -> ( xForMicromorts axis r.micromorts, r ))
+        |> List.sortBy Tuple.first
+        |> List.foldl step ( Dict.empty, [] )
+        |> Tuple.second
+        |> List.reverse
+
+
+{-| Name tags for selected dots. Tags go below the row; one that would run
+into its left neighbor flips above instead.
+-}
+placeLabels : Model -> Axis -> List Placed -> List DotLabel
+placeLabels model axis placed =
+    let
+        step p ( belowRight, aboveRight, acc ) =
+            let
+                label =
+                    truncateLabel 26 p.risk.name
+
+                w =
+                    toFloat (String.length label) * 5.6 + 10
+
+                x =
+                    clamp (axis.padLeft + w / 2) (axis.chartWidth - 4 - w / 2) p.cx
+
+                left =
+                    x - w / 2
+            in
+            if left >= belowRight + 3 || left < aboveRight + 3 then
+                ( x + w / 2, aboveRight, { cx = x, label = label, width = w, above = False } :: acc )
+
+            else
+                ( belowRight, x + w / 2, { cx = x, label = label, width = w, above = True } :: acc )
+
+        third ( _, _, c ) =
+            c
+    in
+    placed
+        |> List.filter (\p -> Set.member p.risk.slug model.selected)
+        |> List.foldl step ( -1000, -1000, [] )
+        |> third
+        |> List.reverse
+
+
+layoutRows : Model -> Axis -> List ChartRow -> ( List RowLayout, Float )
+layoutRows model axis rows =
+    let
+        multi =
+            Set.size model.selected > 1
+
+        step row ( y, acc ) =
+            let
+                rs =
+                    case row of
+                        GroupHeader _ True groupRisks ->
+                            groupRisks
+
+                        GroupHeader _ False _ ->
+                            []
+
+                        CategoryRow _ catRisks ->
+                            catRisks
+
+                placed =
+                    placeDots axis rs
+
+                maxLane =
+                    placed
+                        |> List.map (\p -> abs p.lane)
+                        |> List.maximum
+                        |> Maybe.withDefault 0
+
+                half =
+                    toFloat maxLane * laneGap axis + axis.dotR
+
+                labels =
+                    if multi then
+                        placeLabels model axis placed
+
+                    else
+                        []
+
+                topPad =
+                    if List.any .above labels then
+                        labelHeight + 2
+
+                    else
+                        0
+
+                bottomPad =
+                    if List.any (\l -> not l.above) labels then
+                        labelHeight + 2
+
+                    else
+                        0
+
+                body =
+                    max rowMin (2 * half + 10)
+
+                height =
+                    topPad + body + bottomPad
+            in
+            ( y + height
+            , { row = row
+              , placed = placed
+              , labels = labels
+              , top = y
+              , center = y + topPad + body / 2
+              , height = height
+              , half = half
+              }
+                :: acc
+            )
+
+        ( bottom, reversed ) =
+            List.foldl step ( padTop, [] ) rows
+    in
+    ( List.reverse reversed, bottom - padTop )
+
+
+{-| The "one ordinary day alive" baseline, used as a reference line on the
+chart and as the yardstick in the detail panel.
+-}
+referenceRisk : List Risk -> Maybe Risk
+referenceRisk rs =
+    defaultSelection rs |> Maybe.andThen (\slug -> findBy slug rs)
+
+
+chart : Model -> List Risk -> List Risk -> Html Msg
+chart model allRisks risks =
+    let
         axis =
             buildAxis model.scale model.windowWidth risks
+
+        ( layouts, bodyHeight ) =
+            layoutRows model axis (buildChartRows model risks)
+
+        chartHeight =
+            padTop + padBottom + max 60 bodyHeight
+
+        emptyNote =
+            if List.isEmpty risks then
+                [ text_
+                    [ SA.x (String.fromFloat ((axis.padLeft + axis.chartWidth - padRight) / 2))
+                    , SA.y (String.fromFloat (padTop + 34))
+                    , SA.class "empty-note"
+                    , SA.textAnchor "middle"
+                    ]
+                    [ Svg.text "No risks match these filters." ]
+                ]
+
+            else
+                []
     in
     div [ class "chart-wrap" ]
         [ svg
             [ SA.viewBox ("0 0 " ++ String.fromFloat axis.chartWidth ++ " " ++ String.fromFloat chartHeight)
             , SA.class "chart"
             ]
-            (xAxis axis chartHeight :: renderChartRows model axis rows)
+            (xAxis axis chartHeight (referenceRisk allRisks)
+                :: List.concatMap (renderRow model axis) layouts
+                ++ emptyNote
+                ++ [ hoverTip model axis layouts ]
+            )
         ]
 
 
@@ -1179,28 +1478,25 @@ buildChartRows model risks =
     List.concatMap toRows allSections
 
 
-renderChartRows : Model -> Axis -> List ChartRow -> List (Svg Msg)
-renderChartRows model axis rows =
-    List.concat
-        (List.indexedMap
-            (\i r ->
-                let
-                    y =
-                        padTop + (toFloat i + 0.5) * rowHeight
-                in
-                case r of
-                    GroupHeader name collapsed groupRisks ->
-                        renderGroupHeader model axis name collapsed groupRisks y
+renderRow : Model -> Axis -> RowLayout -> List (Svg Msg)
+renderRow model axis l =
+    let
+        dots =
+            renderDots model axis l
 
-                    CategoryRow cat rs ->
-                        renderCategoryRow model axis cat rs y
-            )
-            rows
-        )
+        labels =
+            List.map (dotLabel l) l.labels
+    in
+    case l.row of
+        GroupHeader name collapsed _ ->
+            groupHeader axis name collapsed l :: dots :: labels
+
+        CategoryRow cat _ ->
+            categoryLabel axis cat l ++ (dots :: labels)
 
 
-renderGroupHeader : Model -> Axis -> String -> Bool -> List Risk -> Float -> List (Svg Msg)
-renderGroupHeader model axis name collapsed groupRisks y =
+groupHeader : Axis -> String -> Bool -> RowLayout -> Svg Msg
+groupHeader axis name collapsed l =
     let
         arrow =
             if collapsed then
@@ -1209,61 +1505,47 @@ renderGroupHeader model axis name collapsed groupRisks y =
             else
                 "▾"
 
-        labelText =
-            name ++ " "
+        state =
+            if collapsed then
+                " collapsed"
 
-        -- Label as a single right-aligned text element with the chevron as
-        -- the last character. textAnchor "end" anchors the rightmost glyph
-        -- (the chevron) to padLeft - 10 so chevrons line up vertically
-        -- across all groups regardless of label length.
-        labelEl =
-            text_
-                [ SA.x (String.fromFloat (axis.padLeft - 10))
-                , SA.y (String.fromFloat (y + 4))
-                , SA.class "group-header-label"
-                , SA.textAnchor "end"
-                ]
-                [ Svg.text labelText
-                , tspan [ SA.class "chevron" ] [ Svg.text arrow ]
-                ]
+            else
+                ""
     in
-    if collapsed then
-        g
-            [ SA.class ("group-header collapsed " ++ groupClass name)
-            , SE.onClick (ToggleGroup name)
+    g
+        [ SA.class ("group-header " ++ groupClass name ++ state)
+        , SE.onClick (ToggleGroup name)
+        ]
+        [ rect
+            [ SA.x "0"
+            , SA.y (String.fromFloat l.top)
+            , SA.width (String.fromFloat axis.chartWidth)
+            , SA.height (String.fromFloat l.height)
+            , SA.class ("group-header-bg" ++ state)
             ]
-            [ rect
-                [ SA.x "0"
-                , SA.y (String.fromFloat (y - rowHeight / 2 + 1))
-                , SA.width (String.fromFloat axis.chartWidth)
-                , SA.height (String.fromFloat (rowHeight - 2))
-                , SA.class "group-header-bg collapsed"
-                ]
-                []
-            , labelEl
+            []
+        , line
+            [ SA.x1 "0"
+            , SA.x2 (String.fromFloat axis.chartWidth)
+            , SA.y1 (String.fromFloat l.top)
+            , SA.y2 (String.fromFloat l.top)
+            , SA.class "group-sep"
             ]
-            :: List.map (dot model axis y) groupRisks
-
-    else
-        [ g
-            [ SA.class ("group-header " ++ groupClass name)
-            , SE.onClick (ToggleGroup name)
+            []
+        , text_
+            [ SA.x (String.fromFloat (axis.padLeft - 10))
+            , SA.y (String.fromFloat (l.center + 4))
+            , SA.class "group-header-label"
+            , SA.textAnchor "end"
             ]
-            [ rect
-                [ SA.x "0"
-                , SA.y (String.fromFloat (y - rowHeight / 2 + 1))
-                , SA.width (String.fromFloat axis.chartWidth)
-                , SA.height (String.fromFloat (rowHeight - 2))
-                , SA.class "group-header-bg"
-                ]
-                []
-            , labelEl
+            [ Svg.text (name ++ " ")
+            , tspan [ SA.class "chevron" ] [ Svg.text arrow ]
             ]
         ]
 
 
-renderCategoryRow : Model -> Axis -> String -> List Risk -> Float -> List (Svg Msg)
-renderCategoryRow model axis cat rs y =
+categoryLabel : Axis -> String -> RowLayout -> List (Svg Msg)
+categoryLabel axis cat l =
     let
         displayCat =
             if String.startsWith "baseline " cat then
@@ -1272,14 +1554,49 @@ renderCategoryRow model axis cat rs y =
             else
                 cat
     in
-    text_
-        [ SA.x (String.fromFloat (axis.padLeft - 10))
-        , SA.y (String.fromFloat (y + 4))
-        , SA.class ("row-label " ++ catClass cat)
-        , SA.textAnchor "end"
+    if axis.compact then
+        [ text_
+            [ SA.x (String.fromFloat (axis.padLeft - 10))
+            , SA.y (String.fromFloat (l.center + 4))
+            , SA.class "row-label"
+            , SA.textAnchor "end"
+            ]
+            [ Svg.text displayCat ]
         ]
-        [ Svg.text displayCat ]
-        :: List.map (dot model axis y) rs
+
+    else
+        [ text_
+            [ SA.x (String.fromFloat (axis.padLeft - 24))
+            , SA.y (String.fromFloat (l.center + 4))
+            , SA.class "row-label"
+            , SA.textAnchor "end"
+            ]
+            [ Svg.text displayCat ]
+        , circle
+            [ SA.cx (String.fromFloat (axis.padLeft - 14))
+            , SA.cy (String.fromFloat l.center)
+            , SA.r "3.5"
+            , SA.class ("dot swatch " ++ catClass cat)
+            ]
+            []
+        ]
+
+
+{-| Keyed so that pulling selected dots to the front moves DOM nodes rather
+than re-patching the one under the cursor (which would make hover flicker).
+-}
+renderDots : Model -> Axis -> RowLayout -> Svg Msg
+renderDots model axis l =
+    let
+        isSel p =
+            Set.member p.risk.slug model.selected
+
+        ordered =
+            List.filter (not << isSel) l.placed ++ List.filter isSel l.placed
+    in
+    Svg.Keyed.node "g"
+        []
+        (List.map (\p -> ( p.risk.slug, dot model axis l.center p )) ordered)
 
 
 {-| Read modifier keys off the click event so Cmd/Ctrl toggles a dot and
@@ -1305,89 +1622,145 @@ clickDecoder slug =
         (D.field "shiftKey" D.bool)
 
 
-dot : Model -> Axis -> Float -> Risk -> Svg Msg
-dot model axis y r =
+dot : Model -> Axis -> Float -> Placed -> Svg Msg
+dot model axis center p =
     let
-        cx =
-            xForMicromorts axis r.micromorts
+        r =
+            p.risk
 
         isHovered =
             model.hovered == Just r.slug
 
         isSelected =
             Set.member r.slug model.selected
-
-        circleEl =
-            circle
-                [ SA.cx (String.fromFloat cx)
-                , SA.cy (String.fromFloat y)
-                , SA.r
-                    (if isHovered || isSelected then
-                        "8"
-
-                     else
-                        "5"
-                    )
-                , SA.class
-                    ("dot "
-                        ++ catClass r.category
-                        ++ (if isSelected then
-                                " selected"
-
-                            else
-                                ""
-                           )
-                    )
-                , SE.onMouseOver (Hover (Just r.slug))
-                , SE.onMouseOut (Hover Nothing)
-                , SE.on "click" (clickDecoder r.slug)
-                ]
-                [ Svg.title [] [ Svg.text (r.name ++ "  —  " ++ formatMicromorts r.micromorts ++ " µmt " ++ humanizeExposure r.exposure) ] ]
     in
-    -- When several dots are selected, tag each with a small label so the
-    -- chart is readable on its own. A single selection needs no tag — the
-    -- detail panel already names it.
-    if isSelected && Set.size model.selected > 1 then
-        g [ SA.class "dot-label-group" ] [ circleEl, dotLabel cx y r.name ]
+    circle
+        [ SA.cx (String.fromFloat p.cx)
+        , SA.cy (String.fromFloat (center + toFloat p.lane * laneGap axis))
+        , SA.r
+            (String.fromFloat
+                (if isHovered || isSelected then
+                    axis.dotR + 2.5
 
-    else
-        circleEl
+                 else
+                    axis.dotR
+                )
+            )
+        , SA.class
+            ("dot "
+                ++ catClass r.category
+                ++ (if isSelected then
+                        " selected"
+
+                    else
+                        ""
+                   )
+            )
+        , SE.onMouseOver (Hover (Just r.slug))
+        , SE.onMouseOut (Hover Nothing)
+        , SE.on "click" (clickDecoder r.slug)
+        ]
+        []
 
 
-{-| A compact, semi-transparent name tag rendered just below a selected dot.
-The name is truncated and the backing pill is translucent so it identifies
-the dot without hiding the dots underneath it.
+{-| Name tag for a selected dot, sitting just outside the row's swarm.
 -}
-dotLabel : Float -> Float -> String -> Svg Msg
-dotLabel cx y name =
+dotLabel : RowLayout -> DotLabel -> Svg Msg
+dotLabel l d =
     let
-        label =
-            truncateLabel 22 name
-
-        width =
-            toFloat (String.length label) * 5.6 + 8
-
         topY =
-            y + 7
+            if d.above then
+                l.center - l.half - 3 - labelHeight
+
+            else
+                l.center + l.half + 3
     in
     g [ SA.class "dot-label" ]
         [ rect
-            [ SA.x (String.fromFloat (cx - width / 2))
+            [ SA.x (String.fromFloat (d.cx - d.width / 2))
             , SA.y (String.fromFloat topY)
-            , SA.width (String.fromFloat width)
-            , SA.height "13"
+            , SA.width (String.fromFloat d.width)
+            , SA.height (String.fromFloat labelHeight)
             , SA.rx "3"
             , SA.class "dot-label-bg"
             ]
             []
         , text_
-            [ SA.x (String.fromFloat cx)
-            , SA.y (String.fromFloat (topY + 10))
+            [ SA.x (String.fromFloat d.cx)
+            , SA.y (String.fromFloat (topY + 10.5))
             , SA.textAnchor "middle"
             , SA.class "dot-label-text"
             ]
-            [ Svg.text label ]
+            [ Svg.text d.label ]
         ]
+
+
+{-| Tooltip next to the hovered dot: name and value right where the eye is.
+-}
+hoverTip : Model -> Axis -> List RowLayout -> Svg Msg
+hoverTip model axis layouts =
+    let
+        find slug =
+            layouts
+                |> List.concatMap
+                    (\l ->
+                        l.placed
+                            |> List.filter (\p -> p.risk.slug == slug)
+                            |> List.map (\p -> ( l, p ))
+                    )
+                |> List.head
+    in
+    case Maybe.andThen find model.hovered of
+        Nothing ->
+            Svg.text ""
+
+        Just ( l, p ) ->
+            let
+                name =
+                    truncateLabel 44 p.risk.name
+
+                value =
+                    formatMicromorts p.risk.micromorts ++ " µmt " ++ humanizeExposure p.risk.exposure
+
+                w =
+                    toFloat (String.length name + String.length value + 2) * 6.3 + 18
+
+                h =
+                    22
+
+                cy =
+                    l.center + toFloat p.lane * laneGap axis
+
+                x =
+                    clamp (4 + w / 2) (axis.chartWidth - 4 - w / 2) p.cx
+
+                above =
+                    cy - axis.dotR - 8 - h
+
+                topY =
+                    if above < 2 then
+                        cy + axis.dotR + 8
+
+                    else
+                        above
+            in
+            g [ SA.class "hover-tip" ]
+                [ rect
+                    [ SA.x (String.fromFloat (x - w / 2))
+                    , SA.y (String.fromFloat topY)
+                    , SA.width (String.fromFloat w)
+                    , SA.height (String.fromFloat h)
+                    , SA.rx "5"
+                    ]
+                    []
+                , text_
+                    [ SA.x (String.fromFloat (x - w / 2 + 9))
+                    , SA.y (String.fromFloat (topY + 15))
+                    ]
+                    [ tspan [ SA.class "tip-name" ] [ Svg.text name ]
+                    , tspan [ SA.class "tip-value", SA.dx "10" ] [ Svg.text value ]
+                    ]
+                ]
 
 
 truncateLabel : Int -> String -> String
@@ -1399,125 +1772,162 @@ truncateLabel n s =
         String.trimRight (String.left (n - 1) s) ++ "…"
 
 
-xAxis : Axis -> Float -> Svg msg
-xAxis axis chartHeight =
+xAxis : Axis -> Float -> Maybe Risk -> Svg msg
+xAxis axis chartHeight ref =
     let
         axisY =
-            chartHeight - padBottom + 8
+            chartHeight - padBottom + 6
 
-        scaleLabel =
+        plotLeft =
+            axis.padLeft
+
+        plotRight =
+            axis.chartWidth - padRight
+
+        title =
             case axis.scale of
                 Linear ->
-                    "micromorts per exposure (linear)"
+                    "micromorts, linear scale"
 
                 Log ->
-                    "micromorts per exposure (log scale)"
+                    "micromorts, log scale: each step is 10× riskier"
+
+        zeroTick =
+            if axis.gutter > 0 then
+                [ text_
+                    [ SA.x (String.fromFloat (axis.padLeft + 8))
+                    , SA.y (String.fromFloat (axisY + 16))
+                    , SA.class "axis-label"
+                    , SA.textAnchor "middle"
+                    ]
+                    [ Svg.text "0" ]
+                ]
+
+            else
+                []
+
+        refMark =
+            case ref of
+                Just r ->
+                    if r.micromorts >= axis.minVal && r.micromorts <= axis.maxVal then
+                        let
+                            x =
+                                xForMicromorts axis r.micromorts
+
+                            anchor =
+                                if x < plotLeft + 90 then
+                                    "start"
+
+                                else if x > plotRight - 90 then
+                                    "end"
+
+                                else
+                                    "middle"
+                        in
+                        [ line
+                            [ SA.x1 (String.fromFloat x)
+                            , SA.x2 (String.fromFloat x)
+                            , SA.y1 (String.fromFloat (padTop - 10))
+                            , SA.y2 (String.fromFloat axisY)
+                            , SA.class "ref-line"
+                            ]
+                            []
+                        , text_
+                            [ SA.x (String.fromFloat x)
+                            , SA.y "16"
+                            , SA.class "ref-label"
+                            , SA.textAnchor anchor
+                            ]
+                            [ Svg.text ("an ordinary day alive ≈ " ++ formatMicromorts r.micromorts ++ " µmt") ]
+                        ]
+
+                    else
+                        []
+
+                Nothing ->
+                    []
     in
     g [ SA.class "axis" ]
-        (line
-            [ SA.x1 (String.fromFloat axis.padLeft)
-            , SA.x2 (String.fromFloat (axis.chartWidth - padRight))
-            , SA.y1 (String.fromFloat axisY)
-            , SA.y2 (String.fromFloat axisY)
-            , SA.class "axis-line"
-            ]
-            []
-            :: List.concatMap (tickGroup axis chartHeight) axis.ticks
-            ++ [ text_
-                    [ SA.x (String.fromFloat ((axis.padLeft + axis.chartWidth - padRight) / 2))
-                    , SA.y "18"
+        (List.concatMap (tickGroup axis axisY) axis.ticks
+            ++ zeroTick
+            ++ [ line
+                    [ SA.x1 (String.fromFloat plotLeft)
+                    , SA.x2 (String.fromFloat plotRight)
+                    , SA.y1 (String.fromFloat axisY)
+                    , SA.y2 (String.fromFloat axisY)
+                    , SA.class "axis-line"
+                    ]
+                    []
+               , text_
+                    [ SA.x (String.fromFloat ((plotLeft + plotRight) / 2))
+                    , SA.y (String.fromFloat (axisY + 36))
                     , SA.class "axis-title"
                     , SA.textAnchor "middle"
                     ]
-                    [ Svg.text scaleLabel ]
+                    [ Svg.text title ]
                ]
+            ++ refMark
         )
 
 
 tickGroup : Axis -> Float -> Float -> List (Svg msg)
-tickGroup axis chartHeight value =
+tickGroup axis axisY value =
     let
         x =
             xForMicromorts axis value
 
-        axisY =
-            chartHeight - padBottom + 8
-
-        label =
+        ( label, labeled ) =
             case axis.scale of
                 Log ->
                     let
                         e =
                             round (logBase 10 value)
                     in
-                    "10" ++ superscript e
+                    ( formatLogTick e, modBy axis.labelEvery e == 0 )
 
                 Linear ->
-                    formatTickValue value
+                    ( formatTickValue value, True )
+
+        grid =
+            line
+                [ SA.x1 (String.fromFloat x)
+                , SA.x2 (String.fromFloat x)
+                , SA.y1 (String.fromFloat (padTop - 4))
+                , SA.y2 (String.fromFloat axisY)
+                , SA.class "grid-line"
+                ]
+                []
     in
-    [ line
-        [ SA.x1 (String.fromFloat x)
-        , SA.x2 (String.fromFloat x)
-        , SA.y1 (String.fromFloat (axisY - 4))
-        , SA.y2 (String.fromFloat (axisY + 4))
-        , SA.class "axis-tick"
+    if labeled then
+        [ grid
+        , text_
+            [ SA.x (String.fromFloat x)
+            , SA.y (String.fromFloat (axisY + 16))
+            , SA.class "axis-label"
+            , SA.textAnchor "middle"
+            ]
+            [ Svg.text label ]
         ]
-        []
-    , text_
-        [ SA.x (String.fromFloat x)
-        , SA.y (String.fromFloat (axisY + 20))
-        , SA.class "axis-label"
-        , SA.textAnchor "middle"
-        ]
-        [ Svg.text label ]
-    ]
+
+    else
+        [ grid ]
 
 
-superscript : Int -> String
-superscript n =
-    let
-        digit d =
-            case d of
-                '0' ->
-                    "⁰"
+{-| Plain numbers instead of 10ⁿ: 0.001, 1, 10k, 1M.
+-}
+formatLogTick : Int -> String
+formatLogTick e =
+    if e >= 6 then
+        String.fromInt (10 ^ (e - 6)) ++ "M"
 
-                '1' ->
-                    "¹"
+    else if e >= 3 then
+        String.fromInt (10 ^ (e - 3)) ++ "k"
 
-                '2' ->
-                    "²"
+    else if e >= 0 then
+        String.fromInt (10 ^ e)
 
-                '3' ->
-                    "³"
-
-                '4' ->
-                    "⁴"
-
-                '5' ->
-                    "⁵"
-
-                '6' ->
-                    "⁶"
-
-                '7' ->
-                    "⁷"
-
-                '8' ->
-                    "⁸"
-
-                '9' ->
-                    "⁹"
-
-                '-' ->
-                    "⁻"
-
-                _ ->
-                    ""
-    in
-    String.fromInt n
-        |> String.toList
-        |> List.map digit
-        |> String.concat
+    else
+        "0." ++ String.repeat (negate e - 1) "0" ++ "1"
 
 
 formatTickValue : Float -> String
@@ -1557,16 +1967,20 @@ when several dots are selected.
 -}
 detailPanel : Model -> List Risk -> Html Msg
 detailPanel model risks =
+    let
+        perDay =
+            referenceRisk risks |> Maybe.map .micromorts
+    in
     case Maybe.andThen (\h -> findBy h risks) model.hovered of
         Just r ->
-            singleDetail r
+            singleDetail perDay r
 
         Nothing ->
-            selectionDetail model risks
+            selectionDetail perDay model risks
 
 
-selectionDetail : Model -> List Risk -> Html Msg
-selectionDetail model risks =
+selectionDetail : Maybe Float -> Model -> List Risk -> Html Msg
+selectionDetail perDay model risks =
     let
         selRisks =
             risks
@@ -1582,65 +1996,190 @@ selectionDetail model risks =
                 ]
 
         [ r ] ->
-            singleDetail r
+            singleDetail perDay r
 
         many ->
             comparisonDetail many
 
 
-singleDetail : Risk -> Html Msg
-singleDetail r =
+singleDetail : Maybe Float -> Risk -> Html Msg
+singleDetail perDay r =
+    let
+        context =
+            List.filterMap identity
+                [ r.region
+                , Maybe.map String.fromInt r.year
+                ]
+
+        fact title m =
+            case m of
+                Just s ->
+                    [ Html.dt [] [ text title ], Html.dd [] [ text s ] ]
+
+                Nothing ->
+                    []
+
+        equiv title m =
+            case m of
+                Just s ->
+                    div [ class "equiv-row" ]
+                        [ span [ class "k" ] [ text title ], span [] [ text s ] ]
+
+                Nothing ->
+                    text ""
+    in
     div [ class "detail" ]
-        [ h2 [] [ text r.name ]
+        [ p [ class "eyebrow" ]
+            [ span [ class ("badge " ++ catClass r.category) ] [ text r.category ]
+            , span [ class "muted" ] [ text (String.join " · " context) ]
+            ]
+        , h2 [] [ text r.name ]
         , p [ class "headline" ]
             [ span [ class "big" ] [ text (formatMicromorts r.micromorts) ]
-            , text " µmt "
+            , span [ class "unit" ] [ text " µmt " ]
             , span [ class "muted" ] [ text (humanizeExposure r.exposure) ]
             ]
-        , p []
-            [ span [ class ("badge " ++ catClass r.category) ] [ text r.category ]
-            , text " · "
-            , text (humanizeExposure r.exposure)
-            , case r.year of
-                Just y ->
-                    text (" · " ++ String.fromInt y)
-
-                Nothing ->
-                    text ""
-            , case r.region of
-                Just rg ->
-                    text (" · " ++ rg)
-
-                Nothing ->
-                    text ""
+        , div [ class "equiv" ]
+            [ equiv "Odds" (oddsText r.micromorts)
+            , equiv "Same as" (Maybe.andThen (\d -> lifeEquivalent d r.micromorts) perDay)
             ]
-        , maybeP "Detail: " r.exposureDetail
-        , maybeP "Population: " r.population
-        , maybeP "Original: " r.originalValue
-        , maybeP "Notes: " r.notes
+        , Html.dl [ class "facts" ]
+            (List.concat
+                [ fact "What" r.exposureDetail
+                , fact "Who" r.population
+                , fact "Original" r.originalValue
+                , fact "Notes" r.notes
+                ]
+            )
         , viewTags r.tags
         , viewSource r.source
         ]
 
 
+oddsText : Float -> Maybe String
+oddsText mm =
+    if mm <= 0 then
+        Nothing
+
+    else if mm >= 10000 then
+        Just (trimZeros (toFixed 1 (mm / 10000)) ++ "% chance of dying")
+
+    else
+        Just ("1 in " ++ formatInt (round (1000000 / mm)) ++ " chance of dying")
+
+
+{-| Express a risk as the stretch of ordinary life that carries the same
+chance of death: the whole point of the micromort as a unit.
+-}
+lifeEquivalent : Float -> Float -> Maybe String
+lifeEquivalent perDay mm =
+    if mm <= 0 || perDay <= 0 then
+        Nothing
+
+    else
+        let
+            days =
+                mm / perDay
+
+            amount n unit =
+                let
+                    s =
+                        if n >= 100 then
+                            formatInt (round n)
+
+                        else if n >= 10 then
+                            trimZeros (toFixed 1 n)
+
+                        else
+                            trimZeros (toFixed 2 n)
+                in
+                s
+                    ++ " "
+                    ++ unit
+                    ++ (if s == "1" then
+                            ""
+
+                        else
+                            "s"
+                       )
+
+            span_ =
+                if days >= 365 then
+                    amount (days / 365) "year"
+
+                else if days >= 1 then
+                    amount days "day"
+
+                else if days * 24 >= 1 then
+                    amount (days * 24) "hour"
+
+                else if days * 1440 >= 1 then
+                    amount (days * 1440) "minute"
+
+                else if days * 86400 >= 1 then
+                    amount (days * 86400) "second"
+
+                else
+                    "less than a second"
+        in
+        Just (span_ ++ " of ordinary life")
+
+
 comparisonDetail : List Risk -> Html Msg
 comparisonDetail rs =
+    let
+        lo =
+            rs
+                |> List.map .micromorts
+                |> List.filter (\v -> v > 0)
+                |> List.minimum
+                |> Maybe.withDefault 1
+
+        exposures =
+            uniqueSorted (List.map .exposure rs)
+    in
     div [ class "detail comparison" ]
         [ div [ class "comparison-head" ]
             [ h2 [] [ text (String.fromInt (List.length rs) ++ " selected") ]
             , button [ class "clear", onClick ClearSelection ] [ text "Clear" ]
             ]
-        , ratioNote rs
-        , div [ class "comparison-list" ] (List.map comparisonRow rs)
+        , p [ class "muted small" ] [ text "Riskiest first. × is the multiple of the lowest." ]
+        , if List.length exposures > 1 then
+            p [ class "caution small" ]
+                [ text
+                    ("Mixed exposures ("
+                        ++ String.join ", " (List.map humanizeExposure exposures)
+                        ++ "): not like for like."
+                    )
+                ]
+
+          else
+            text ""
+        , div [ class "comparison-list" ] (List.map (comparisonRow lo) rs)
         ]
 
 
-comparisonRow : Risk -> Html Msg
-comparisonRow r =
+comparisonRow : Float -> Risk -> Html Msg
+comparisonRow lo r =
+    let
+        ratio =
+            r.micromorts / lo
+
+        mult =
+            if ratio >= 100 then
+                formatInt (round ratio)
+
+            else if ratio >= 10 then
+                trimZeros (toFixed 0 ratio)
+
+            else
+                trimZeros (toFixed 1 ratio)
+    in
     div [ class "comparison-row" ]
-        [ span [ class ("badge " ++ catClass r.category) ] [ text r.category ]
-        , span [ class "cmp-name" ] [ text r.name ]
+        [ span [ class ("badge swatch-dot " ++ catClass r.category), A.title r.category ] []
+        , span [ class "cmp-name", A.title r.name ] [ text r.name ]
         , span [ class "cmp-val" ] [ text (formatMicromorts r.micromorts ++ " µmt") ]
+        , span [ class "cmp-mult" ] [ text (mult ++ "×") ]
         , button
             [ class "cmp-remove"
             , A.title "Remove from selection"
@@ -1648,25 +2187,6 @@ comparisonRow r =
             ]
             [ text "×" ]
         ]
-
-
-ratioNote : List Risk -> Html Msg
-ratioNote rs =
-    let
-        vals =
-            List.map .micromorts rs
-    in
-    case ( List.maximum vals, List.minimum (List.filter (\v -> v > 0) vals) ) of
-        ( Just hi, Just lo ) ->
-            if hi > lo then
-                p [ class "muted small" ]
-                    [ text ("Top is " ++ formatMicromorts (hi / lo) ++ "× the bottom.") ]
-
-            else
-                text ""
-
-        _ ->
-            text ""
 
 
 maybeP : String -> Maybe String -> Html msg
@@ -1755,16 +2275,31 @@ formatMicromorts m =
         formatInt (round m)
 
     else if m >= 10 then
-        toFixed 1 m
+        trimZeros (toFixed 1 m)
 
     else if m >= 1 then
-        toFixed 2 m
+        trimZeros (toFixed 2 m)
 
     else if m >= 0.01 then
-        toFixed 3 m
+        trimZeros (toFixed 3 m)
 
     else
-        toFixed 5 m
+        trimZeros (toFixed 5 m)
+
+
+trimZeros : String -> String
+trimZeros s =
+    if not (String.contains "." s) then
+        s
+
+    else if String.endsWith "0" s then
+        trimZeros (String.dropRight 1 s)
+
+    else if String.endsWith "." s then
+        String.dropRight 1 s
+
+    else
+        s
 
 
 toFixed : Int -> Float -> String
